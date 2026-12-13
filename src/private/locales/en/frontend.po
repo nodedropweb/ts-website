@@ -779,3 +779,81 @@ msgstr "There is no information about this channel yet."
 
 msgid "VIEWER_CHANNEL_CONNECT"
 msgstr "Join channel"
+
+msgid "VIEWER_CLIENT_STATE_ONLINE"
+msgstr "Online"
+
+msgid "NAV_TSTHEME"
+msgstr "TS theme"
+
+msgid "TSTHEME_TITLE"
+msgstr "TeamSpeak theme"
+
+msgid "TSTHEME_SUB"
+msgstr "Our neon design for your TeamSpeak client."
+
+msgid "TSTHEME_EMPTY"
+msgstr "The themes are being prepared. Please check back soon."
+
+msgid "TSTHEME_DOWNLOAD"
+msgstr "Download"
+
+msgid "TSTHEME_TS6"
+msgstr "For TeamSpeak 6"
+
+msgid "TSTHEME_TS6_STEP1"
+msgstr "Download the ZIP file and unpack it."
+
+msgid "TSTHEME_TS6_STEP2"
+msgstr "Copy the folder de.wskg.neon to:"
+
+msgid "TSTHEME_TS6_STEP3"
+msgstr "In TeamSpeak, switch on “User theme” under Settings → Appearance."
+
+msgid "TSTHEME_TS6_STEP4"
+msgstr "First click the upper tile “WSKG Neon” (the extension)."
+
+msgid "TSTHEME_TS6_STEP5"
+msgstr "Then click the “WSKG Neon” tile which appears below it (the theme). Only now the colours change."
+
+msgid "TSTHEME_TS3"
+msgstr "For TeamSpeak 3"
+
+msgid "TSTHEME_TS3_STEP1"
+msgstr "Download the file and double click it."
+
+msgid "TSTHEME_TS3_STEP2"
+msgstr "In TeamSpeak: choose it under Options → Design."
+
+msgid "TSWHY_TITLE"
+msgstr "Why TeamSpeak instead of Discord?"
+
+msgid "TSWHY_1"
+msgstr "The server is ours: we run it ourselves, your talk does not go through a company's cloud."
+
+msgid "TSWHY_2"
+msgstr "Voice is encrypted on its way to our server."
+
+msgid "TSWHY_3"
+msgstr "TeamSpeak 3 needs no account: a nickname is enough, no e-mail, phone number or ID card."
+
+msgid "TSWHY_4"
+msgstr "Discord keeps text messages at a US provider and does not encrypt them end to end, so it can read them."
+
+msgid "TSWHY_NOTE"
+msgstr "To be fair: Discord now encrypts calls end to end, TeamSpeak only up to the server. The difference is who runs the server and holds the data. Also: our viewer publicly shows who is online."
+
+msgid "TSWHY6_TITLE"
+msgstr "Why TeamSpeak 6 instead of 3?"
+
+msgid "TSWHY6_1"
+msgstr "A modern interface, and our neon theme suits it."
+
+msgid "TSWHY6_2"
+msgstr "Our channel banners show up right in the client."
+
+msgid "TSWHY6_3"
+msgstr "Persistent chats, direct calls and sync between your devices."
+
+msgid "TSWHY6_NOTE"
+msgstr "TeamSpeak 6 is still a beta, requires a myTeamSpeak account and keeps chats on TeamSpeak's servers, not on ours. Screen sharing does not work on our server at the moment. If saving data matters most to you, stay with TeamSpeak 3, it keeps working."

@@ -1,0 +1,70 @@
+{extends "body.latte"}
+{var $title = __get("TSTHEME_TITLE")}
+{var $navActiveIndex = 7}
+
+{block content}
+    <header class="page-head">
+        <h1>{_"TSTHEME_TITLE"}</h1>
+        <p>{_"TSTHEME_SUB"}</p>
+    </header>
+
+    {if !$themes}
+        <div class="card"><div class="card-body">{_"TSTHEME_EMPTY"}</div></div>
+    {/if}
+
+    {if isset($themes["ts6"])}
+        <div class="card card-accent">
+            <div class="card-body">
+                <h2 class="h4">{_"TSTHEME_TS6"}</h2>
+                <ol>
+                    <li>{_"TSTHEME_TS6_STEP1"}</li>
+                    <li>{_"TSTHEME_TS6_STEP2"} <code>%APPDATA%\TeamSpeak\Default\extensions</code></li>
+                    <li>{_"TSTHEME_TS6_STEP3"}</li>
+                    <li>{_"TSTHEME_TS6_STEP4"}</li>
+                    <li>{_"TSTHEME_TS6_STEP5"}</li>
+                </ol>
+                <a class="btn btn-primary" href="{$themes['ts6']['url']}" download><i class="fas fa-download"></i> {_"TSTHEME_DOWNLOAD"}</a>
+                <small class="text-muted ml-2">{$themes['ts6']['name']} · {$themes['ts6']['size']} KB · {$themes['ts6']['date']}</small>
+            </div>
+        </div>
+    {/if}
+
+    {if isset($themes["ts3"])}
+        <div class="card card-accent">
+            <div class="card-body">
+                <h2 class="h4">{_"TSTHEME_TS3"}</h2>
+                <ol>
+                    <li>{_"TSTHEME_TS3_STEP1"}</li>
+                    <li>{_"TSTHEME_TS3_STEP2"}</li>
+                </ol>
+                <a class="btn btn-primary" href="{$themes['ts3']['url']}" download><i class="fas fa-download"></i> {_"TSTHEME_DOWNLOAD"}</a>
+                <small class="text-muted ml-2">{$themes['ts3']['name']} · {$themes['ts3']['size']} KB · {$themes['ts3']['date']}</small>
+            </div>
+        </div>
+    {/if}
+
+    <div class="card">
+        <div class="card-body">
+            <h2 class="h4">{_"TSWHY_TITLE"}</h2>
+            <ul>
+                <li>{_"TSWHY_1"}</li>
+                <li>{_"TSWHY_2"}</li>
+                <li>{_"TSWHY_3"}</li>
+                <li>{_"TSWHY_4"}</li>
+            </ul>
+            <p class="text-muted mb-0">{_"TSWHY_NOTE"}</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h2 class="h4">{_"TSWHY6_TITLE"}</h2>
+            <ul>
+                <li>{_"TSWHY6_1"}</li>
+                <li>{_"TSWHY6_2"}</li>
+                <li>{_"TSWHY6_3"}</li>
+            </ul>
+            <p class="text-muted mb-0">{_"TSWHY6_NOTE"}</p>
+        </div>
+    </div>
+{/block}

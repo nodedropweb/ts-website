@@ -49,7 +49,7 @@ class GameStore {
         return $this->db->get('games', '*', ['gameid' => $id]) ?: null;
     }
 
-    public function save(?int $id, array $input): void {
+    public function save(?int $id, array $input): int {
         $website = trim($input['website'] ?? '');
         $accent = $input['accent'] ?? '';
         $icon = trim($input['icon'] ?? '');
@@ -88,7 +88,14 @@ class GameStore {
         } else {
             $data['slug'] = $this->createSlug($data['title']);
             $this->db->insert('games', $data);
+            $id = (int) $this->db->id();
         }
+
+        return $id;
+    }
+
+    public function assignChannels(int $id, array $channelIds): void {
+        $this->db->update('games', ['channels' => implode(',', $this->parseChannels($channelIds))], ['gameid' => $id]);
     }
 
     /** Language the game texts are written in, without translation */

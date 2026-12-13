@@ -45,6 +45,11 @@ class ChannelDetails {
         return $html;
     }
 
+    /** Forgets the cached banner and description after a channel was changed */
+    public static function clear(int $cid): void {
+        (new PhpFileCache(__CACHE_DIR, "channeldetails"))->eraseKey("channel_$cid");
+    }
+
     /**
      * Slim version of the channel banner for the channel list: the file with the same name
      * in img/channel-banners/viewer/.

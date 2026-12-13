@@ -1104,3 +1104,609 @@ msgstr "Fehler beim Löschen:"
 
 msgid "ADMIN_CONFIG_JSON_HINT"
 msgstr "Dieser Wert wird als JSON gespeichert. Klammern und Anführungszeichen beibehalten."
+
+msgid "ADMIN_GAMES_CREATE_CHANNEL"
+msgstr "TeamSpeak-Kanal mit Banner anlegen, falls das Spiel noch keinen hat"
+
+msgid "ADMIN_GAMES_CHANNEL_FAILED"
+msgstr "Das Spiel ist gespeichert, aber Kanal oder Banner konnten nicht angelegt werden. Details stehen im Fehlerprotokoll des Webservers."
+
+msgid "ADMIN_TOUR_BUTTON"
+msgstr "Tour"
+
+msgid "ADMIN_TOUR_NEXT"
+msgstr "Weiter"
+
+msgid "ADMIN_TOUR_BACK"
+msgstr "Zurück"
+
+msgid "ADMIN_TOUR_SKIP"
+msgstr "Beenden"
+
+msgid "ADMIN_TOUR_DONE"
+msgstr "Fertig"
+
+msgid "ADMIN_TOUR_WELCOME_TITLE"
+msgstr "Willkommen im Admin-Bereich"
+
+msgid "ADMIN_TOUR_WELCOME_TEXT"
+msgstr "Die Tour zeigt dir in einer Minute, wo du was einstellst."
+
+msgid "ADMIN_TOUR_NEWS_TITLE"
+msgstr "News"
+
+msgid "ADMIN_TOUR_NEWS_TEXT"
+msgstr "Neuigkeiten für die Startseite schreiben und bearbeiten."
+
+msgid "ADMIN_TOUR_GAMES_TITLE"
+msgstr "Spiele"
+
+msgid "ADMIN_TOUR_GAMES_TEXT"
+msgstr "Hier trägst du die Spiele deiner Community ein und bearbeitest sie."
+
+msgid "ADMIN_TOUR_CARD_GAMES_TITLE"
+msgstr "Schnell ein Spiel eintragen"
+
+msgid "ADMIN_TOUR_CARD_GAMES_TEXT"
+msgstr "Auch von der Übersicht aus kommst du direkt zum neuen Spiel."
+
+msgid "ADMIN_TOUR_FAQ_TITLE"
+msgstr "FAQ"
+
+msgid "ADMIN_TOUR_FAQ_TEXT"
+msgstr "Häufige Fragen und ihre Antworten pflegen."
+
+msgid "ADMIN_TOUR_RULES_TITLE"
+msgstr "Regeln"
+
+msgid "ADMIN_TOUR_RULES_TEXT"
+msgstr "Den Text der Regelseite bearbeiten."
+
+msgid "ADMIN_TOUR_ASSIGNER_TITLE"
+msgstr "Zuweiser"
+
+msgid "ADMIN_TOUR_ASSIGNER_TEXT"
+msgstr "Festlegen, welche Gruppen sich Mitglieder selbst geben dürfen."
+
+msgid "ADMIN_TOUR_CONFIG_TITLE"
+msgstr "Konfiguration"
+
+msgid "ADMIN_TOUR_CONFIG_TEXT"
+msgstr "Einstellungen der Website und der TeamSpeak-Verbindung."
+
+msgid "ADMIN_TOUR_THEMES_TITLE"
+msgstr "Themes"
+
+msgid "ADMIN_TOUR_THEMES_TEXT"
+msgstr "Aussehen und Hintergrundbilder der Website."
+
+msgid "ADMIN_TOUR_LANGUAGE_TITLE"
+msgstr "Sprache"
+
+msgid "ADMIN_TOUR_LANGUAGE_TEXT"
+msgstr "Hier stellst du die Sprache des Admin-Bereichs um."
+
+msgid "ADMIN_TOUR_WEBSITE_TITLE"
+msgstr "Zur Website"
+
+msgid "ADMIN_TOUR_WEBSITE_TEXT"
+msgstr "Zurück zur öffentlichen Seite, um das Ergebnis anzusehen."
+
+msgid "ADMIN_TOUR_AGAIN_TITLE"
+msgstr "Tour wiederholen"
+
+msgid "ADMIN_TOUR_AGAIN_TEXT"
+msgstr "Mit diesem Knopf startest du die Tour erneut. Die Spieleseiten haben eine eigene."
+
+msgid "ADMIN_TOUR_GAME_NEW_TITLE"
+msgstr "Neues Spiel"
+
+msgid "ADMIN_TOUR_GAME_NEW_TEXT"
+msgstr "Hier beginnst du einen neuen Eintrag."
+
+msgid "ADMIN_TOUR_GAME_LIST_TITLE"
+msgstr "Deine Spiele"
+
+msgid "ADMIN_TOUR_GAME_LIST_TEXT"
+msgstr "Mit dem Stift bearbeitest du ein Spiel, mit dem Papierkorb löschst du es. Sein TeamSpeak-Kanal bleibt dabei bestehen."
+
+msgid "ADMIN_TOUR_GAME_TEXTS_TITLE"
+msgstr "Name und Texte"
+
+msgid "ADMIN_TOUR_GAME_TEXTS_TEXT"
+msgstr "Der Name ist Pflicht. Kurzer Spruch und Beschreibung erscheinen auf der Spieleseite, der Spruch auch auf dem Banner."
+
+msgid "ADMIN_TOUR_GAME_COVER_TITLE"
+msgstr "Titelbild"
+
+msgid "ADMIN_TOUR_GAME_COVER_TEXT"
+msgstr "Aus dem Titelbild entstehen auch Banner und Cover des Kanals. Ohne Bild gibt es ein farbiges Banner."
+
+msgid "ADMIN_TOUR_GAME_CHANNELS_TITLE"
+msgstr "TeamSpeak-Kanäle"
+
+msgid "ADMIN_TOUR_GAME_CHANNELS_TEXT"
+msgstr "Sitzt jemand in einem dieser Kanäle, zeigt die Website, dass das Spiel gerade gespielt wird."
+
+msgid "ADMIN_TOUR_GAME_CREATE_CHANNEL_TITLE"
+msgstr "Kanal automatisch anlegen"
+
+msgid "ADMIN_TOUR_GAME_CREATE_CHANNEL_TEXT"
+msgstr "Mit Haken bekommt ein Spiel ohne Kanal beim Speichern einen eigenen samt Banner."
+
+msgid "ADMIN_TOUR_GAME_SAVE_TITLE"
+msgstr "Speichern"
+
+msgid "ADMIN_TOUR_GAME_SAVE_TEXT"
+msgstr "Erst hier werden Spiel, Kanal und Bilder angelegt."
+
+msgid "ADMIN_HELP_NAV_NEWS"
+msgstr "Neuigkeiten für die Startseite verwalten."
+
+msgid "ADMIN_HELP_NAV_GAMES"
+msgstr "Spiele eintragen, bearbeiten und übersetzen."
+
+msgid "ADMIN_HELP_NAV_FAQ"
+msgstr "Häufige Fragen und Antworten pflegen."
+
+msgid "ADMIN_HELP_NAV_RULES"
+msgstr "Text der Regelseite bearbeiten."
+
+msgid "ADMIN_HELP_NAV_ASSIGNER"
+msgstr "Gruppen festlegen, die sich Mitglieder selbst geben dürfen."
+
+msgid "ADMIN_HELP_NAV_CONFIG"
+msgstr "Alle Einstellungen der Website."
+
+msgid "ADMIN_HELP_NAV_THEMES"
+msgstr "Hintergrundbilder der Themes ändern."
+
+msgid "ADMIN_HELP_BRAND"
+msgstr "Zur Admin-Übersicht."
+
+msgid "ADMIN_HELP_MENU"
+msgstr "Menü auf- und zuklappen."
+
+msgid "ADMIN_HELP_LANG"
+msgstr "Sprache des Admin-Bereichs wechseln."
+
+msgid "ADMIN_HELP_LANG_ITEM"
+msgstr "Den Admin-Bereich in dieser Sprache anzeigen."
+
+msgid "ADMIN_HELP_WEBSITE"
+msgstr "Zur öffentlichen Website."
+
+msgid "ADMIN_HELP_TOUR"
+msgstr "Geführte Tour durch diese Seite starten."
+
+msgid "ADMIN_HELP_ALERT"
+msgstr "Diese Meldung ausblenden."
+
+msgid "ADMIN_HELP_ED_UNDO"
+msgstr "Letzte Änderung zurücknehmen."
+
+msgid "ADMIN_HELP_ED_REDO"
+msgstr "Zurückgenommene Änderung wiederherstellen."
+
+msgid "ADMIN_HELP_ED_BOLD"
+msgstr "Markierten Text fett setzen."
+
+msgid "ADMIN_HELP_ED_ITALIC"
+msgstr "Markierten Text kursiv setzen."
+
+msgid "ADMIN_HELP_ED_UNDERLINE"
+msgstr "Markierten Text unterstreichen."
+
+msgid "ADMIN_HELP_ED_STRIKETHROUGH"
+msgstr "Markierten Text durchstreichen."
+
+msgid "ADMIN_HELP_ED_CODE"
+msgstr "Markierten Text als Code darstellen."
+
+msgid "ADMIN_HELP_ED_H1"
+msgstr "Große Überschrift."
+
+msgid "ADMIN_HELP_ED_H2"
+msgstr "Mittlere Überschrift."
+
+msgid "ADMIN_HELP_ED_H3"
+msgstr "Kleine Überschrift."
+
+msgid "ADMIN_HELP_ED_UL"
+msgstr "Aufzählung mit Punkten."
+
+msgid "ADMIN_HELP_ED_OL"
+msgstr "Nummerierte Liste."
+
+msgid "ADMIN_HELP_ED_LINK"
+msgstr "Markierten Text verlinken."
+
+msgid "ADMIN_HELP_ED_IMAGE"
+msgstr "Ein Bild hochladen und einfügen."
+
+msgid "ADMIN_HELP_ED_VIDEO"
+msgstr "Ein YouTube-Video einbetten."
+
+msgid "ADMIN_HELP_ED_TOGGLESOURCE"
+msgstr "Zwischen Editor und HTML-Quelltext wechseln."
+
+msgid "ADMIN_HELP_ED_CLEAR"
+msgstr "Achtung: löscht ALLE hochgeladenen Bilder auf dem Server, auch Titelbilder von Spielen und Bilder in anderen Texten."
+
+msgid "ADMIN_HELP_D_GAMES"
+msgstr "Liste aller Spiele öffnen."
+
+msgid "ADMIN_HELP_D_GAME_NEW"
+msgstr "Direkt ein neues Spiel eintragen."
+
+msgid "ADMIN_HELP_D_NEWS"
+msgstr "Neuigkeiten ansehen und bearbeiten."
+
+msgid "ADMIN_HELP_D_FAQ"
+msgstr "FAQ-Einträge ansehen und bearbeiten."
+
+msgid "ADMIN_HELP_D_CONFIG"
+msgstr "Einstellungen der Website öffnen."
+
+msgid "ADMIN_HELP_BACK_CONFIG"
+msgstr "Zurück zur Konfiguration. Nicht Gespeichertes geht verloren."
+
+msgid "ADMIN_HELP_G_NEW"
+msgstr "Ein neues Spiel eintragen."
+
+msgid "ADMIN_HELP_G_EDIT"
+msgstr "Dieses Spiel bearbeiten."
+
+msgid "ADMIN_HELP_G_DELETE"
+msgstr "Dieses Spiel samt Screenshots löschen. Sein TeamSpeak-Kanal bleibt bestehen."
+
+msgid "ADMIN_HELP_G_BACK"
+msgstr "Zurück zur Spieleliste, ohne zu speichern."
+
+msgid "ADMIN_HELP_G_TITLE"
+msgstr "Name des Spiels. Pflichtfeld; daraus entstehen Adresse und Kanalname."
+
+msgid "ADMIN_HELP_G_TAGLINE"
+msgstr "Ein kurzer Satz. Erscheint auf der Spieleseite und auf dem Kanalbanner."
+
+msgid "ADMIN_HELP_G_CATCH"
+msgstr "Zählt auch alle, die in Kanälen ohne eigenes Spiel sitzen."
+
+msgid "ADMIN_HELP_G_CREATE"
+msgstr "Legt beim Speichern einen Kanal mit Banner an, falls das Spiel noch keinen hat."
+
+msgid "ADMIN_HELP_G_CHANNEL"
+msgstr "Sitzt jemand in diesem Kanal, gilt das Spiel als „wird gerade gespielt“."
+
+msgid "ADMIN_HELP_G_EXCLUDED"
+msgstr "Dieser Kanal und seine Unterkanäle zählen für das Spiel nicht mit."
+
+msgid "ADMIN_HELP_G_EXCLUDED_OPEN"
+msgstr "Kanäle wählen, die nicht mitgezählt werden sollen."
+
+msgid "ADMIN_HELP_G_GENRE"
+msgstr "Art des Spiels, zum Beispiel MMORPG oder Loot-Shooter."
+
+msgid "ADMIN_HELP_G_GROUP"
+msgstr "Wie viele zusammen spielen können."
+
+msgid "ADMIN_HELP_G_URL"
+msgstr "Offizielle Seite des Spiels, mit https://."
+
+msgid "ADMIN_HELP_G_COVER_REMOVE"
+msgstr "Entfernt das Titelbild beim Speichern."
+
+msgid "ADMIN_HELP_G_COVER"
+msgstr "Titelbild hochladen (JPG, PNG, GIF, WebP). Daraus entstehen auch Banner und Kanalcover."
+
+msgid "ADMIN_HELP_G_ICON"
+msgstr "Name eines Font-Awesome-Symbols, zum Beispiel fa-dragon."
+
+msgid "ADMIN_HELP_G_ACCENT"
+msgstr "Farbe des Spiels auf der Website und im Banner ohne Bild."
+
+msgid "ADMIN_HELP_G_SORT"
+msgstr "Reihenfolge in der Liste: kleinere Zahlen stehen weiter vorne."
+
+msgid "ADMIN_HELP_G_VISIBLE"
+msgstr "Ohne Haken ist das Spiel auf der Website verborgen."
+
+msgid "ADMIN_HELP_G_SAVE"
+msgstr "Speichert das Spiel und erzeugt bei Bedarf Kanal und Bilder."
+
+msgid "ADMIN_HELP_G_TRANSLATE"
+msgstr "Texte in dieser Sprache bearbeiten. Grün heißt: Übersetzung vorhanden."
+
+msgid "ADMIN_HELP_G_SHOTS"
+msgstr "Ein oder mehrere Screenshots auswählen."
+
+msgid "ADMIN_HELP_G_SHOT_DELETE"
+msgstr "Diesen Screenshot löschen."
+
+msgid "ADMIN_HELP_G_SHOTS_UPLOAD"
+msgstr "Die ausgewählten Bilder hochladen."
+
+msgid "ADMIN_HELP_T_BACK"
+msgstr "Zurück zum Spiel, ohne zu speichern."
+
+msgid "ADMIN_HELP_T_FIELD"
+msgstr "Übersetzung dieses Feldes. Leer gelassen wird Englisch oder das Original gezeigt."
+
+msgid "ADMIN_HELP_T_SAVE"
+msgstr "Übersetzung speichern."
+
+msgid "ADMIN_HELP_N_NEW"
+msgstr "Eine neue Neuigkeit schreiben."
+
+msgid "ADMIN_HELP_N_EDIT"
+msgstr "Diese Neuigkeit bearbeiten."
+
+msgid "ADMIN_HELP_N_DELETE"
+msgstr "Diese Neuigkeit löschen."
+
+msgid "ADMIN_HELP_N_BACK"
+msgstr "Zurück zur Liste, ohne zu speichern."
+
+msgid "ADMIN_HELP_N_TITLE"
+msgstr "Überschrift der Neuigkeit."
+
+msgid "ADMIN_HELP_N_SAVE"
+msgstr "Speichern und auf der Startseite veröffentlichen."
+
+msgid "ADMIN_HELP_F_NEW"
+msgstr "Eine neue Frage anlegen."
+
+msgid "ADMIN_HELP_F_CONTACT"
+msgstr "Ziel des Kontakt-Links auf der FAQ-Seite (Adresse oder mailto:)."
+
+msgid "ADMIN_HELP_F_CONTACT_SAVE"
+msgstr "Kontakt-Link speichern."
+
+msgid "ADMIN_HELP_F_EDIT"
+msgstr "Diesen Eintrag bearbeiten."
+
+msgid "ADMIN_HELP_F_DELETE"
+msgstr "Diesen Eintrag löschen."
+
+msgid "ADMIN_HELP_F_BACK"
+msgstr "Zurück zur Liste, ohne zu speichern."
+
+msgid "ADMIN_HELP_F_SAVE"
+msgstr "Frage und Antwort speichern."
+
+msgid "ADMIN_HELP_F_QUESTION"
+msgstr "Die Frage, wie sie auf der FAQ-Seite steht."
+
+msgid "ADMIN_HELP_R_SAVE"
+msgstr "Die Regeln speichern und veröffentlichen."
+
+msgid "ADMIN_HELP_C_ADMINSTATUS"
+msgstr "Das Widget mit den Admins einstellen."
+
+msgid "ADMIN_HELP_C_ASSIGNER"
+msgstr "Selbst wählbare Gruppen einstellen."
+
+msgid "ADMIN_HELP_C_CACHE"
+msgstr "Wie lange Daten vom Server zwischengespeichert werden."
+
+msgid "ADMIN_HELP_C_GENERAL"
+msgstr "Titel, Adresse, Zeitzone und Icons."
+
+msgid "ADMIN_HELP_C_IMPRINT"
+msgstr "Impressum ein- oder ausschalten und Ziel festlegen."
+
+msgid "ADMIN_HELP_C_RECORD"
+msgstr "Angezeigten Online-Rekord ändern."
+
+msgid "ADMIN_HELP_C_VIEWER"
+msgstr "Kanäle im öffentlichen Viewer verstecken."
+
+msgid "ADMIN_HELP_C_SEO"
+msgstr "Beschreibung und Vorschaubild für Suchmaschinen und Social Media."
+
+msgid "ADMIN_HELP_C_QUERY"
+msgstr "Verbindung zum TeamSpeak-Server. Falsche Werte legen die Website lahm."
+
+msgid "ADMIN_HELP_C_ADMINS"
+msgstr "Wer Admin oder Redakteur ist."
+
+msgid "ADMIN_HELP_C_RAW"
+msgstr "Roher Wert dieser Einstellung. Nur ändern, wenn du weißt, was er bewirkt."
+
+msgid "ADMIN_HELP_C_SAVE"
+msgstr "Alle Werte dieser Seite speichern."
+
+msgid "ADMIN_HELP_GEN_WEBSITE_TITLE"
+msgstr "Name, der in Seitenleiste, Login und Browser-Tab steht."
+
+msgid "ADMIN_HELP_GEN_NAV_BRAND"
+msgstr "Schriftzug oben links in der Navigation."
+
+msgid "ADMIN_HELP_GEN_BASEURL"
+msgstr "Vollständige Adresse der Website, mit https://."
+
+msgid "ADMIN_HELP_GEN_LOGINPOKECLIENT"
+msgstr "Stupst den TeamSpeak-Client an, wenn sich jemand anmeldet."
+
+msgid "ADMIN_HELP_GEN_TIMEZONE"
+msgstr "Zeitzone für Datumsangaben, zum Beispiel Europe/Berlin."
+
+msgid "ADMIN_HELP_GEN_USINGCLOUDFLARE"
+msgstr "Nur einschalten, wenn die Website hinter Cloudflare läuft."
+
+msgid "ADMIN_HELP_GEN_FAQ_CONTACT_URL"
+msgstr "Ziel des Kontakt-Links auf der FAQ-Seite."
+
+msgid "ADMIN_HELP_GEN_SAVE"
+msgstr "Diese Einstellungen speichern."
+
+msgid "ADMIN_HELP_GEN_FAV"
+msgstr "Kleines Symbol für den Browser-Tab hochladen."
+
+msgid "ADMIN_HELP_GEN_ICON"
+msgstr "Symbol für Homescreen und App hochladen."
+
+msgid "ADMIN_HELP_GEN_ICON_DEL"
+msgstr "Eigenes Symbol entfernen."
+
+msgid "ADMIN_HELP_GEN_SYNC"
+msgstr "Kanal- und Gruppen-Icons neu vom TeamSpeak-Server laden."
+
+msgid "ADMIN_HELP_CA_VALUE"
+msgstr "Gültigkeit in Sekunden. Kleiner: aktueller, aber mehr Last für den TeamSpeak-Server."
+
+msgid "ADMIN_HELP_CA_SAVE"
+msgstr "Cache-Zeiten speichern."
+
+msgid "ADMIN_HELP_AS_ON"
+msgstr "Das Admin-Widget auf der Website anzeigen."
+
+msgid "ADMIN_HELP_AS_HIDE"
+msgstr "Nur Admins anzeigen, die gerade online sind."
+
+msgid "ADMIN_HELP_AS_COLLAPSE"
+msgstr "Offline-Einträge erst nach Klick zeigen."
+
+msgid "ADMIN_HELP_AS_MODE"
+msgstr "Darstellung: nach Gruppen oder als eine Liste."
+
+msgid "ADMIN_HELP_AS_GROUP"
+msgstr "Mitglieder dieser Gruppe im Widget zeigen."
+
+msgid "ADMIN_HELP_AS_IGNORE"
+msgstr "Diese Person im Widget nicht zeigen."
+
+msgid "ADMIN_HELP_AS_SAVE"
+msgstr "Widget-Einstellungen speichern."
+
+msgid "ADMIN_HELP_A_COOL"
+msgstr "Wartezeit in Sekunden, bis jemand seine Gruppen erneut ändern darf. 0 = keine."
+
+msgid "ADMIN_HELP_A_REQ"
+msgstr "Nur Mitglieder dieser Gruppe dürfen den Zuweiser nutzen. Kein Haken: alle."
+
+msgid "ADMIN_HELP_A_ADD"
+msgstr "Eine neue Kategorie anlegen."
+
+msgid "ADMIN_HELP_A_SAVE"
+msgstr "Alle Kategorien und Einstellungen speichern."
+
+msgid "ADMIN_HELP_A_UP"
+msgstr "Kategorie nach oben schieben."
+
+msgid "ADMIN_HELP_A_DOWN"
+msgstr "Kategorie nach unten schieben."
+
+msgid "ADMIN_HELP_A_REMOVE"
+msgstr "Kategorie entfernen. Wirksam erst nach dem Speichern."
+
+msgid "ADMIN_HELP_A_NAME"
+msgstr "Name der Kategorie, zum Beispiel Land oder Spiel."
+
+msgid "ADMIN_HELP_A_MAX"
+msgstr "Wie viele Gruppen man aus dieser Kategorie wählen darf."
+
+msgid "ADMIN_HELP_A_ICON"
+msgstr "Dieses Symbol für die Kategorie verwenden."
+
+msgid "ADMIN_HELP_A_GROUP"
+msgstr "Diese Gruppe in der Kategorie zur Wahl stellen."
+
+msgid "ADMIN_HELP_V_ALL"
+msgstr "Alle Kanäle auf einmal an- oder abwählen."
+
+msgid "ADMIN_HELP_V_HIDE"
+msgstr "Mit Haken ist dieser Kanal im öffentlichen Viewer versteckt."
+
+msgid "ADMIN_HELP_V_SAVE"
+msgstr "Die Auswahl speichern."
+
+msgid "ADMIN_HELP_O_VALUE"
+msgstr "Höchste Zahl gleichzeitig verbundener Personen."
+
+msgid "ADMIN_HELP_O_DATE"
+msgstr "Zeitpunkt des Rekords."
+
+msgid "ADMIN_HELP_O_SAVE"
+msgstr "Rekord speichern."
+
+msgid "ADMIN_HELP_I_ON"
+msgstr "Link zum Impressum in der Fußzeile anzeigen."
+
+msgid "ADMIN_HELP_I_URL"
+msgstr "Leer lassen für die eingebaute Seite oder eine externe Adresse eintragen."
+
+msgid "ADMIN_HELP_I_SAVE"
+msgstr "Impressum-Einstellungen speichern."
+
+msgid "ADMIN_HELP_Q_CONFIRM"
+msgstr "Die Verbindungseinstellungen öffnen."
+
+msgid "ADMIN_HELP_Q_HOSTNAME"
+msgstr "IP oder Name des TeamSpeak-Servers."
+
+msgid "ADMIN_HELP_Q_PORT"
+msgstr "ServerQuery-Port, normal 10011."
+
+msgid "ADMIN_HELP_Q_USERNAME"
+msgstr "Query-Konto der Website."
+
+msgid "ADMIN_HELP_Q_PASSWORD"
+msgstr "Passwort des Query-Kontos."
+
+msgid "ADMIN_HELP_Q_NICKNAME"
+msgstr "Name, unter dem sich die Website am Server meldet."
+
+msgid "ADMIN_HELP_Q_DISPLAYIP"
+msgstr "Öffentliche Adresse für die Verbinden-Links."
+
+msgid "ADMIN_HELP_Q_TSSERVER_PORT"
+msgstr "Voice-Port, normal 9987."
+
+msgid "ADMIN_HELP_Q_SAVE"
+msgstr "Verbindung speichern. Falsche Werte trennen die Website vom Server."
+
+msgid "ADMIN_HELP_S_OG"
+msgstr "Vorschaubild zum Teilen hochladen, am besten 1200×630 Pixel."
+
+msgid "ADMIN_HELP_S_OG_DEL"
+msgstr "Eigenes Vorschaubild entfernen."
+
+msgid "ADMIN_HELP_S_TITLE"
+msgstr "Titel beim Teilen. Leer: Name der Website."
+
+msgid "ADMIN_HELP_S_DESC"
+msgstr "Kurze Beschreibung für Suchmaschinen, etwa 150 Zeichen."
+
+msgid "ADMIN_HELP_S_SAVE"
+msgstr "SEO-Einstellungen speichern."
+
+msgid "ADMIN_HELP_TH_FILE"
+msgstr "Hintergrundbild wählen (JPEG, PNG, WebP, höchstens 8 MB)."
+
+msgid "ADMIN_HELP_TH_UP"
+msgstr "Das gewählte Bild für dieses Theme hochladen."
+
+msgid "ADMIN_HELP_TH_DEL"
+msgstr "Eigenes Bild entfernen und zum Standard zurückkehren."
+
+msgid "ADMIN_HELP_AD_ID"
+msgstr "Client-Datenbank-ID der Person im TeamSpeak."
+
+msgid "ADMIN_HELP_AD_ROLE"
+msgstr "Admin darf alles, Redakteur pflegt News, FAQ und Spiele."
+
+msgid "ADMIN_HELP_AD_PICK"
+msgstr "Die ID dieser Person übernehmen."
+
+msgid "ADMIN_HELP_AD_REMOVE"
+msgstr "Dieser Person den Zugriff entziehen."
+
+msgid "ADMIN_HELP_AD_GROUP"
+msgstr "Alle Mitglieder dieser Servergruppe bekommen die Rolle."
+
+msgid "ADMIN_HELP_AD_SAVE"
+msgstr "Speichern."
+
+msgid "ADMIN_HELP_T_ORIGINAL"
+msgstr "Den Originaltext zum Vergleich ein- oder ausblenden."

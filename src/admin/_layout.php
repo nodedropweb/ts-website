@@ -80,7 +80,7 @@ function adminHeader(string $title, string $activeNav = ''): void {
     <div class="collapse navbar-collapse" id="adminNav">
         <ul class="navbar-nav mr-auto">
             <?php foreach ($nav as $key => $item): ?>
-            <li class="nav-item<?= $activeNav === $key ? ' active' : '' ?>">
+            <li class="nav-item<?= $activeNav === $key ? ' active' : '' ?>" data-tour="nav-<?= $key ?>">
                 <a class="nav-link" href="<?= $item['href'] ?>"><?= $item['label'] ?></a>
             </li>
             <?php endforeach; ?>
@@ -91,7 +91,7 @@ function adminHeader(string $title, string $activeNav = ''): void {
                 $adminCurrentLocale = \Wruczek\TSWebsite\I18n::getLocale();
                 $adminCurrentPage = basename($_SERVER['PHP_SELF']);
                 if (count($adminLocales) > 1): ?>
-            <li class="nav-item dropdown">
+            <li class="nav-item dropdown" data-tour="language">
                 <button class="btn btn-sm btn-outline-secondary dropdown-toggle admin-lang-btn"
                         data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     <i class="fas fa-language"></i>
@@ -108,7 +108,12 @@ function adminHeader(string $title, string $activeNav = ''): void {
             </li>
             <?php endif; ?>
             <li class="nav-item">
-                <a class="nav-link" href="../">
+                <button type="button" class="btn btn-sm btn-outline-info mx-2 mt-1" id="admin-tour-start" data-tour="tour" hidden>
+                    <i class="fas fa-route"></i> <?= htmlspecialchars(__a('ADMIN_TOUR_BUTTON')) ?>
+                </button>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="../" data-tour="website">
                     <i class="fas fa-external-link-alt"></i> <?= htmlspecialchars(__a('ADMIN_NAV_GOTO_WEBSITE')) ?>
                 </a>
             </li>
@@ -126,12 +131,59 @@ function adminHeader(string $title, string $activeNav = ''): void {
     <?php
 }
 
+/**
+ * Guided tour of a page: what to point at and what to say. Elements which are not on the
+ * page (for example menu entries an editor does not have) are skipped by js/tour.js.
+ */
+function adminTour(string $page): ?array {
+    // page => [data-tour value or "" for no element, text key]
+    $pages = [
+        'index.php' => [['', 'WELCOME'], ['nav-news', 'NEWS'], ['nav-games', 'GAMES'], ['card-games', 'CARD_GAMES'],
+            ['nav-faq', 'FAQ'], ['nav-rules', 'RULES'], ['nav-assigner', 'ASSIGNER'], ['nav-config', 'CONFIG'],
+            ['nav-themes', 'THEMES'], ['language', 'LANGUAGE'], ['website', 'WEBSITE'], ['tour', 'AGAIN']],
+        'games.php' => [['game-new', 'GAME_NEW'], ['game-list', 'GAME_LIST']],
+        'games-edit.php' => [['game-texts', 'GAME_TEXTS'], ['game-cover', 'GAME_COVER'], ['game-channels', 'GAME_CHANNELS'],
+            ['game-create-channel', 'GAME_CREATE_CHANNEL'], ['game-save', 'GAME_SAVE']],
+    ];
+
+    if (!isset($pages[$page])) return null;
+
+    return [
+        'page' => $page,
+        // the dashboard tour starts by itself on the first visit
+        'auto' => $page === 'index.php',
+        'labels' => ['next' => __a('ADMIN_TOUR_NEXT'), 'back' => __a('ADMIN_TOUR_BACK'),
+            'skip' => __a('ADMIN_TOUR_SKIP'), 'done' => __a('ADMIN_TOUR_DONE')],
+        'steps' => array_map(fn(array $step) => [
+            'target' => $step[0],
+            'title' => __a("ADMIN_TOUR_{$step[1]}_TITLE"),
+            'text' => __a("ADMIN_TOUR_{$step[1]}_TEXT"),
+        ], $pages[$page]),
+    ];
+}
+
+/** @return array list of [selector, text], rules of the page before the general ones */
+function adminHelp(string $page): array {
+    $all = require __DIR__ . '/_help.php';
+    $help = [];
+    foreach (($all[$page] ?? []) + $all['*'] as $selector => $key) {
+        $help[] = [$selector, __a("ADMIN_HELP_$key")];
+    }
+    return $help;
+}
+
 function adminFooter(): void {
     ?>
 </div><!-- /.admin-container -->
 
 <script src="../lib/jquery/3.6.0/jquery.min.js"></script>
 <script src="../lib/bootstrap/4.6.0/js/bootstrap.bundle.min.js"></script>
+<script type="application/json" id="admin-help"><?= json_encode(adminHelp(basename($_SERVER['SCRIPT_NAME'])), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?></script>
+<script src="js/help.js?v=<?= filemtime(__DIR__ . '/js/help.js') ?>"></script>
+<?php if ($tour = adminTour(basename($_SERVER['SCRIPT_NAME']))): ?>
+<script type="application/json" id="admin-tour"><?= json_encode($tour, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?></script>
+<script src="js/tour.js?v=<?= filemtime(__DIR__ . '/js/tour.js') ?>"></script>
+<?php endif; ?>
 </body>
 </html>
 <?php

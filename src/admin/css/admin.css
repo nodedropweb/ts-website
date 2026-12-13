@@ -280,3 +280,50 @@ body.admin-body {
 .admin-body .dropdown-item:hover, .admin-body .dropdown-item.active { background: rgba(124, 92, 255, .25); color: #fff; }
 .admin-body .custom-control-input:checked ~ .custom-control-label::before { background-color: #7c5cff; border-color: #7c5cff; }
 .admin-body .theme-bg-placeholder { background: #15132a; }
+
+/* Guided tour: the spotlight darkens everything around the explained element */
+.tour-shield { position: fixed; inset: 0; z-index: 2000; }
+.tour-shield.is-dark { background: rgba(0, 0, 0, .7); }
+
+.tour-spot {
+    position: fixed;
+    z-index: 2001;
+    border: 2px solid #17a2b8;
+    border-radius: 6px;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, .7);
+    pointer-events: none;
+}
+
+.tour-box {
+    position: fixed;
+    z-index: 2002;
+    width: 340px;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100vh - 24px);
+    overflow: auto;
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(23, 162, 184, .5);
+    background: #1c1a30;
+    color: #e9e7f5;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+}
+
+.tour-box h5 { font-size: 1.05rem; color: #fff; }
+.tour-box p { color: inherit; }
+
+/* Help tooltip of buttons and options */
+.help-tip {
+    position: fixed;
+    z-index: 1990;
+    max-width: 280px;
+    padding: 6px 10px;
+    border: 1px solid rgba(23, 162, 184, .5);
+    border-radius: 6px;
+    background: #1c1a30;
+    color: #e9e7f5;
+    font-size: .8rem;
+    line-height: 1.35;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .45);
+    pointer-events: none;
+}

@@ -18,10 +18,10 @@ if (isset($_GET['flash'])) {
 ?>
 
 <div class="mb-3">
-    <a href="games-edit.php" class="btn btn-primary"><i class="fas fa-plus"></i> <?= htmlspecialchars(__a('ADMIN_GAMES_NEW')) ?></a>
+    <a href="games-edit.php" class="btn btn-primary" data-tour="game-new"><i class="fas fa-plus"></i> <?= htmlspecialchars(__a('ADMIN_GAMES_NEW')) ?></a>
 </div>
 
-<div class="card">
+<div class="card" data-tour="game-list">
     <div class="card-body p-0">
         <table class="table table-hover mb-0">
             <thead>

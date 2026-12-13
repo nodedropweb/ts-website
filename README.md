@@ -42,6 +42,8 @@
    - 4.8 [Switching the Theme](#48-switching-the-theme)
    - 4.9 [Embedded Media & Privacy](#49-embedded-media--privacy)
    - 4.10 [Games and "Now Playing"](#410-games-and-now-playing)
+   - 4.11 [Banners in the TeamSpeak Client](#411-banners-in-the-teamspeak-client)
+   - 4.12 [TeamSpeak Theme Downloads](#412-teamspeak-theme-downloads)
 5. [The Admin Panel](#5-the-admin-panel)
    - 5.1 [Accessing the Admin Panel](#51-accessing-the-admin-panel)
    - 5.2 [News](#52-news)
@@ -56,6 +58,7 @@
    - 5.11 [SEO & Social Media](#511-seo--social-media-settings)
    - 5.12 [Managing Games](#512-managing-games)
    - 5.13 [Roles and Access](#513-roles-and-access)
+   - 5.14 [Guided Tour and Help Texts](#514-guided-tour-and-help-texts)
 6. [Troubleshooting](#6-troubleshooting)
 7. [Security Notes](#7-security-notes)
 
@@ -297,6 +300,10 @@ The **Viewer** (accessible via the "Viewer" link in the navigation bar) shows a 
 - User icons and group badges are displayed (e.g. "Server Admin", "VIP")
 - The viewer refreshes automatically — no need to reload the page
 - **Hide Empty Channels:** A button in the viewer allows you to hide channels that are currently empty. Your preference is saved in a cookie and persists across page refreshes and visits.
+- **Channel strips:** a channel with its own channel banner gets a slim picture behind its row. The website looks for a file with the same name as the banner in `src/img/channel-banners/viewer/`; without that file the row stays plain.
+- **Channel info:** the **i** button opens the channel banner and description, with a button to join the channel. Password protected and hidden channels show nothing. Descriptions are reduced to simple formatting (bold, italic, underline, links, pictures of this website), and banners and pictures are only loaded from this website.
+- **Users:** hovering a name opens a small card with status, channel, server groups and connection facts.
+- **Avatars:** the card shows the user's TeamSpeak avatar, never the channel tree. Note that avatars are thereby visible to every visitor of the website; mention this in your privacy policy.
 
 This is useful for community members who want to see if their friends are online before launching TeamSpeak.
 
@@ -422,6 +429,25 @@ The **Games** page shows the games of your community, each with its own page. Th
 A cover shows **Now Playing** with the number of people, as long as somebody sits in a TeamSpeak channel of that game.
 
 The website also has an **imprint** and a **privacy policy** page, linked in the footer together with the consent settings. The privacy policy starts as a template: create `src/private/sql/datenschutz.html` with your own text.
+
+### 4.11 Banners in the TeamSpeak Client
+
+**Host banner.** `https://<your-domain>/teamspeak-banner/` delivers a 960×240 picture with the community name, a short line and the number of people online. It is rendered at most once a minute. In TeamSpeak, enter this address as the *banner graphics URL* of the virtual server. The texts are written in `src/teamspeak-banner/index.php`; change them there.
+
+**Channel banners.** The pictures are in `src/img/channel-banners/` (960×240) and are set per channel as the *channel banner URL*. As far as we know only TeamSpeak 5 and 6 show them; for the TeamSpeak 3 client the game channels also carry a cover in their description.
+
+**Games.** When a game is saved in the admin panel, pictures and channel description are made from its texts and title picture. With the box *Create a TeamSpeak channel* ticked (default for new games), a game without a channel gets one behind the other game channels. Channels with a banner or description written by hand are left alone. Deleting a game keeps its channel; remove it in TeamSpeak.
+
+**Other channels.** Their titles and subtitles are listed in `bin/channel-banners.php`; `php bin/channel-banners.php` draws them again. It does not change anything on the TeamSpeak server.
+
+### 4.12 TeamSpeak Theme Downloads
+
+The page `/teamspeak` offers client themes and explains their installation, why the community uses TeamSpeak instead of Discord, and what differs between TeamSpeak 3 and 6. Put the files into `src/downloads/teamspeak/`:
+
+- `WSKG-Neon-TeamSpeak6.zip`
+- `WSKG-Neon.ts3_style`
+
+The menu entry appears as soon as one of them is there. The folder is not part of the repository. File names are listed in `src/private/php/TeamSpeakThemes.php`, the texts in `src/private/locales/*/frontend.po`.
 
 ---
 
@@ -621,6 +647,14 @@ Under **TeamSpeak channels** you choose when the cover shows "Now Playing". Sub 
 Give a role under **Config → Manage roles and access**, to single people or to a TeamSpeak server group. The default guest group cannot be chosen, and you cannot remove your own admin access.
 
 > **Give the editor role only to people you trust.** Texts in news, FAQ and games are shown with unfiltered HTML, so an editor could place a script that runs in an admin's session.
+
+### 5.14 Guided Tour and Help Texts
+
+The admin dashboard starts a short tour on the first visit; the **Tour** button repeats it. The game list and the game form have tours of their own. Every button and option also shows a help text on mouse over or keyboard focus. Both exist in English and German.
+
+When adding a control, give it a rule in `src/admin/_help.php` and a text `ADMIN_HELP_…` in both `admin.po` files. Tour steps are listed in `adminTour()` in `src/admin/_layout.php`.
+
+**Careful:** the red bin in the text editor's toolbar deletes *all* uploaded pictures, including title pictures of games.
 
 ---
 

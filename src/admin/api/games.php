@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../_auth.php';
 requireEditor();
 
+use Wruczek\TSWebsite\GameChannels;
 use Wruczek\TSWebsite\GameStore;
 use Wruczek\TSWebsite\Utils\ImageUpload;
 
@@ -40,7 +41,17 @@ switch ($_POST['action'] ?? '') {
             }
         }
 
-        GameStore::i()->save($id, $input);
+        $gameId = GameStore::i()->save($id, $input);
+
+        // the game is saved; a problem with the TeamSpeak server only leads to a warning
+        try {
+            $base = 'https://' . $_SERVER['HTTP_HOST'] . rtrim(dirname($_SERVER['SCRIPT_NAME'], 3), '/');
+            GameChannels::sync($gameId, !empty($_POST['create_channel']), $base);
+        } catch (\Throwable $e) {
+            error_log('game channel: ' . $e->getMessage());
+            redirect('games-edit.php', 'ADMIN_GAMES_CHANNEL_FAILED', 'danger', ['id' => $gameId]);
+        }
+
         redirect('games.php', 'ADMIN_GAMES_SAVED');
 
     case 'translate':

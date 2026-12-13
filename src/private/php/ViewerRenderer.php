@@ -256,10 +256,12 @@ EOD;
         }
 
         $clientIcon = $this->getClientIcon($client);
+        // only the address: the picture is shown in the popover, never in the channel tree
+        $avatar = $isQuery ? "" : ClientAvatar::url((int) (string) $client["client_database_id"]);
         $suffixIcons = $this->getClientSuffixIcons($client, $clientServerGroups, 0);
 
         $html = <<<EOD
-<div class="client-container{0}" data-clientdbid="{1}" tabindex="0">
+<div class="client-container{0}" data-clientdbid="{1}"{5} tabindex="0">
     <span class="client-name">{2}{3}</span>
     <span class="client-icons">{4}</span>
 </div>
@@ -277,7 +279,8 @@ EOD;
             $client["client_database_id"],
             $clientIcon,
             $clientName,
-            $suffixIcons
+            $suffixIcons,
+            $avatar === "" ? "" : ' data-avatar="' . Utils::escape($avatar) . '"'
         );
     }
 

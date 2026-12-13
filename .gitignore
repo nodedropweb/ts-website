@@ -113,6 +113,7 @@ $RECYCLE.BIN/
 
 # Site content, not part of the program (backed up separately)
 src/uploads/
+src/downloads/
 src/img/games/
 src/private/sql/datenschutz.html
 src/private/dbconfig.php*

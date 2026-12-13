@@ -42,6 +42,8 @@
    - 4.8 [Theme wechseln](#48-theme-wechseln)
    - 4.9 [Eingebettete Medien & Datenschutz](#49-eingebettete-medien--datenschutz)
    - 4.10 [Spiele und „Wird gerade gespielt“](#410-spiele-und-wird-gerade-gespielt)
+   - 4.11 [Banner im TeamSpeak-Client](#411-banner-im-teamspeak-client)
+   - 4.12 [TeamSpeak-Themes zum Herunterladen](#412-teamspeak-themes-zum-herunterladen)
 5. [Das Admin-Panel](#5-das-admin-panel)
    - 5.1 [Zugang zum Admin-Panel](#51-zugang-zum-admin-panel)
    - 5.2 [News](#52-news)
@@ -56,6 +58,7 @@
    - 5.11 [SEO & Social Media](#511-seo--social-media-einstellungen)
    - 5.12 [Spiele verwalten](#512-spiele-verwalten)
    - 5.13 [Rollen und Zugriff](#513-rollen-und-zugriff)
+   - 5.14 [Geführte Tour und Hilfetexte](#514-geführte-tour-und-hilfetexte)
 6. [Fehlerbehebung](#6-fehlerbehebung)
 7. [Sicherheitshinweise](#7-sicherheitshinweise)
 
@@ -297,6 +300,10 @@ Der **Viewer** (über den Link „Viewer" in der Navigationsleiste erreichbar) z
 - Benutzer-Icons und Gruppen-Abzeichen werden angezeigt (z. B. „Server Admin", „VIP")
 - Der Viewer aktualisiert sich automatisch — kein manuelles Neuladen nötig
 - **Leere Kanäle ausblenden:** Ein Button im Viewer ermöglicht es, Kanäle ohne aktive Nutzer auszublenden. Diese Einstellung wird in einem Cookie gespeichert und bleibt auch beim Neuladen der Seite oder bei späteren Besuchen erhalten.
+- **Kanalstreifen:** Ein Kanal mit eigenem Kanalbanner bekommt ein schmales Bild hinter seiner Zeile. Die Website sucht dafür in `src/img/channel-banners/viewer/` eine Datei mit demselben Namen wie das Banner; fehlt sie, bleibt die Zeile schlicht.
+- **Kanalinfo:** Der Knopf **i** öffnet Kanalbanner und Beschreibung samt Knopf zum Betreten des Kanals. Passwortgeschützte und versteckte Kanäle zeigen nichts. Beschreibungen werden auf einfache Formatierung beschränkt (fett, kursiv, unterstrichen, Links, Bilder dieser Website), und Banner und Bilder werden nur von dieser Website geladen.
+- **Nutzer:** Beim Überfahren eines Namens öffnet sich eine kleine Karte mit Status, Kanal, Servergruppen und Verbindungsdaten.
+- **Avatare:** Die Karte zeigt den TeamSpeak-Avatar, der Kanalbaum nie. Damit sind Avatare für alle Besucher der Website sichtbar; erwähne das in deiner Datenschutzerklärung.
 
 Das ist praktisch für Community-Mitglieder, die sehen wollen, ob ihre Freunde online sind, bevor sie TeamSpeak öffnen.
 
@@ -422,6 +429,25 @@ Die Seite **Spiele** zeigt die Spiele deiner Community, jedes mit eigener Unters
 Ein Cover zeigt **Wird gerade gespielt** mit der Anzahl der Personen, solange jemand in einem TeamSpeak-Kanal dieses Spiels sitzt.
 
 Außerdem gibt es eine Seite für das **Impressum** und eine für die **Datenschutzerklärung**, beide samt Datenschutz-Einstellungen in der Fußzeile verlinkt. Die Datenschutzerklärung ist zunächst eine Vorlage: Lege `src/private/sql/datenschutz.html` mit deinem Text an.
+
+### 4.11 Banner im TeamSpeak-Client
+
+**Serverbanner.** `https://<deine-domain>/teamspeak-banner/` liefert ein Bild (960×240) mit dem Namen der Community, einem kurzen Spruch und der Zahl der Personen online. Es wird höchstens einmal pro Minute neu erzeugt. Trage diese Adresse in TeamSpeak als *Banner-Grafik-URL* des virtuellen Servers ein. Die Texte stehen in `src/teamspeak-banner/index.php`; dort änderst du sie.
+
+**Kanalbanner.** Die Bilder liegen in `src/img/channel-banners/` (960×240) und werden je Kanal als *Kanalbanner-URL* eingetragen. Soweit uns bekannt, zeigen sie nur TeamSpeak 5 und 6 an; für den TeamSpeak-3-Client haben die Spiele-Kanäle zusätzlich ein Cover in der Beschreibung.
+
+**Spiele.** Beim Speichern eines Spiels im Admin-Panel entstehen Bilder und Kanalbeschreibung aus seinen Texten und dem Titelbild. Ist *TeamSpeak-Kanal mit Banner anlegen* angehakt (bei neuen Spielen voreingestellt), bekommt ein Spiel ohne Kanal einen hinter den übrigen Spiele-Kanälen. Kanäle mit selbst gesetztem Banner oder eigener Beschreibung bleiben unangetastet. Wird ein Spiel gelöscht, bleibt sein Kanal bestehen; lösche ihn in TeamSpeak.
+
+**Übrige Kanäle.** Ihre Titel und Sprüche stehen in `bin/channel-banners.php`; `php bin/channel-banners.php` zeichnet sie neu. Am TeamSpeak-Server ändert das nichts.
+
+### 4.12 TeamSpeak-Themes zum Herunterladen
+
+Die Seite `/teamspeak` bietet Client-Themes an und erklärt die Installation, warum die Community TeamSpeak statt Discord nutzt und was TeamSpeak 3 und 6 unterscheidet. Lege die Dateien in `src/downloads/teamspeak/` ab:
+
+- `WSKG-Neon-TeamSpeak6.zip`
+- `WSKG-Neon.ts3_style`
+
+Der Menüpunkt erscheint, sobald eine davon dort liegt. Der Ordner gehört nicht zum Repository. Die Dateinamen stehen in `src/private/php/TeamSpeakThemes.php`, die Texte in `src/private/locales/*/frontend.po`.
 
 ---
 
@@ -621,6 +647,14 @@ Unter **TeamSpeak-Kanäle** legst du fest, wann das Cover „Wird gerade gespiel
 Vergeben wird eine Rolle unter **Konfiguration → Rollen und Zugriff verwalten**, an einzelne Personen oder an eine TeamSpeak-Servergruppe. Die Standard-Gastgruppe steht nicht zur Wahl, und den eigenen Admin-Zugriff kannst du dir nicht entziehen.
 
 > **Gib die Redakteur-Rolle nur an Vertrauenspersonen.** Texte in News, FAQ und Spielen werden mit HTML ungefiltert ausgegeben; ein Redakteur könnte also ein Skript einbauen, das in der Sitzung eines Admins läuft.
+
+### 5.14 Geführte Tour und Hilfetexte
+
+Die Admin-Übersicht startet beim ersten Besuch eine kurze Tour; der Knopf **Tour** wiederholt sie. Spieleliste und Spieleformular haben eigene Touren. Außerdem zeigt jeder Knopf und jede Option beim Überfahren oder bei Tastaturfokus einen Hilfetext. Beides gibt es auf Deutsch und Englisch.
+
+Ein neues Bedienelement braucht eine Regel in `src/admin/_help.php` und einen Text `ADMIN_HELP_…` in beiden `admin.po`-Dateien. Die Schritte der Tour stehen in `adminTour()` in `src/admin/_layout.php`.
+
+**Vorsicht:** Der rote Papierkorb in der Werkzeugleiste des Texteditors löscht *alle* hochgeladenen Bilder, auch Titelbilder von Spielen.
 
 ---
 

@@ -72,7 +72,7 @@ if (isset($_GET['flash'])) {
 
     <div class="row">
         <div class="col-lg-8">
-            <div class="card mb-3">
+            <div class="card mb-3" data-tour="game-texts">
                 <div class="card-body">
                     <?php
                     $textField('title', 'ADMIN_GAMES_NAME', 120, true);
@@ -82,7 +82,7 @@ if (isset($_GET['flash'])) {
                     <?php renderEditor('description', (string) ($game['description'] ?? ''), 'game-description'); ?>
                 </div>
             </div>
-            <div class="card mb-3">
+            <div class="card mb-3" data-tour="game-channels">
                 <div class="card-header"><?= htmlspecialchars(__a('ADMIN_GAMES_CHANNELS')) ?></div>
                 <div class="card-body">
                     <p class="text-muted small"><?= htmlspecialchars(__a('ADMIN_GAMES_CHANNELS_HINT')) ?></p>
@@ -90,6 +90,10 @@ if (isset($_GET['flash'])) {
                         <input type="hidden" name="catch_all" value="0">
                         <input type="checkbox" class="custom-control-input" id="game-catch-all" name="catch_all" value="1"<?= !empty($game['catch_all']) ? ' checked' : '' ?>>
                         <label class="custom-control-label" for="game-catch-all"><?= htmlspecialchars(__a('ADMIN_GAMES_CATCH_ALL')) ?></label>
+                    </div>
+                    <div class="custom-control custom-checkbox mb-3" data-tour="game-create-channel">
+                        <input type="checkbox" class="custom-control-input" id="game-create-channel" name="create_channel" value="1"<?= $game ? '' : ' checked' ?>>
+                        <label class="custom-control-label" for="game-create-channel"><?= htmlspecialchars(__a('ADMIN_GAMES_CREATE_CHANNEL')) ?></label>
                     </div>
                     <?php if ($channels === null): ?>
                         <p class="mb-0"><?= htmlspecialchars(__a('ADMIN_GAMES_CHANNELS_OFFLINE')) ?></p>
@@ -116,7 +120,7 @@ if (isset($_GET['flash'])) {
                         <label for="game-website"><?= htmlspecialchars(__a('ADMIN_GAMES_WEBSITE')) ?></label>
                         <input type="url" class="form-control" id="game-website" name="website" maxlength="255" placeholder="https://" value="<?= $value('website') ?>">
                     </div>
-                    <div class="form-group">
+                    <div class="form-group" data-tour="game-cover">
                         <label for="game-cover"><?= htmlspecialchars(__a('ADMIN_GAMES_COVER')) ?></label>
                         <?php if (!empty($game['cover'])): ?>
                             <img src="../<?= $value('cover') ?>" alt="" class="img-fluid rounded mb-2">
@@ -145,7 +149,7 @@ if (isset($_GET['flash'])) {
                     </div>
                 </div>
                 <div class="card-footer text-right">
-                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> <?= htmlspecialchars(__a('ADMIN_BTN_SAVE')) ?></button>
+                    <button type="submit" class="btn btn-primary" data-tour="game-save"><i class="fas fa-save"></i> <?= htmlspecialchars(__a('ADMIN_BTN_SAVE')) ?></button>
                 </div>
             </div>
         </div>

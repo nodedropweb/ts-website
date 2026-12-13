@@ -169,6 +169,11 @@
                 <li class="nav-item{if $navActiveIndex === 5} active{/if}">
                     <a class="nav-link" href="faq"><i class="far fa-question-circle"></i>{_"NAV_FAQ"}</a>
                 </li>
+                {if \Wruczek\TSWebsite\TeamSpeakThemes::available()}
+                    <li class="nav-item{if $navActiveIndex === 7} active{/if}">
+                        <a class="nav-link" href="teamspeak"><i class="fas fa-paint-brush"></i>{_"NAV_TSTHEME"}</a>
+                    </li>
+                {/if}
             </ul>
             <ul class="navbar-nav ml-md-auto">
 

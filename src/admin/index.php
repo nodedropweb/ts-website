@@ -11,11 +11,24 @@ requireEditor();
 $newsCount = (new \Wruczek\TSWebsite\News\DefaultNewsStore())->getNewsCount();
 $faqCount  = DatabaseUtils::i()->getDb()->count('faq');
 $siteTitle = Config::get('website_title', 'TS-Website');
+\Wruczek\TSWebsite\GameStore::i()->ensureTable();
+$gameCount = count(\Wruczek\TSWebsite\GameStore::i()->getAll());
 
 adminHeader('Dashboard', '');
 ?>
 
 <div class="row">
+    <div class="col-md-4 mb-3">
+        <div class="card h-100" data-tour="card-games">
+            <div class="card-body text-center">
+                <i class="fas fa-dice-d20 fa-2x mb-2 text-success"></i>
+                <h5 class="card-title"><?= htmlspecialchars(__a('ADMIN_NAV_GAMES')) ?></h5>
+                <p class="display-4"><?= $gameCount ?></p>
+                <a href="games.php" class="btn btn-success btn-sm"><?= htmlspecialchars(__a('ADMIN_BTN_MANAGE')) ?></a>
+                <a href="games-edit.php" class="btn btn-outline-success btn-sm"><i class="fas fa-plus"></i> <?= htmlspecialchars(__a('ADMIN_GAMES_NEW')) ?></a>
+            </div>
+        </div>
+    </div>
     <div class="col-md-4 mb-3">
         <div class="card h-100">
             <div class="card-body text-center">

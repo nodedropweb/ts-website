@@ -16,6 +16,8 @@ function refreshViewer() {
     $.ajax({
         url: "api/getviewerhtml.php",
         success: function (result) {
+            // the rows are replaced, an open popover would stay forever
+            $(".client-popover").remove()
             $(".viewer-container").html(result)
             updateHooks()
             showData()
@@ -109,7 +111,7 @@ function updateHooks() {
             return '<div class="status-loader position-relative p-3"><div class="loader"></div></div>'
         },
         html: true,
-        template: '<div class="popover" role="tooltip"><h3 class="popover-header"></h3><div class="popover-body"></div></div>',
+        template: '<div class="popover client-popover" role="tooltip"><h3 class="popover-header"></h3><div class="popover-body"></div></div>',
         placement: "bottom",
         trigger: "manual"
     })
@@ -151,6 +153,45 @@ $("#channel-info-modal [data-connect]").on("click", function () {
     window.location = "ts3server://" + TS3_DISPLAY_IP + "/?cid=" + $(this).data("cid")
 })
 
+// Content of the popover of a user: name and state, groups and times
+function clientCard(el, data) {
+    var row = el.closest(".client-container")
+    var channel = row.parent().children(".channel").find(".channel-name").text().replace(/[║╔╝]/g, "").trim()
+
+    var state = ["online", VIEWER_LANG.status_online]
+    if (Number(data.client_output_muted)) state = ["muted", VIEWER_LANG.sound_muted]
+    else if (Number(data.client_input_muted)) state = ["muted", VIEWER_LANG.mic_muted]
+    if (Number(data.client_away)) {
+        state = ["away", data.client_away_message ? VIEWER_LANG.away + ": " + data.client_away_message : VIEWER_LANG.away]
+    }
+
+    // the picture of the person, or the first letter of the name
+    var avatar = row.attr("data-avatar")
+    var picture = avatar
+        ? '<img class="cp-avatar" src="' + escapeHtml(avatar) + '" width="56" height="56" alt="">'
+        : '<span class="cp-avatar">' + escapeHtml(Array.from(String(data.client_nickname).trim())[0] || "?") + '</span>'
+
+    var groups = row.find(".client-icons img").map(function () {
+        var name = $(this).attr("data-original-title") || $(this).attr("title")
+        return name ? '<li><img src="' + escapeHtml($(this).attr("src")) + '" alt="">' + escapeHtml(name) + '</li>' : ""
+    }).get().join("")
+
+    var fact = function (icon, label, value) {
+        return '<li><i class="fas fa-fw ' + icon + '" aria-hidden="true"></i><span>' + label + '</span><b>' + escapeHtml(value) + '</b></li>'
+    }
+
+    return '<div class="cp-head">'
+        + picture
+        + '<div><div class="cp-name">' + escapeHtml(data.client_nickname) + '</div>'
+        + '<div class="cp-state is-' + state[0] + '">' + escapeHtml(state[1]) + (channel ? " · " + escapeHtml(channel) : "") + '</div></div></div>'
+        + (groups ? '<ul class="cp-groups">' + groups + '</ul>' : "")
+        + '<ul class="cp-facts">'
+        + fact("fa-bolt", VIEWER_LANG.last_active, dayjs().subtract(Math.round(data.client_idle_time / 1000), "second").fromNow())
+        + fact("fa-clock", VIEWER_LANG.online_time, dayjs.unix(data.client_lastconnected).fromNow(true))
+        + fact("fa-calendar-alt", VIEWER_LANG.first_joined, dayjs.unix(data.client_created).fromNow())
+        + '</ul>'
+}
+
 // Popover helper
 function showPopover(el) {
     el.popover("show")
@@ -189,26 +230,7 @@ function showPopover(el) {
                     return dayjs.unix(timestamp).fromNow(skipSuffix)
                 }
 
-                var data = result.data
-                var title = escapeHtml(data.client_nickname)
-
-                var idleSeconds = Math.round(data.client_idle_time / 1000)
-                var onlineTimestamp = data.client_lastconnected
-                var createdTimestamp = data.client_created
-
-                var clientInfo = [
-                    [VIEWER_LANG.last_active,  describeSeconds(idleSeconds)],
-                    [VIEWER_LANG.online_time,   describeTimestamp(onlineTimestamp)],
-                    [VIEWER_LANG.first_joined,  describeTimestamp(createdTimestamp, false)]
-                ]
-
-                var body = '<table>'
-                clientInfo.forEach(function (entry) {
-                    body += '<tr><td><b>' + entry[0] + '&nbsp;</b></td><td>' + entry[1] + '</td></tr>'
-                })
-                body += '</table>'
-
-                updatePopover(popoverId, title, body)
+                updatePopover(popoverId, "", clientCard(el, result.data))
             },
             error: function () {
                 updatePopover(popoverId, "Ajax error", VIEWER_LANG.viewer_error)
