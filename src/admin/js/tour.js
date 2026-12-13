@@ -60,6 +60,7 @@
         index = i
         var step = steps[i]
         box.textContent = ""
+        element("span", "", element("div", "tour-progress", box)).style.width = (i + 1) / steps.length * 100 + "%"
         element("h5", "", box, step.title).id = "tour-title"
         element("p", "mb-3", box, step.text)
 
@@ -74,7 +75,7 @@
         var last = i === steps.length - 1
         if (!last) button(data.labels.skip, "btn-link", close)
         if (i > 0) button(data.labels.back, "btn-outline-secondary", function () { show(i - 1) })
-        var next = button(last ? data.labels.done : data.labels.next, "btn-info", function () {
+        var next = button(last ? data.labels.done : data.labels.next, "btn-primary", function () {
             last ? close() : show(i + 1)
         })
 
