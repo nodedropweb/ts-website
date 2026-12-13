@@ -1,6 +1,6 @@
 # ts-website — User & Administrator Documentation
 
-![ts-website screenshot](docs/ts-website.png)
+![ts-website home page](docs/screenshots/home.png)
 
 **Version:** 3.0 · **Language:** English  
 *🇩🇪 [Deutsche Version](docs/README.de.md)*
