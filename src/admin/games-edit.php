@@ -165,7 +165,7 @@ if (isset($_GET['flash'])) {
         foreach (LanguageUtils::i()->getLanguages() as $language):
             $code = strtolower($language->getLanguageCode());
             if ($code === GameStore::i()->contentLanguage() || !in_array($code, I18n::availableLocales(), true)) continue; ?>
-            <a class="btn btn-sm mb-1 <?= isset($done[$code]) ? 'btn-success' : 'btn-outline-secondary' ?>" href="games-translate.php?id=<?= (int) $game['gameid'] ?>&amp;lang=<?= htmlspecialchars($code) ?>"><?= htmlspecialchars($language->getLanguageNameNative()) ?><?= isset($done[$code]) ? ' ✓' : '' ?></a>
+            <a class="btn btn-sm mb-1 <?= isset($done[$code]) ? 'btn-success' : 'btn-outline-secondary' ?>" href="games-translate.php?id=<?= (int) $game['gameid'] ?>&amp;to=<?= htmlspecialchars($code) ?>"><?= htmlspecialchars($language->getLanguageNameNative()) ?><?= isset($done[$code]) ? ' ✓' : '' ?></a>
         <?php endforeach; ?>
     </div>
 </div>

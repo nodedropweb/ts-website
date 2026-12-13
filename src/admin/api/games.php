@@ -61,7 +61,7 @@ switch ($_POST['action'] ?? '') {
         } catch (\InvalidArgumentException $e) {
             redirect('games.php', 'ADMIN_MSG_BAD_INPUT', 'danger');
         }
-        redirect('games-translate.php', 'ADMIN_GAMES_SAVED', 'success', $idParam + ['lang' => $locale]);
+        redirect('games-translate.php', 'ADMIN_GAMES_SAVED', 'success', $idParam + ['to' => $locale]);
 
     case 'shots_add':
         $game = $id ? GameStore::i()->get($id) : null;

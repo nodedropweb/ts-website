@@ -14,7 +14,8 @@ use Wruczek\TSWebsite\Utils\Language\LanguageUtils;
 GameStore::i()->ensureTable();
 
 $game = GameStore::i()->get((int) ($_GET['id'] ?? 0));
-$code = strtolower((string) ($_GET['lang'] ?? ''));
+// not "lang": that parameter switches the language of the admin area (_layout.php)
+$code = strtolower((string) ($_GET['to'] ?? ''));
 
 if (!$game || $code === GameStore::i()->contentLanguage() || !in_array($code, I18n::availableLocales(), true)) {
     header('Location: games.php');
