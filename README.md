@@ -7,6 +7,18 @@
 
 ---
 
+## Screenshots
+
+| Games | Server viewer |
+|---|---|
+| ![Games](docs/screenshots/games-wide.jpg) | ![Server viewer](docs/screenshots/viewer-wide.jpg) |
+
+**On a phone**
+
+<img src="docs/screenshots/games-narrow.jpg" alt="Games, On a phone" width="270"> <img src="docs/screenshots/viewer-narrow.jpg" alt="Server viewer, On a phone" width="270">
+
+---
+
 ## Table of Contents
 
 1. [What is ts-website?](#1-what-is-ts-website)
