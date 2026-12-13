@@ -49,6 +49,11 @@ class TeamSpeakUtils {
             $password = $this->configUtils->getValue("query_password");
 
             try {
+                // without login data do not even try: TeamSpeak bans an address after failed logins
+                if ((string) $username === "" || (string) $password === "") {
+                    throw new \Exception("The TeamSpeak query login is not configured");
+                }
+
                 $tsNodeHost = TeamSpeak3::factory("serverquery://$hostname:$queryport/?timeout=3");
                 $tsNodeHost->login($username, $password);
                 $this->tsNodeHost = $tsNodeHost;
