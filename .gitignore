@@ -120,3 +120,6 @@ src/private/dbconfig.php*
 # Backups made by tsw.phar (contain passwords)
 backups/
 src/private/SETUP_TOKEN
+
+# Claude Code settings, local to each machine
+.claude/
