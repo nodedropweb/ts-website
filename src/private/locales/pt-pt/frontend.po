@@ -21,12 +21,6 @@ msgstr "Banir"
 msgid "AUTHORS"
 msgstr "MiguelNdeCarvalho"
 
-msgid "COOKIEALERT_MESSAGE"
-msgstr "<b>Gostas de cookies?</b> &#x1F36A; Nós usamos cookies para termos a certeza que vais ter a melhor experiência no nosso site. <a href=\"https://support.mozilla.org/en-US/kb/cookies-information-websites-store-on-your-computer\" target=\"_blank\">Saber mais</a>"
-
-msgid "COOKIEALERT_AGREE"
-msgstr "Eu concordo"
-
 msgid "OUTDATED_DATA"
 msgstr "<b>Aviso!</b> Alguma informação não pode ser obtida. Mostrando informação desatualizada de {0}."
 

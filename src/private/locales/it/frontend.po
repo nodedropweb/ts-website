@@ -21,12 +21,6 @@ msgstr "Ban"
 msgid "AUTHORS"
 msgstr "alsoGAMER <nextgamer3152@gmail.com>"
 
-msgid "COOKIEALERT_MESSAGE"
-msgstr "<b>Ti piacciono i biscotti?</b> &#x1F36A; Noi usiamo i cookies per darti la migliore esperienza sul nostro sito. <a href=\"https://support.mozilla.org/it/kb/Gestione%20dei%20cookie#w_che-cosa-ae-un-cookie\" target=\"_blank\">Scopri di più</a>"
-
-msgid "COOKIEALERT_AGREE"
-msgstr "Accetto"
-
 msgid "OUTDATED_DATA"
 msgstr "<b>Attenzione!</b> Alcune informazioni non possono essere ottenute ora. Ti sto mostrando dati non aggiornati da {0}."
 

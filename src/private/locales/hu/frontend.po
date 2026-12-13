@@ -21,12 +21,6 @@ msgstr "Ban"
 msgid "AUTHORS"
 msgstr "Wruczek <wruczekk@gmail.com>"
 
-msgid "COOKIEALERT_MESSAGE"
-msgstr "<b>Ez az oldal sütiket használ.</b> &#x1F36A; A sütiket annak érdekében használjuk, hogy a legjobb élményt biztosítsuk a weboldalunkon.<a href=\"https://support.mozilla.org/hu/kb/sutik-informacio-amelyet-weboldalak-tarolnak-szami\" target=\"_blank\">Tudj meg többet</a>"
-
-msgid "COOKIEALERT_AGREE"
-msgstr "Elfogadom"
-
 msgid "OUTDATED_DATA"
 msgstr "<b>Figyelem!</b> Néhány információ jelenleg nem érhető el. Elavult adatok megjelenítése {0}."
 

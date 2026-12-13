@@ -21,12 +21,6 @@ msgstr "封禁"
 msgid "AUTHORS"
 msgstr "ZeusGamingPlay<zeusgamingplay@126.com>"
 
-msgid "COOKIEALERT_MESSAGE"
-msgstr "<b>不想反复重新登录吗？</b> &#x1F36A; 我们使用Cookies 来改善本站的用户体验！ <a href=\"https://support.mozilla.org/en-US/kb/cookies-information-websites-store-on-your-computer\" target=\"_blank\">了解更多</a>"
-
-msgid "COOKIEALERT_AGREE"
-msgstr "我同意"
-
 msgid "OUTDATED_DATA"
 msgstr "<b>警告！</b> 本页面部分功能当前可能无法正常运作，部分信息可能并非实时更新，该部分数据来自 {0}."
 

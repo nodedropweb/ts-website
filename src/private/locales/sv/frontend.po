@@ -18,9 +18,6 @@ msgstr "H:i"
 msgid "BANS_HEADER_TARGET"
 msgstr "Förbud"
 
-msgid "COOKIEALERT_AGREE"
-msgstr "jag håller med"
-
 msgid "OUTDATED_DATA"
 msgstr "<b>Varning!</b> Viss information kan inte erhållas nu. Visar inaktuell data från {0}."
 

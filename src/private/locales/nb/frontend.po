@@ -21,12 +21,6 @@ msgstr "Forbud"
 msgid "AUTHORS"
 msgstr "Patryk Gawin <allthebest.pl@gmail.com>"
 
-msgid "COOKIEALERT_MESSAGE"
-msgstr "<b>Liker du informasjonskapsel?</b> &#x1F36A; Vi bruker informasjonskapsler for å sikre at du får den beste opplevelsen på nettstedet vårt. <a href=\"https://support.mozilla.org/no/kb/infokapsler-informasjon-nettsteder-lagrer-p%C3%A5-datamaskinen-din\" target=\"_blank\">Les mer</a>"
-
-msgid "COOKIEALERT_AGREE"
-msgstr "Jeg godkjenner"
-
 msgid "OUTDATED_DATA"
 msgstr "<b>OBS!</b> Noe informasjon kan ikke fås nå. Viser utdaterte data fra {0}."
 

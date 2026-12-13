@@ -15,12 +15,6 @@ msgstr "H:i"
 msgid "AUTHORS"
 msgstr "R3TR0Piha <protony16@gmail.com>"
 
-msgid "COOKIEALERT_MESSAGE"
-msgstr "<b>Da li voliš kolačiće?</b> &#x1F36A; Ova stranica koristi kolačiće za najbolje doživljaje!. <a href=\"https://support.mozilla.org/en-US/kb/cookies-information-websites-store-on-your-computer\" target=\"_blank\">Pročitaj više</a>"
-
-msgid "COOKIEALERT_AGREE"
-msgstr "Prihvaćam"
-
 msgid "OUTDATED_DATA"
 msgstr "<b>Upozorenje!</b> Neke informacije su nedostupne. Prikazuju se zastarjeli podaci od {0}."
 

@@ -27,17 +27,6 @@ $(function () {
     }, 1000 * 60);
     // END Time functions
 
-    // START Cookies
-    if (!Cookies.get("tswebsite_cookie_consent")) {
-        $(".cookiealert").addClass("show");
-    }
-
-    $(".acceptcookies").click(function () {
-        Cookies.set("tswebsite_cookie_consent", true, {expires: 365});
-        $(".cookiealert").removeClass("show");
-    });
-    // END Cookies
-
     $('*[data-connectionproblem="trigger"]').click(function (e) {
         e.preventDefault()
         $(this).siblings('*[data-connectionproblem="hidden"]').show();

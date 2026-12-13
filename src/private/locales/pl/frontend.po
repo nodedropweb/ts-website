@@ -24,12 +24,6 @@ msgstr "Ban"
 msgid "AUTHORS"
 msgstr "Wruczek <wruczekk@gmail.com>"
 
-msgid "COOKIEALERT_MESSAGE"
-msgstr "<b>Lubisz ciasteczka?</b> &#x1F36A; Używamy ciasteczek, aby zapewnić najwyższą jakość usług. <a href=\"https://support.mozilla.org/pl/kb/ciasteczka\" target=\"_blank\">Dowiedz się więcej</a>"
-
-msgid "COOKIEALERT_AGREE"
-msgstr "Zgadzam się"
-
 msgid "OUTDATED_DATA"
 msgstr "<b>Uwaga!</b> Niektóre dane nie mogą być teraz uzyskane. Pokazuje nieaktualne dane z {0}."
 

@@ -18,12 +18,6 @@ msgstr "Бан"
 msgid "AUTHORS"
 msgstr "fyfywka <fyfywka@gmail.com>"
 
-msgid "COOKIEALERT_MESSAGE"
-msgstr "<b>Вам подобаються куки?</b>&#x1F36A; Ми використовуємо куки, щоб забезпечити найкращий досвід на нашому вебсайті. <a href=\"https://support.mozilla.org/ru/kb/kuki-informaciya-kotoruyu-veb-sajty-hranyat-na-vas\" target=\"_blank\">Дізнатися більше</a>"
-
-msgid "COOKIEALERT_AGREE"
-msgstr "Я згоден"
-
 msgid "OUTDATED_DATA"
 msgstr "<b>Увага!</b> Не вдалося отримати актуальну інформацію з сервера. Відображається інформація {0}"
 

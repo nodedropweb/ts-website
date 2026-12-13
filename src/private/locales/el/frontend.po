@@ -21,12 +21,6 @@ msgstr "Αποκλεισμός"
 msgid "AUTHORS"
 msgstr "Alligatoras <contact@alligatoras.eu>"
 
-msgid "COOKIEALERT_MESSAGE"
-msgstr "<b>Σας αρέσουν τα cookies;</b> &#x1F36A; Χρησιμοποιούμε cookies για να εξασφαλίσουμε ότι έχετε την καλύτερη εμπειρία στον ιστότοπό μας. <a href=\"https://support.mozilla.org/el-gr/kb/cookies-information-websites-store-on-your-computer\" target=\"_blank\">Μάθετε περισσότερα</a>"
-
-msgid "COOKIEALERT_AGREE"
-msgstr "Συμφωνώ"
-
 msgid "OUTDATED_DATA"
 msgstr "<b>Προσοχή!</b> Ορισμένες πληροφορίες δεν μπορούν να ληφθούν τώρα. Εμφάνιση παρωχημένων δεδομένων από {0}."
 

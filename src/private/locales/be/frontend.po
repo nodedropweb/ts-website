@@ -15,12 +15,6 @@ msgstr "H:i"
 msgid "AUTHORS"
 msgstr "kidi <admin@goodgame.by>"
 
-msgid "COOKIEALERT_MESSAGE"
-msgstr "<b>Вам падабаюцца куки?</b> &#x1F36A; Мы выкарыстоўваем куки для забеспячэння найлепшага вопыту на нашым сайце. <a href=\"https://support.mozilla.org/ru/kb/kuki-informaciya-kotoruyu-veb-sajty-hranyat-na-vas\" target=\"_blank\">Даведацца больш</a>"
-
-msgid "COOKIEALERT_AGREE"
-msgstr "Я згодны"
-
 msgid "OUTDATED_DATA"
 msgstr "<b>Увага!</b> Не ўдалося атрымаць актуальную інфармацыю з сервера. Адлюстроўваецца інфармацыя ад {0}"
 

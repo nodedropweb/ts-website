@@ -18,12 +18,6 @@ msgstr "Baneo"
 msgid "AUTHORS"
 msgstr "NOX <nox@talkers.pro>"
 
-msgid "COOKIEALERT_MESSAGE"
-msgstr "<b>¿Te gustan las cookies?</b> &#x1F36A; Utilizamos cookies para asegurarnos de que obtengas la mejor experiencia en nuestro sitio web.  <a href=\"https://support.mozilla.org/es/kb/cookies-informacion-que-los-sitios-web-guardan-en-\" target=\"_blank\">Más información</a>"
-
-msgid "COOKIEALERT_AGREE"
-msgstr "Estoy de acuerdo"
-
 msgid "OUTDATED_DATA"
 msgstr "<b>¡Aviso!</b> No se puede obtener información en este momento. Mostrando datos obsoletos de {0}."
 

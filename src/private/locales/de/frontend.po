@@ -24,12 +24,6 @@ msgstr "Bann"
 msgid "AUTHORS"
 msgstr "Bluscream <bluscream@no-reply.github.com>\nderrobin154 <derrobin154@gmail.com>\nFreakyFP <info@hardcoregamers.de>"
 
-msgid "COOKIEALERT_MESSAGE"
-msgstr "<b>Magst du Kekse?</b> &#x1F36A; Wir nutzen Cookies um ihnen das bestmögliche Erlebnis auf unserer Webseite zu ermöglichen. <a href=\"https://support.mozilla.org/de/kb/cookies-informationen-websites-auf-ihrem-computer\" target=\"_blank\">Mehr erfahren</a>"
-
-msgid "COOKIEALERT_AGREE"
-msgstr "Ich stimme zu"
-
 msgid "OUTDATED_DATA"
 msgstr "<b>Warnung!</b> Einige Informationen konnten nicht abgerufen werden. Zeige veraltete Informationen von {0}."
 

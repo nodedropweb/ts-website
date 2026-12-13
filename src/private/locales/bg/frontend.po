@@ -24,12 +24,6 @@ msgstr "забрана"
 msgid "AUTHORS"
 msgstr "toster234 <contact@toster.dev>"
 
-msgid "COOKIEALERT_MESSAGE"
-msgstr "<b>Харесвате ли бисквитки?</b> &#x1F36A; Използваме „бисквитки“, за да гарантираме най-доброто преживяване на нашия уебсайт. <a href=\"https://bg.wikipedia.org/wiki/HTTP-%D0%B1%D0%B8%D1%81%D0%BA%D0%B2%D0%B8%D1%82%D0%BA%D0%B0\" target=\"_blank\">Научете повече</a>"
-
-msgid "COOKIEALERT_AGREE"
-msgstr "съгласен съм"
-
 msgid "OUTDATED_DATA"
 msgstr "<b>Внимание!</b> Някои данни не могат да бъдат получени сега. Показват се остарели данни от {0}."
 

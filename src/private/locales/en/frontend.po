@@ -567,13 +567,7 @@ msgid "PRIVACY_TITLE"
 msgstr "Privacy policy"
 
 
-# ── Cookie and consent notice for YouTube and Vimeo videos ────────────────────
-
-msgid "COOKIEALERT_MESSAGE"
-msgstr "<b>Do you like cookies?</b> &#x1F36A; We use cookies to ensure you get the best experience on our website. <a href=\"http://cookiesandyou.com/\" target=\"_blank\">Learn more</a>"
-
-msgid "COOKIEALERT_AGREE"
-msgstr "I agree"
+# ── Consent notice for YouTube and Vimeo videos ────────────────────
 
 msgid "KLARO_NOTICE"
 msgstr "This page embeds external media (YouTube, Vimeo). Please agree so that the embedded content can be loaded."

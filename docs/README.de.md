@@ -530,7 +530,6 @@ Häufige Einstellungen:
 | **News aktiviert** | News-Bereich ein- oder ausblenden |
 | **Bans aktiviert** | Öffentliche Banliste ein- oder ausblenden |
 | **Assigner aktiviert** | Gruppen-Assigner ein- oder ausblenden |
-| **Cookie-Hinweis** | DSGVO-Cookie-Hinweisbanner aktivieren oder deaktivieren |
 
 Nach dem Ändern einer Einstellung auf **Speichern** klicken. Die meisten Änderungen wirken sofort; falls sich etwas nicht aktualisiert, versuche den Cache zu leeren mit `php tsw.phar cache:clear`.
 

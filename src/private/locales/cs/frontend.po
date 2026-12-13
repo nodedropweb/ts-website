@@ -21,12 +21,6 @@ msgstr "Ban"
 msgid "AUTHORS"
 msgstr "MiKE <mike@fungame.eu>\nOndřej Niesner <>"
 
-msgid "COOKIEALERT_MESSAGE"
-msgstr "<b>Tato stránka používá soubory cookies</b> &#x1F36A; Používáme cookies pro zajištění plynulé funkčnosti našich stránek  <a href=\"https://support.mozilla.org/cs/kb/cookies-informace-ktere-si-weby-ukladaji-do-vaseho\" target=\"_blank\">Zjistit více</a>"
-
-msgid "COOKIEALERT_AGREE"
-msgstr "Souhlasím"
-
 msgid "OUTDATED_DATA"
 msgstr "<b>Varování!</b> Některé informace momentálně nemohou být načteny. Zobrazuji neaktuální data z {0}."
 

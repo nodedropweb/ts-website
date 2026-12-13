@@ -21,12 +21,6 @@ msgstr "Ban"
 msgid "AUTHORS"
 msgstr "toster234 <contact@toster.dev>\nT.S."
 
-msgid "COOKIEALERT_MESSAGE"
-msgstr "<b>Houd je van cookies?</b> &#x1F36A; We gebruiken cookies om de hoogste kwaliteit van de services te garanderen. <a href=\"https://support.mozilla.org/nl/products/firefox/protect-your-privacy/cookies\" target=\"_blank\">Meer informatie</a>"
-
-msgid "COOKIEALERT_AGREE"
-msgstr "Ik ben het ermee eens"
-
 msgid "OUTDATED_DATA"
 msgstr "<b>Uitkijken!</b> Sommige gegevens kunnen nu niet worden verkregen. Het laat verouderde gegevens zien {0}"
 

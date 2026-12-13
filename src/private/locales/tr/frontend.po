@@ -18,12 +18,6 @@ msgstr "Yasak"
 msgid "AUTHORS"
 msgstr "Uldin <muratbeylbyprof@gmail.com>"
 
-msgid "COOKIEALERT_MESSAGE"
-msgstr "<b>Çerezleri sever misin?</b> &#x1F36A; Web sitemizde en iyi deneyimi yaşamanızı sağlamak için çerezleri kullanıyoruz. <a href=\"https://support.mozilla.org/tr/kb/cerezler-web-sitelerinin-bilgisayarinizda-depoladi\" target=\"_blank\">Daha fazla bilgi edinin</a>"
-
-msgid "COOKIEALERT_AGREE"
-msgstr "Kabul ediyorum"
-
 msgid "OUTDATED_DATA"
 msgstr "<b>Uyarı!</b> Bazı bilgiler şimdi alınamıyor. {0} 'daki güncel olmayan veriler gösteriliyor."
 

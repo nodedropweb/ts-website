@@ -21,12 +21,6 @@ msgstr "Ban"
 msgid "AUTHORS"
 msgstr "Wruczek <wruczekk@gmail.com>"
 
-msgid "COOKIEALERT_MESSAGE"
-msgstr "<b>Gosta de cookies?</b> &#x1F36A; Usamos cookies para garantir que você obtenha a melhor experiência em nosso site. <a href=\"https://support.mozilla.org/en-US/kb/cookies-information-websites-store-on-your-computer\" target=\"_blank\"> Saiba mais</a>"
-
-msgid "COOKIEALERT_AGREE"
-msgstr "Aceito"
-
 msgid "OUTDATED_DATA"
 msgstr "<b>Atenção!</b> Algumas informações não podem ser obtidas agora. Mostrando dados desatualizados de {0}."
 

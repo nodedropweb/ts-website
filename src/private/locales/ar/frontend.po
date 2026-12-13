@@ -21,12 +21,6 @@ msgstr "حظر"
 msgid "AUTHORS"
 msgstr "HoRiiZeN <info@cenka.xyz>"
 
-msgid "COOKIEALERT_MESSAGE"
-msgstr "<b>هل تحب الكوكيز?</b> &#x1F36A; نستخدم الكوكيز لنضمن حصولك على أفضل تجربة في موقعنا. <a href=\"https://support.mozilla.org/en-US/kb/cookies-information-websites-store-on-your-computer\" target=\"_blank\">إعرف المزيد</a>"
-
-msgid "COOKIEALERT_AGREE"
-msgstr "أنا موافق"
-
 msgid "OUTDATED_DATA"
 msgstr "<b>تحذير!</b> لا يمكن الحصول على بعض المعلومات. عرض معلومات قديمة من  {0}."
 

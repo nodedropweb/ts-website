@@ -15,12 +15,6 @@ msgstr "H:i"
 msgid "AUTHORS"
 msgstr "Mikkel Lind <mikkel.linddk@gmail.com>"
 
-msgid "COOKIEALERT_MESSAGE"
-msgstr "<b>Kan du lide cookies?</b> &#x1F36A; Vi bruger cookies for at sikre, at du får den bedste oplevelse på vores hjemmeside. <a href=\"https://support.mozilla.org/da/kb/cookies-information-som-websteder-gemmer-paa-din-computer\" target=\"_blank\">Lær mere</a>"
-
-msgid "COOKIEALERT_AGREE"
-msgstr "Jeg er enig"
-
 msgid "OUTDATED_DATA"
 msgstr "<b>Advarsel!</b> Nogle oplysninger kan ikke opnås nu. Viser forældede data fra {0}."
 

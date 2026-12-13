@@ -530,7 +530,6 @@ Common settings include:
 | **News enabled** | Show or hide the news section |
 | **Bans enabled** | Show or hide the public ban list |
 | **Assigner enabled** | Show or hide the group assigner feature |
-| **Cookie notice** | Enable or disable the GDPR cookie consent banner |
 
 After changing any setting, click **Save**. Most changes take effect immediately; if something does not update, try clearing the cache with `php tsw.phar cache:clear`.
 
