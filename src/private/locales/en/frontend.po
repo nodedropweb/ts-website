@@ -378,3 +378,129 @@ msgstr "Insufficient talk power"
 
 msgid "IMPRINT_TITLE"
 msgstr "Imprint"
+
+msgid "NAV_GAMES"
+msgstr "Games"
+
+msgid "GAMES_TITLE"
+msgstr "Games"
+
+msgid "GAMES_INTRO"
+msgstr "This is what we play. Pick a game and join us."
+
+msgid "GAMES_EMPTY"
+msgstr "No games added yet."
+
+msgid "GAMES_ALL"
+msgstr "All games"
+
+msgid "GAMES_GENRE"
+msgstr "Genre"
+
+msgid "GAMES_GROUPSIZE"
+msgstr "Playing together"
+
+msgid "GAMES_WEBSITE"
+msgstr "Game website"
+
+msgid "GAMES_JOIN"
+msgstr "Connect on TeamSpeak"
+
+msgid "GAMES_MORE"
+msgstr "Other games"
+
+msgid "HERO_TEXT"
+msgstr "We play together and talk while we do. Join our TeamSpeak and say hello."
+
+msgid "HERO_ONLINE"
+msgstr "online now"
+
+msgid "GAMES_NOT_FOUND"
+msgstr "We could not find this game."
+
+msgid "GAMES_SCREENSHOTS"
+msgstr "Screenshots"
+
+msgid "GAMES_PREVIOUS"
+msgstr "Previous image"
+
+msgid "GAMES_NEXT"
+msgstr "Next image"
+
+msgid "GAMES_CLOSE"
+msgstr "Close"
+
+msgid "APP_BUTTON"
+msgstr "Viewer as app"
+
+msgid "APP_HELP_TITLE"
+msgstr "Straight to the viewer"
+
+msgid "APP_HELP_DESKTOP"
+msgstr "Computer: open the viewer and press Ctrl+D (Mac: Cmd+D). Chrome and Edge also offer “Install app” in the address bar."
+
+msgid "APP_HELP_IOS"
+msgstr "iPhone and iPad: in Safari tap “Share”, then “Add to Home Screen”."
+
+msgid "APP_HELP_ANDROID"
+msgstr "Android: choose “Install app” or “Add to Home screen” in the browser menu."
+
+msgid "APP_HELP_OPEN"
+msgstr "Open viewer"
+
+msgid "NEWS_MORE"
+msgstr "Read more"
+
+msgid "VIEWER_SUB"
+msgstr "Who is around? Click a channel and join."
+
+msgid "BANS_SUB"
+msgstr "Who has to stay outside."
+
+msgid "BANS_EMPTY_SUB"
+msgstr "Everyone is behaving."
+
+msgid "ASSIGNER_SUB"
+msgstr "Pick your own groups."
+
+msgid "RULES_SUB"
+msgstr "Please read this once."
+
+msgid "NAV_ADMIN"
+msgstr "Admin panel"
+
+msgid "FAQ_SUB"
+msgstr "New here? The essentials."
+
+msgid "FAQ_STEP1"
+msgstr "Get TeamSpeak"
+
+msgid "FAQ_STEP1_TEXT"
+msgstr "Free download"
+
+msgid "FAQ_STEP2"
+msgstr "Connect"
+
+msgid "FAQ_STEP3"
+msgstr "Say hello"
+
+msgid "FAQ_STEP3_TEXT"
+msgstr "Join the lobby"
+
+msgid "FAQ_CONNECT"
+msgstr "Connect now"
+
+msgid "FAQ_MORE"
+msgstr "More questions?"
+
+msgid "FAQ_MORE_TEXT"
+msgstr "Join the server and just ask."
+
+msgid "GAMES_NOW_PLAYING"
+msgstr "Now Playing"
+
+msgid "CONSENT_SETTINGS"
+msgstr "Privacy settings"
+
+msgid "PRIVACY_TITLE"
+msgstr "Privacy policy"

@@ -1,5 +1,6 @@
 <?php
 
+use Wruczek\TSWebsite\GameStore;
 use Wruczek\TSWebsite\Utils\TemplateUtils;
 use Wruczek\TSWebsite\Utils\Utils;
 
@@ -29,7 +30,20 @@ if ($page >= 1) {
     }
 }
 
+// artwork of a random game as the page background
+$games = GameStore::i()->getVisible();
+$heroes = array_values(array_filter(array_map([GameStore::i(), "getHeroImage"], $games)));
+
+// the homepage shows only a few games: pick different ones on every visit,
+// but always show the ones being played right now first
+shuffle($games);
+$nowPlaying = GameStore::i()->getNowPlaying($games);
+usort($games, static fn(array $a, array $b) => ($nowPlaying[$b["slug"]] ?? 0) <=> ($nowPlaying[$a["slug"]] ?? 0));
+
 TemplateUtils::i()->renderTemplate("index", [
+    "backdrop" => $heroes ? $heroes[array_rand($heroes)] : null,
+    "games" => $games,
+    "nowPlaying" => $nowPlaying,
     "newsCount" => $newsCount,
     "pageCount" => $pageCount,
     "newsList" => $newsList,

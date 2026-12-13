@@ -1,11 +1,14 @@
 {extends "body.latte"}
+{var $boost = true}
 {var $title = $pagetitle}
 
 {block content}
-<div class="card card-accent">
-    <div class="card-header bigger-title">
-        {$paneltitle|noescape}
-    </div>
+<header class="page-head">
+    <h1>{$pagetitle}</h1>
+    {ifset $subtitle}<p>{$subtitle}</p>{/ifset}
+</header>
+
+<div n:class="card, card-accent, $navActiveIndex === 4 ? page-rules, $pageclass ?? null">
     <div class="card-body">
         {$panelcontent|mediaConsent}
     </div>

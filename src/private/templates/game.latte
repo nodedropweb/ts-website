@@ -1,0 +1,76 @@
+{extends "body.latte"}
+{var $boost = true}
+{var $title = $game["title"]}
+{var $navActiveIndex = 6}
+{var $hideSidebar = true}
+{var $needsBase = true}
+{var $shareTitle = $game["title"] . " – " . $config["website_title"]}
+{var $shareDescription = implode(" · ", array_filter([$game["tagline"], $game["genre"], $game["groupsize"]]))}
+
+{block backdrop}
+    <div class="page-backdrop" n:if="$hero"><img src="{$hero}" alt=""></div>
+{/block}
+
+{block content}
+    <article n:attr="style => '--game-accent: ' . $game['accent']">
+        <header n:class="$hero ? game-title-area : game-hero">
+            {if !$hero}
+                <i class="fas {$game['icon']} game-hero-icon" aria-hidden="true"></i>
+            {/if}
+            <div class="game-hero-text">
+                {include "utils/now-playing.latte", slug => $game["slug"], nowPlaying => $nowPlaying}
+                <h1>{$game["title"]}</h1>
+                <p>{$game["tagline"]}</p>
+            </div>
+        </header>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-body game-description">{$game["description"]|mediaConsent}</div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-body">
+                        <dl class="game-facts">
+                            <div n:if="$game['genre']"><dt>{_"GAMES_GENRE"}</dt><dd>{$game["genre"]}</dd></div>
+                            <div n:if="$game['groupsize']"><dt>{_"GAMES_GROUPSIZE"}</dt><dd>{$game["groupsize"]}</dd></div>
+                        </dl>
+                        <a class="btn btn-primary btn-block" href="ts3server://{$config['query_displayip']|escapeUrl}"><i class="fas fa-headset"></i>{_"GAMES_JOIN"}</a>
+                        <a n:if="$game['website']" class="btn btn-glass btn-block" href="{$game['website']}" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i>{_"GAMES_WEBSITE"}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {if $screenshots}
+            <div class="section-head mt-4">
+                <h2>{_"GAMES_SCREENSHOTS"}</h2>
+            </div>
+            <div class="game-gallery">
+                <a n:foreach="$screenshots as $shot" href="{$shot['full']}">
+                    <img src="{$shot['thumb']}" alt="{$game['title']} – Screenshot {$iterator->counter}" loading="lazy">
+                </a>
+            </div>
+            <dialog class="game-lightbox" id="game-lightbox">
+                <img src="data:," alt="">
+                <div class="game-lightbox-bar">
+                    <button type="button" data-lightbox="prev" aria-label="{_"GAMES_PREVIOUS"}"><i class="fas fa-chevron-left"></i></button>
+                    <span class="game-lightbox-counter"></span>
+                    <button type="button" data-lightbox="next" aria-label="{_"GAMES_NEXT"}"><i class="fas fa-chevron-right"></i></button>
+                    <button type="button" data-lightbox="close" aria-label="{_"GAMES_CLOSE"}"><i class="fas fa-times"></i></button>
+                </div>
+            </dialog>
+        {/if}
+    </article>
+
+    {if $games}
+        <div class="section-head mt-4">
+            <h2>{_"GAMES_MORE"}</h2>
+            <a href="spiele">{_"GAMES_ALL"}</a>
+        </div>
+        {include "utils/game-grid.latte", games => $games}
+    {/if}
+{/block}
+

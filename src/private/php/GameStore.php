@@ -1,0 +1,286 @@
+<?php
+
+namespace Wruczek\TSWebsite;
+
+use Medoo\Medoo;
+use Wruczek\TSWebsite\Utils\DatabaseUtils;
+use Wruczek\TSWebsite\Utils\ImageUpload;
+use Wruczek\TSWebsite\Utils\SingletonTait;
+
+/**
+ * Games played by the community, shown on the home page and on games.php
+ */
+class GameStore {
+
+    use SingletonTait;
+
+    private const DEFAULT_ACCENT = '#3fb8af';
+    private const DEFAULT_ICON = 'fa-gamepad';
+
+    private Medoo $db;
+
+    private function __construct() {
+        $this->db = DatabaseUtils::i()->getDb();
+    }
+
+    /**
+     * Returns all games visible on the website. Returns an empty list when the
+     * table does not exist yet (website updated from a version without games).
+     */
+    public function getVisible(): array {
+        try {
+            return $this->db->select('games', '*', ['visible' => 1, 'ORDER' => ['sort' => 'ASC', 'title' => 'ASC']]) ?? [];
+        } catch (\PDOException $e) {
+            if ($e->getCode() === '42S02') return [];
+            throw $e;
+        }
+    }
+
+    public function getAll(): array {
+        return $this->db->select('games', '*', ['ORDER' => ['sort' => 'ASC', 'title' => 'ASC']]) ?? [];
+    }
+
+    public function get(int $id): ?array {
+        return $this->db->get('games', '*', ['gameid' => $id]) ?: null;
+    }
+
+    public function save(?int $id, array $input): void {
+        $website = trim($input['website'] ?? '');
+        $accent = $input['accent'] ?? '';
+        $icon = trim($input['icon'] ?? '');
+
+        $data = [
+            'title'       => mb_substr(trim($input['title'] ?? ''), 0, 120),
+            'genre'       => mb_substr(trim($input['genre'] ?? ''), 0, 80),
+            'groupsize'   => mb_substr(trim($input['groupsize'] ?? ''), 0, 80),
+            'tagline'     => mb_substr(trim($input['tagline'] ?? ''), 0, 255),
+            'description' => trim($input['description'] ?? ''),
+            'accent'      => preg_match('/^#[0-9a-f]{6}$/i', $accent) ? $accent : self::DEFAULT_ACCENT,
+            'icon'        => preg_match('/^fa-[a-z0-9-]{1,36}$/', $icon) ? $icon : self::DEFAULT_ICON,
+            'website'     => preg_match('#^https?://#i', $website) ? mb_substr($website, 0, 255) : '',
+            'sort'        => (int) ($input['sort'] ?? 0),
+            'visible'     => empty($input['visible']) ? 0 : 1,
+        ];
+
+        // only set when the form could list the channels, so an offline
+        // TeamSpeak server does not wipe the stored selection
+        if (!empty($input['channels_present'])) {
+            $data['channels'] = implode(',', $this->parseChannels($input['channels'] ?? []));
+            $data['excluded_channels'] = implode(',', $this->parseChannels($input['excluded_channels'] ?? []));
+        }
+
+        if (isset($input['catch_all'])) {
+            $data['catch_all'] = empty($input['catch_all']) ? 0 : 1;
+        }
+
+        if (isset($input['cover'])) {
+            $data['cover'] = $input['cover'];
+        }
+
+        if ($id !== null) {
+            // The slug stays unchanged, so existing links keep working
+            $this->db->update('games', $data, ['gameid' => $id]);
+        } else {
+            $data['slug'] = $this->createSlug($data['title']);
+            $this->db->insert('games', $data);
+        }
+    }
+
+    public function delete(int $id): void {
+        $game = $this->get($id);
+        $this->db->delete('games', ['gameid' => $id]);
+
+        // otherwise a new game with the same name would inherit the old screenshots
+        foreach ($game ? $this->getScreenshots($game['slug']) : [] as $shot) {
+            $this->deleteScreenshot($game, $shot['name']);
+        }
+    }
+
+    /** @param string|array|null $value Comma separated list or array of channel IDs */
+    public function parseChannels($value): array {
+        $ids = is_array($value) ? $value : explode(',', (string) $value);
+
+        return array_values(array_unique(array_filter(array_map('intval', $ids), static fn(int $id) => $id > 0)));
+    }
+
+    /** Channels of a game: assigned ones and those named like it, as [cid => true] */
+    private function getGameChannels(array $game, array $channels): array {
+        $ids = array_fill_keys($this->parseChannels($game['channels'] ?? ''), true);
+
+        foreach ($channels as $cid => $channel) {
+            if ($this->isChannelNamedAfter((string) ($channel['channel_name'] ?? ''), (string) ($game['title'] ?? ''))) {
+                $ids[$cid] = true;
+            }
+        }
+
+        return $ids;
+    }
+
+    /**
+     * True when the channel is named like the game. Case, punctuation, spacer
+     * tags and decorations are ignored: "║ Dune Awakening" is "Dune: Awakening".
+     */
+    public function isChannelNamedAfter(string $channelName, string $title): bool {
+        $normalize = static function (string $name): string {
+            $name = preg_replace('/^\[[lcr*]?spacer[^\]]*\]/i', '', $name);
+            return preg_replace('/[^\p{L}\p{N}]+/u', '', mb_strtolower($name)) ?? '';
+        };
+
+        $title = $normalize($title);
+
+        return $title !== '' && $normalize($channelName) === $title;
+    }
+
+    /**
+     * Number of people currently sitting in the channels of a game (assigned in
+     * the admin panel or named like the game), including their sub channels.
+     * A "catch all" game also gets everybody in channels which belong to no game,
+     * except for its excluded channels and their sub channels.
+     * Games without anybody are left out.
+     *
+     * @return array [slug => number of people]
+     */
+    public function getNowPlaying(array $games): array {
+        $clients = CacheManager::i()->getClientList();
+        $channels = CacheManager::i()->getChannelList();
+
+        if ($clients === null || $channels === null) {
+            return [];
+        }
+
+        // for every person: the channel they are in and all of its parents
+        $paths = [];
+        foreach ($clients as $client) {
+            if ((int) $client['client_type'] !== 0) continue; // ServerQuery clients
+
+            $path = [];
+            for ($cid = (int) $client['cid']; $cid > 0 && !isset($path[$cid]); $cid = (int) ($channels[$cid]['pid'] ?? 0)) {
+                $path[$cid] = true;
+            }
+            $paths[] = $path;
+        }
+
+        // channels of hidden games belong to a game as well
+        $claimed = [];
+        foreach ($games ? $this->getAll() : [] as $game) {
+            $claimed += $this->getGameChannels($game, $channels);
+        }
+
+        $nowPlaying = [];
+        foreach ($games as $game) {
+            $assigned = $this->getGameChannels($game, $channels);
+            $catchAll = !empty($game['catch_all']);
+            $excluded = array_flip($this->parseChannels($game['excluded_channels'] ?? ''));
+            $blocked = $claimed + $excluded;
+            $count = count(array_filter($paths, static fn(array $path) =>
+                array_intersect_key($path, $assigned) !== [] || ($catchAll && array_intersect_key($path, $blocked) === [])
+            ));
+
+            if ($count > 0) {
+                $nowPlaying[$game['slug']] = $count;
+            }
+        }
+
+        return $nowPlaying;
+    }
+
+    /** Screenshots are plain files in img/games/<slug>/, named shot-*, with optional thumb-* previews */
+    public function getScreenshots(string $slug): array {
+        $dir = $this->imageDir($slug);
+        $shots = [];
+
+        foreach (glob(__BASE_DIR . "/$dir/shot-*.{jpg,png,gif,webp}", GLOB_BRACE) ?: [] as $file) {
+            $name = basename($file);
+            $thumb = 'thumb-' . substr($name, 5);
+            $shots[] = [
+                'name'  => $name,
+                'full'  => "$dir/$name",
+                'thumb' => is_file(__BASE_DIR . "/$dir/$thumb") ? "$dir/$thumb" : "$dir/$name",
+            ];
+        }
+
+        return $shots;
+    }
+
+    /** @param array $file Single entry of $_FILES */
+    public function addScreenshot(array $game, array $file): void {
+        ImageUpload::store($file, $this->imageDir($game['slug']), 'shot-' . time() . '-');
+    }
+
+    public function deleteScreenshot(array $game, string $name): void {
+        // only names returned by getScreenshots() are accepted, so no path can be smuggled in
+        foreach ($this->getScreenshots($game['slug']) as $shot) {
+            if ($shot['name'] === $name) {
+                unlink(__BASE_DIR . '/' . $shot['full']);
+                if ($shot['thumb'] !== $shot['full']) unlink(__BASE_DIR . '/' . $shot['thumb']);
+            }
+        }
+    }
+
+    /** Wide header image. A title image uploaded in the admin panel takes precedence. */
+    public function getHeroImage(array $game): string {
+        $dir = $this->imageDir($game['slug']);
+        $bundled = $game['cover'] === '' || $game['cover'] === "$dir/cover.jpg";
+
+        return $bundled && is_file(__BASE_DIR . "/$dir/hero.jpg") ? "$dir/hero.jpg" : $game['cover'];
+    }
+
+    /** Image for link previews, sized 1200x630 for the bundled games */
+    public function getShareImage(array $game): string {
+        $dir = $this->imageDir($game['slug']);
+        $hero = $this->getHeroImage($game);
+
+        return $hero === "$dir/hero.jpg" && is_file(__BASE_DIR . "/$dir/og.jpg") ? "$dir/og.jpg" : $hero;
+    }
+
+    private function imageDir(string $slug): string {
+        return 'img/games/' . basename($slug);
+    }
+
+    /** Creates the table and the default games on websites installed before this feature existed */
+    public function ensureTable(): void {
+        if ($this->db->query("SHOW TABLES LIKE " . $this->db->quote($this->tableName()))->fetchColumn() !== false) {
+            $this->ensureChannelsColumn();
+            return;
+        }
+
+        $sql = file_get_contents(__DIR__ . '/../sql/games.sql');
+        $prefix = substr($this->tableName(), 0, -strlen('games'));
+        $this->db->pdo->exec(str_replace('DBPREFIX', $prefix, $sql));
+        $this->ensureChannelsColumn();
+    }
+
+    /** Added after the games feature, so older tables do not have it yet */
+    private function ensureChannelsColumn(): void {
+        $table = $this->tableName();
+
+        if ($this->db->query("SHOW COLUMNS FROM `$table` LIKE 'channels'")->fetchColumn() === false) {
+            $this->db->pdo->exec("ALTER TABLE `$table` ADD COLUMN `channels` VARCHAR(1000) NOT NULL DEFAULT ''");
+        }
+
+        if ($this->db->query("SHOW COLUMNS FROM `$table` LIKE 'catch_all'")->fetchColumn() === false) {
+            $this->db->pdo->exec("ALTER TABLE `$table` ADD COLUMN `catch_all` TINYINT(1) NOT NULL DEFAULT 0");
+        }
+
+        if ($this->db->query("SHOW COLUMNS FROM `$table` LIKE 'excluded_channels'")->fetchColumn() === false) {
+            $this->db->pdo->exec("ALTER TABLE `$table` ADD COLUMN `excluded_channels` VARCHAR(1000) NOT NULL DEFAULT ''");
+        }
+    }
+
+    private function tableName(): string {
+        return (Config::i()->getDatabaseConfig()['prefix'] ?? '') . 'games';
+    }
+
+    private function createSlug(string $title): string {
+        $slug = strtr(mb_strtolower($title), ['ä' => 'ae', 'ö' => 'oe', 'ü' => 'ue', 'ß' => 'ss']);
+        $slug = trim(preg_replace('/[^a-z0-9]+/', '-', $slug), '-') ?: 'game';
+        $slug = substr($slug, 0, 70);
+
+        $unique = $slug;
+        for ($i = 2; $this->db->has('games', ['slug' => $unique]); $i++) {
+            $unique = "$slug-$i";
+        }
+
+        return $unique;
+    }
+}

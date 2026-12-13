@@ -110,3 +110,9 @@ $RECYCLE.BIN/
 
 # Admin Lexical build dependencies (build with: cd ~/ts-lexical-build && esbuild editor.js --bundle ...)
 /home/drupal/ts-lexical-build/node_modules
+
+# Site content, not part of the program (backed up separately)
+src/uploads/
+src/img/games/
+src/private/sql/datenschutz.html
+src/private/dbconfig.php*

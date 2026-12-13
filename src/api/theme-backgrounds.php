@@ -2,7 +2,7 @@
 header('Content-Type: application/json');
 header('Cache-Control: public, max-age=60');
 
-$themes = ['dark', 'light', 'acrylic', 'acrylic-midnight', 'acrylic-ember', 'acrylic-forest'];
+$themes = ['neon', 'glass', 'dark', 'light', 'acrylic', 'acrylic-midnight', 'acrylic-ember', 'acrylic-forest'];
 $result = [];
 
 // Try to determine the base path of the installation automatically

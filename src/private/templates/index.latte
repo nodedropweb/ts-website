@@ -1,45 +1,50 @@
 {extends "body.latte"}
+{var $boost = true}
 {var $title = __get("HOME_TITLE")}
+{var $hideSidebar = true}
+{var $shareTitle = rtrim((string) (!empty($config["seo_og_title"]) ? $config["seo_og_title"] : $config["website_title"]), " ,;:-")}
 
-{block content}
-    <div class="card card-titleblock card-accent">
-        <div class="card-header">
-            <i class="far fa-newspaper"></i>{_"HOME_PANEL_TITLE"}
-        </div>
-    </div>
+{block backdrop}
+    <div class="page-backdrop page-backdrop-home" n:if="$backdrop"><img src="{$backdrop}" alt=""></div>
+{/block}
 
-    {if $newsList === null || $newsList === false}
-        {include "utils/data-problem.latte", message => __get("CANNOT_GET_DATA", "news")}
-    {elseif $newsCount === 0}
-        <div class="alert alert-info text-center" role="alert">
-            {_"HOME_EMPTY"}
+{block hero}
+    <div class="row">
+        <div class="col-lg-8">
+    <section class="clan-hero">
+        <h1>{$config["website_title"]}</h1>
+        <p>{_"HERO_TEXT"}</p>
+        <div class="clan-hero-actions">
+            <a class="btn btn-primary btn-lg" href="ts3server://{$config["query_displayip"]|escapeUrl}"><i class="fas fa-headset"></i>{_"GAMES_JOIN"}</a>
+            <button type="button" class="btn btn-glass btn-lg" id="install-viewer" hidden><i class="fas fa-bookmark"></i>{_"APP_BUTTON"}</button>
+            <span class="clan-hero-live"><strong data-live-clients>…</strong> {_"HERO_ONLINE"}</span>
         </div>
-    {elseif !$newsList}
-        <div class="alert alert-danger" role="alert">
-            <i class="fas fa-exclamation-circle"></i>{_"HOME_INVALID_PAGE"}
-        </div>
-    {else}
-        {foreach $newsList as $news}
-            <div class="card">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                    <h5>
-                        {ifset $news["link"]}
-                            <a href="{$news["link"]}" n:attr="target => $news['external'] ? '_blank'">
-                                {$news["title"]|noescape}
-                            </a>
-                        {else}
-                            {$news["title"]|noescape}
-                        {/ifset}
-                    </h5>
-                    <div>
-                        {strtotime($news["added"])|fuzzyDateAbbr}
-                    </div>
-                </div>
-                <div class="card-body">
-                    <p class="card-text">{$news["description"]|mediaConsent}</p>
-                </div>
-            </div>
-        {/foreach}
+    </section>
+
+        <div class="card card-accent home-news">
+            <div class="card-header"><i class="far fa-newspaper"></i>{_"HOME_PANEL_TITLE"}</div>
+            <div class="card-body">
+                {if $newsList === null || $newsList === false}
+                    {include "utils/data-problem.latte", message => __get("CANNOT_GET_DATA", "news")}
+                {elseif $newsCount === 0}
+                    <p class="mb-0">{_"HOME_EMPTY"}</p>
+                {elseif !$newsList}
+                    <p class="mb-0"><i class="fas fa-exclamation-circle"></i>{_"HOME_INVALID_PAGE"}</p>
+                {else}
+                    {foreach $newsList as $news}
+                        {var $plain = trim(preg_replace('/[\s\x{00A0}]+/u', ' ', html_entity_decode(strip_tags(str_replace('<', ' <', $news["description"])), \ENT_QUOTES | \ENT_HTML5)))}
+                        <article class="home-news-item">
+                            <h3>{$news["title"]|noescape}</h3>
+                            <div class="home-news-date">{strtotime($news["added"])|fuzzyDateAbbr}</div>
+                            <details>
+                                <summary>
+                                    <span class="home-news-teaser">{$plain|truncate:150}</span>
+                                    <span class="home-news-more">{_"NEWS_MORE"}</span>
+                                </summary>
+                                <div class="home-news-full">{$news["description"]|mediaConsent}</div>
+                            </details>
+                        </article>
+                    {/foreach}
 
         {* Pagination logic *}
         {* show the pagination only if we have more than 1 page *}
@@ -81,5 +86,37 @@
                 </ul>
             </nav>
         </div>
+                {/if}
+            </div>
+        </div>
+        </div>
+        <div class="col-lg-4 home-side">
+            {include "sidebar.latte"}
+        </div>
+    </div>
+
+    <dialog class="install-help" id="install-help">
+        <h2>{_"APP_HELP_TITLE"}</h2>
+        <ul>
+            <li>{_"APP_HELP_DESKTOP"}</li>
+            <li>{_"APP_HELP_IOS"}</li>
+            <li>{_"APP_HELP_ANDROID"}</li>
+        </ul>
+        <form method="dialog" class="d-flex justify-content-between">
+            <a class="btn btn-primary" href="viewer">{_"APP_HELP_OPEN"}</a>
+            <button class="btn btn-glass">{_"GAMES_CLOSE"}</button>
+        </form>
+    </dialog>
+
+    {if $games}
+        <section class="mb-4">
+            <div class="section-head">
+                <h2>{_"GAMES_TITLE"}</h2>
+                <a href="spiele" hx-boost="true">{_"GAMES_ALL"}</a>
+            </div>
+            {include "utils/game-grid.latte", games => array_slice($games, 0, 5), nowPlaying => $nowPlaying}
+        </section>
     {/if}
 {/block}
+
+{block content}{/block}

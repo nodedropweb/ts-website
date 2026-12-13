@@ -1,12 +1,12 @@
 (function () {
-    var THEMES = ['dark', 'light', 'acrylic', 'acrylic-midnight', 'acrylic-ember', 'acrylic-forest'];
-    var DEFAULT = 'dark';
-    var COOKIE_KEY = 'tswebsite_theme';
+    var THEMES = ['neon', 'glass', 'dark', 'light', 'acrylic', 'acrylic-midnight', 'acrylic-ember', 'acrylic-forest'];
+    var DEFAULT = 'neon';
+    var COOKIE_KEY = 'tsw_theme';
 
     var customBackgrounds = {};
 
     function getCookieTheme() {
-        var match = document.cookie.match(/(?:^|;\s*)tswebsite_theme=([^;]+)/);
+        var match = document.cookie.match(/(?:^|;\s*)tsw_theme=([^;]+)/);
         return match ? decodeURIComponent(match[1]) : null;
     }
 

@@ -242,3 +242,41 @@ body .admin-navbar .dropdown-item:active {
     background-color: #1f6feb !important;
     color: #fff !important;
 }
+/* __ Neon-Look, passend zur Website _____________________________________ */
+@font-face { font-family: "Saira Semi Condensed"; src: url("../../lib/fonts/saira/saira-semi-condensed-500.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Saira Semi Condensed"; src: url("../../lib/fonts/saira/saira-semi-condensed-700.woff2") format("woff2"); font-weight: 600 700; font-display: swap; }
+
+body.admin-body {
+    color: #c9c6dc;
+    background:
+        radial-gradient(46rem 32rem at 82% -6%, rgba(124, 92, 255, .28), transparent 70%),
+        radial-gradient(40rem 34rem at -6% 30%, rgba(60, 86, 255, .18), transparent 70%),
+        #0b0a16;
+    background-attachment: fixed;
+}
+.admin-navbar.bg-dark { background: rgba(11, 10, 22, .9) !important; border-bottom: 1px solid rgba(168, 150, 255, .14); }
+.admin-navbar .navbar-brand, .admin-page-title, .admin-body h1, .admin-body h5, .admin-body h6 { font-family: "Saira Semi Condensed", sans-serif; font-weight: 700; color: #fff; }
+.admin-navbar .nav-link { border-radius: 8px; white-space: nowrap; }
+.admin-navbar .nav-item.active .nav-link { background: rgba(124, 92, 255, .2); color: #fff; }
+.admin-page-title { font-size: 2rem; border-bottom-color: rgba(168, 150, 255, .14); }
+
+.admin-body .card { background: rgba(21, 19, 40, .85); border-color: rgba(168, 150, 255, .14); border-radius: 14px; box-shadow: 0 18px 44px rgba(0, 0, 0, .35); }
+.admin-body .card-header { background: rgba(255, 255, 255, .02); border-bottom-color: rgba(168, 150, 255, .14); color: #fff; }
+.admin-body .table { color: #c9c6dc; }
+.admin-body .table td, .admin-body .table th, .admin-body .table thead th { border-color: rgba(168, 150, 255, .14); }
+.admin-body .table-hover tbody tr:hover, .admin-body .table-hover tbody tr:hover td, .admin-body .table-hover tbody tr:hover th { background-color: rgba(124, 92, 255, .14) !important; }
+
+.admin-body .btn { border-radius: 8px; }
+.admin-body .btn-primary { background: #7c5cff; border-color: #7c5cff; box-shadow: 0 6px 20px rgba(124, 92, 255, .4); }
+.admin-body .btn-primary:hover { background: #927aff; border-color: #927aff; }
+.admin-body a:not(.btn):not(.nav-link):not(.navbar-brand):not(.dropdown-item) { color: #b6a5ff; }
+.admin-body .text-primary { color: #b6a5ff !important; }
+
+.admin-body .form-control, .admin-body .form-control:focus, .admin-body .custom-select, .admin-body .custom-file-label { background-color: #15132a; border-color: rgba(168, 150, 255, .25); color: #fff; border-radius: 8px; }
+.admin-body .form-control:focus, .admin-body .custom-select:focus { border-color: #7c5cff; box-shadow: 0 0 0 .2rem rgba(124, 92, 255, .3); }
+.admin-body .lexical-toolbar, .admin-body .lexical-editor-wrap { background: #15132a; border-color: rgba(168, 150, 255, .25); }
+.admin-body .dropdown-menu { background: #15132a; border-color: rgba(168, 150, 255, .25); }
+.admin-body .dropdown-item { color: #c9c6dc; }
+.admin-body .dropdown-item:hover, .admin-body .dropdown-item.active { background: rgba(124, 92, 255, .25); color: #fff; }
+.admin-body .custom-control-input:checked ~ .custom-control-label::before { background-color: #7c5cff; border-color: #7c5cff; }
+.admin-body .theme-bg-placeholder { background: #15132a; }

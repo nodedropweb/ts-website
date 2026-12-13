@@ -1,0 +1,42 @@
+# no directory listings
+Options -Indexes -MultiViews
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Old addresses lead to the clean ones. THE_REQUEST only matches what the browser
+    # asked for, so the internal rewrites below do not loop.
+    RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) ([^? ]*/)games\.php\?game=([a-z0-9-]+)[ ]"
+    RewriteRule ^games\.php$ %1spiele/%2 [R=301,L,QSD]
+    RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) ([^? ]*/)games\.php[? ]"
+    RewriteRule ^games\.php$ %1spiele [R=301,L]
+    RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) ([^? ]*/)viewer\.php[? ]"
+    RewriteRule ^viewer\.php$ %1viewer [R=301,L]
+    RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) ([^? ]*/)assigner\.php[? ]"
+    RewriteRule ^assigner\.php$ %1zuweiser [R=301,L]
+    RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) ([^? ]*/)bans\.php[? ]"
+    RewriteRule ^bans\.php$ %1banns [R=301,L]
+    RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) ([^? ]*/)rules\.php[? ]"
+    RewriteRule ^rules\.php$ %1regeln [R=301,L]
+    RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) ([^? ]*/)faq\.php[? ]"
+    RewriteRule ^faq\.php$ %1faq [R=301,L]
+    RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) ([^? ]*/)imprint\.php[? ]"
+    RewriteRule ^imprint\.php$ %1impressum [R=301,L]
+
+    RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) ([^? ]*/)datenschutz\.php[? ]"
+    RewriteRule ^datenschutz\.php$ %1datenschutz [R=301,L]
+
+    # a trailing slash would break relative links
+    RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) ([^? ]*/(?:spiele(?:/[a-z0-9-]+)?|viewer|zuweiser|banns|regeln|faq|impressum|datenschutz))/[? ]"
+    RewriteRule ^ %1 [R=301,L]
+
+    RewriteRule ^spiele$ games.php [QSA,L]
+    RewriteRule ^spiele/([a-z0-9-]+)$ games.php?game=$1 [QSA,L]
+    RewriteRule ^viewer$ viewer.php [QSA,L]
+    RewriteRule ^zuweiser$ assigner.php [QSA,L]
+    RewriteRule ^banns$ bans.php [QSA,L]
+    RewriteRule ^regeln$ rules.php [QSA,L]
+    RewriteRule ^faq$ faq.php [QSA,L]
+    RewriteRule ^impressum$ imprint.php [QSA,L]
+    RewriteRule ^datenschutz$ datenschutz.php [QSA,L]
+</IfModule>

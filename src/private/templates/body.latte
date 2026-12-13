@@ -2,29 +2,57 @@
 {var $tplutils = Wruczek\TSWebsite\Utils\TemplateUtils::i()}
 {var $auth = Wruczek\TSWebsite\Auth::class}
 {var $userlangcode = $userLanguage->getLanguageCode()}
-{var $navActiveIndex = isset($navActiveIndex) ? (int) $navActiveIndex : 0}<!DOCTYPE html>
+{var $navActiveIndex = isset($navActiveIndex) ? (int) $navActiveIndex : 0}
+{* pages which set $boost can be exchanged by htmx without reloading, see js/htmx-pages.js *}
+{var $boost = $boost ?? false}<!DOCTYPE html>
 <html n:attr="lang => $userlangcode">
 <head>
     <meta charset="utf-8">
+    {* folder of the website. Game pages live one level deeper (spiele/name), so they need it as base *}
+    {var $basePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/') . '/'}
+    {if $boost || isset($needsBase)}<base href="{$basePath}">{/if}
+    {var $htmxConfig = ["globalViewTransitions" => true, "historyCacheSize" => 0, "refreshOnHistoryMiss" => true, "allowScriptTags" => false, "allowEval" => false]}
+    <meta name="htmx-config" content="{json_encode($htmxConfig)}">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="generator" content="TS-website {\__TSWEBSITE_VERSION} by Wruczek / https://github.com/Wruczek/ts-website">
     
-    {var $baseUrl = Wruczek\TSWebsite\Config::get('baseurl')}
-    {var $description = $config["seo_description"] ?? "TeamSpeak 3 community website."}
-    {var $ogTitle = !empty($config["seo_og_title"]) ? $config["seo_og_title"] : ($title . " | " . $config["website_title"])}
-    
-    {var $ogImagePath = ($config["seo_og_image_custom"] ?? false) ? "img/og.png" : "img/icons/defaulticon-512.png"}
-    {var $ogImage = $baseUrl . "/" . $ogImagePath . "?v=" . time()}
-    
+    {* Link previews. Game and home templates set $shareTitle, $shareDescription and $shareImage. *}
+    {var $baseUrl = rtrim((string) Wruczek\TSWebsite\Config::get('baseurl'), '/')}
+    {var $siteName = $config["website_title"]}
+    {var $ownDescription = !empty($config["seo_description"]) && $config["seo_description"] !== $siteName}
+    {var $description = $shareDescription ?? ($ownDescription ? $config["seo_description"] : __get("HERO_TEXT"))}
+    {var $ogTitle = $shareTitle ?? ($title . " – " . $siteName)}
+    {var $defaultImage = ($config["seo_og_image_custom"] ?? false) ? "img/og.png" : "img/icons/defaulticon-512.png"}
+    {var $imagePath = !empty($shareImage) ? $shareImage : $defaultImage}
+    {var $imageFile = __BASE_DIR . "/" . $imagePath}
+    {var $imageSize = is_file($imageFile) ? getimagesize($imageFile) : null}
+    {var $ogImage = $baseUrl . "/" . $imagePath . (is_file($imageFile) ? "?v=" . filemtime($imageFile) : "")}
+    {var $requestPath = strtok($_SERVER['REQUEST_URI'], '?')}
+    {var $query = parse_url($_SERVER['REQUEST_URI'], \PHP_URL_QUERY)}
+    {var $pageUrl = $baseUrl . "/" . substr($requestPath, strlen($basePath)) . ($query ? "?" . $query : "")}
+
     <meta name="description" content="{$description}">
+    <link rel="canonical" href="{$pageUrl}">
+    <meta property="og:site_name" content="{$siteName}">
+    <meta property="og:locale" content="{$userlangcode === 'de' ? 'de_DE' : 'en_US'}">
+    <meta property="og:type" content="website">
     <meta property="og:title" content="{$ogTitle}">
     <meta property="og:description" content="{$description}">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="{$baseUrl}{$_SERVER['REQUEST_URI']}">
+    <meta property="og:url" content="{$pageUrl}">
     <meta property="og:image" content="{$ogImage}">
+    {if $imageSize}
+        <meta property="og:image:width" content="{$imageSize[0]}">
+        <meta property="og:image:height" content="{$imageSize[1]}">
+        <meta property="og:image:type" content="{$imageSize['mime']}">
+    {/if}
+    <meta property="og:image:alt" content="{$ogTitle}">
+    <meta name="twitter:card" content="summary_large_image">
 
     <meta name="csrf-token" content="{$csrfToken}">
+
+    <link rel="manifest" href="manifest.php">
+    <meta name="theme-color" content="#0b0a16">
     
     {var $customFavicon = $config["website_favicon_custom"] ?? false}
     {var $customSiteIcon = $config["website_siteicon_custom"] ?? false}
@@ -42,8 +70,6 @@
         <link rel="apple-touch-icon" href="img/icons/defaulticon-256.png">
     {/if}
 
-    <meta property="og:image" content="{$ogImage}">
-
     <!-- TODO make it use the language variable "WEBSITE_TITLE" after the ACP update -->
     <title>{$title} | {$config["website_title"]}</title>
 
@@ -60,7 +86,8 @@
     {$tplutils::includeStylesheet("css/flags/famfamfam-flags.min.css", true)}
     {$tplutils::includeStylesheet("css/style.css", true)}
     {$tplutils::includeStylesheet("css/loader.css", true)}
-    <link id="theme-stylesheet" rel="stylesheet" href="css/themes/dark.css">
+    {$tplutils::includeStylesheet("css/games.css", true)}
+    <link id="theme-stylesheet" rel="stylesheet" href="css/themes/neon.css">
 
     <!-- Klaro consent manager -->
     {$tplutils::includeStylesheet("lib/klaro/0.7/klaro.min.css", true)}
@@ -71,7 +98,7 @@
         {$tplutils::includeStylesheet("css/dev.css", true)}
     {/if}
 </head>
-<body n:attr="class => 'lang ' . $userlangcode">
+<body n:attr="class => 'lang ' . $userlangcode, hx-target => $boost ? '#page', hx-select => $boost ? '#page', hx-swap => $boost ? 'outerHTML show:window:top'">
 
 <noscript>
     <div class="alert alert-danger noscript-alert bottom-error-alert" role="alert">
@@ -89,7 +116,7 @@
 
 <nav id="main-navbar" class="navbar navbar-expand-lg fixed-top nav-fix-scroll navbar-dark bg-primary">
     <div class="container">
-        <a class="navbar-brand" href=".">
+        <a class="navbar-brand" href="." n:attr="hx-boost => $boost ? 'true'">
             {var $logoUrl = $customSiteIcon ? "img/icons/site-icon.png" : "img/icons/defaulticon-64.png"}
             <img src="{$logoUrl}" width="32" height="32" class="d-inline-block align-top mr-1" alt="Brand image">
             {$config["nav_brand"]}
@@ -102,25 +129,33 @@
 
         <div class="collapse navbar-collapse" id="mainNavbarNavDropdown">
             <ul class="navbar-nav">
+                <li class="nav-item{if $navActiveIndex === 6} active{/if}">
+                    <a class="nav-link" href="spiele" n:attr="hx-boost => $boost ? 'true'"><i class="fas fa-gamepad"></i>{_"NAV_GAMES"}</a>
+                </li>
                 <li class="nav-item{if $navActiveIndex === 1} active{/if}">
-                    <a class="nav-link" href="viewer.php"><i class="fas fa-eye"></i>{_"NAV_VIEWER"}</a>
+                    <a class="nav-link" href="viewer"><i class="fas fa-eye"></i>{_"NAV_VIEWER"}</a>
                 </li>
                 <li class="nav-item{if $navActiveIndex === 2} active{/if}">
-                    <a class="nav-link" href="assigner.php"><i class="fas fa-gamepad"></i>{_"NAV_ASSIGNER"}</a>
+                    <a class="nav-link" href="zuweiser"><i class="fas fa-user-tag"></i>{_"NAV_ASSIGNER"}</a>
                 </li>
                 <li class="nav-item{if $navActiveIndex === 3} active{/if}">
-                    <a class="nav-link" href="bans.php"><i class="fas fa-ban"></i>{_"NAV_BANS"}</a>
+                    <a class="nav-link" href="banns"><i class="fas fa-ban"></i>{_"NAV_BANS"}</a>
                 </li>
                 <li class="nav-item{if $navActiveIndex === 4} active{/if}">
-                    <a class="nav-link" href="rules.php"><i class="fas fa-book"></i>{_"NAV_RULES"}</a>
+                    <a class="nav-link" href="regeln" n:attr="hx-boost => $boost ? 'true'"><i class="fas fa-book"></i>{_"NAV_RULES"}</a>
                 </li>
                 <li class="nav-item{if $navActiveIndex === 5} active{/if}">
-                    <a class="nav-link" href="faq.php"><i class="far fa-question-circle"></i>{_"NAV_FAQ"}</a>
+                    <a class="nav-link" href="faq"><i class="far fa-question-circle"></i>{_"NAV_FAQ"}</a>
                 </li>
             </ul>
             <ul class="navbar-nav ml-md-auto">
 
                 {if $auth::isLoggedIn()}
+                    {if in_array($auth::getCldbid(), (array) \Wruczek\TSWebsite\Config::get('admin_cldbids', []), true)}
+                        <li class="nav-item d-flex align-items-center">
+                            <a class="btn btn-primary btn-sm nav-admin" href="admin/" title="{_"NAV_ADMIN"}"><i class="fas fa-tools"></i> Admin</a>
+                        </li>
+                    {/if}
                     <li class="nav-item dropdown">
                         <a class="nav-link login-button text-truncate dropdown-toggle" href="#" id="navbarDropdownUser" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             <i class="fas fa-user"></i>{$auth::getNickname()}
@@ -141,6 +176,12 @@
                     </a>
                     <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownTheme">
                         <h6 class="dropdown-header">Theme</h6>
+                        <button class="dropdown-item" data-theme="neon">
+                            <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#0b0a16,#7c5cff);margin-right:6px;vertical-align:middle;border:2px solid rgba(124,92,255,.6)"></span>Neon
+                        </button>
+                        <button class="dropdown-item" data-theme="glass">
+                            <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#11505c,#ff7a59);margin-right:6px;vertical-align:middle;border:2px solid rgba(255,255,255,.4)"></span>Glass
+                        </button>
                         <button class="dropdown-item" data-theme="dark">
                             <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#1e202f;margin-right:6px;vertical-align:middle;border:2px solid #a61f67"></span>Dark
                         </button>
@@ -168,7 +209,7 @@
                     </a>
                     <form method="post" action="api/setlang.php">
                         {$csrfField}
-                        <input type="hidden" name="return-to" value="{$_SERVER['PHP_SELF']}">
+                        <input type="hidden" name="return-to" value="/{ltrim($requestPath, '/')}">
 
                         <div class="dropdown-menu" aria-labelledby="navbarDropdownLanguageChooser">
                             <button name="lang" class="dropdown-item{if $lang->getLanguageCode() === $userlangcode} active{/if}"
@@ -184,6 +225,11 @@
     </div>
 </nav>
 
+{* everything htmx exchanges. The navigation and footer stay. *}
+<div id="page">
+{* large artwork behind the top of the page, filled by the game and home templates *}
+{block backdrop}{/block}
+
 <div class="container">
     {ifset $oldestTimestamp}
         {include "utils/data-problem.latte", message => ("OUTDATED_DATA"|translate,($oldestTimestamp|fuzzyDateAbbr))}
@@ -193,28 +239,41 @@
         {include "utils/data-problem.latte", message => "We are having trouble communicating with the server. Some parts of the website might not be working as expected."}
     {/if}
 
+    {block hero}{/block}
+
     <div class="row">
         <!-- 1st column -->
-        <div class="col-lg-9">
+        <div class="{if empty($hideSidebar)}col-lg-9{else}col-12{/if}">
             {block content}{/block}
         </div>
 
         <!-- 2nd column -->
-        <div class="col-lg-3">
+        <div n:if="empty($hideSidebar)" class="col-lg-3">
             {include "sidebar.latte"}
         </div>
     </div>
 </div>
 
+</div>
+
+{* right after the content, so the covers are hidden before they are painted for the first time *}
+{$tplutils::includeScript("js/reveal.js", true)}
+
 <footer class="footer d-md-flex">
     <div>
         &copy; {$config["website_title"]} {date("Y")}
 
+        &mdash; <a href="datenschutz" n:attr="hx-boost => $boost ? 'true'">{_"PRIVACY_TITLE"}</a>
+
+        &mdash; <a href="#" data-consent-settings>{_"CONSENT_SETTINGS"}</a>
+
         {if $config["imprint_enabled"]}
-            &mdash; <a href="{$config["imprint_url"]}">{_'IMPRINT_TITLE'}</a>
+            &mdash; <a href="{$config['imprint_url']}" n:attr="hx-boost => $boost && in_array($config['imprint_url'], ['impressum', 'imprint.php'], true) ? 'true'">{_'IMPRINT_TITLE'}</a>
         {/if}
     </div>
     <div class="ml-auto footer-copyright">
+        {var $phpVersion = \PHP_MAJOR_VERSION . '.' . \PHP_MINOR_VERSION}
+        <span class="php-badge" title="PHP {$phpVersion}"><i class="fab fa-php" aria-hidden="true"></i><span>{$phpVersion}</span></span>
         <!-- Please respect the amount of work we've put for free into this project and leave the authors in the footer. Thanks! -->
         <a href="https://github.com/nodedropweb/ts-website" target="_blank">ts-website</a> v {\__TSWEBSITE_VERSION} &mdash;
         &copy; <a href="https://wruczek.tech/?source=tsw" target="_blank">Wruczek</a> 2017 - 2025 &mdash;
@@ -265,10 +324,16 @@
 <!-- DataTables responsive plugin -->
 {$tplutils::includeScript("{cdnjs}/datatables-responsive/2.2.7/dataTables.responsive.min.js", true)}
 
+<!-- htmx 2.0.11, used for the pages which set $boost -->
+{$tplutils::includeScript("lib/htmx/2.0.11/htmx.min.js")}
+
 <!-- script.js -->
 {$tplutils::includeScript("js/script.js", true)}
 {$tplutils::includeScript("js/status.js", true)}
 {$tplutils::includeScript("js/login.js", true)}
+{$tplutils::includeScript("js/pwa.js", true)}
+{$tplutils::includeScript("js/gallery.js", true)}
+{$tplutils::includeScript("js/htmx-pages.js", true)}
 
 {block footerbottom}{/block}
 

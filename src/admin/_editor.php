@@ -44,14 +44,15 @@ function renderEditor(string $fieldName, string $initialHtml = '', string $edito
 
 <?php if (!defined('LEXICAL_BUNDLE_LOADED')): define('LEXICAL_BUNDLE_LOADED', true); ?>
 <!-- CodeMirror CSS -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+<link rel="stylesheet" href="../lib/codemirror/5.65.13/codemirror.min.css">
 <!-- CodeMirror JS -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/xml/xml.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/css/css.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/htmlmixed/htmlmixed.min.js"></script>
-<script src="js/editor.bundle.js"></script>
+<script src="../lib/codemirror/5.65.13/codemirror.min.js"></script>
+<script src="../lib/codemirror/5.65.13/mode/xml/xml.min.js"></script>
+<script src="../lib/codemirror/5.65.13/mode/javascript/javascript.min.js"></script>
+<script src="../lib/codemirror/5.65.13/mode/css/css.min.js"></script>
+<script src="../lib/codemirror/5.65.13/mode/htmlmixed/htmlmixed.min.js"></script>
+<script>window.ADMIN_CSRF_TOKEN = <?= json_encode(\Wruczek\TSWebsite\Utils\CsrfUtils::getToken()) ?>;</script>
+<script src="js/editor.bundle.js?v=<?= filemtime(__DIR__ . '/js/editor.bundle.js') ?>"></script>
 <?php endif; ?>
 <script>
 document.addEventListener('DOMContentLoaded', function() {

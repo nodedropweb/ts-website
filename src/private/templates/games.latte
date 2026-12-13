@@ -1,0 +1,18 @@
+{extends "body.latte"}
+{var $boost = true}
+{var $title = __get("GAMES_TITLE")}
+{var $navActiveIndex = 6}
+{var $hideSidebar = true}
+
+{block content}
+    <header class="page-head">
+        <h1>{_"GAMES_TITLE"}</h1>
+        <p>{_"GAMES_INTRO"}</p>
+    </header>
+
+    {if $games}
+        {include "utils/game-grid.latte", games => $games, nowPlaying => $nowPlaying}
+    {else}
+        <div class="alert alert-info text-center" role="alert">{_"GAMES_EMPTY"}</div>
+    {/if}
+{/block}

@@ -8,7 +8,7 @@ requireAdmin();
 use Wruczek\TSWebsite\Config;
 use Wruczek\TSWebsite\Utils\CsrfUtils;
 
-$content = Config::get('rules_content', '');
+$content = Config::get('rules_content', file_get_contents(__DIR__ . '/../private/sql/default-rules.html'));
 
 $flash     = $_GET['flash']  ?? null;
 $flashType = $_GET['type']   ?? 'success';

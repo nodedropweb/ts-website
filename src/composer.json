@@ -8,7 +8,7 @@
         "ext-json": "*",
         "ext-tokenizer": "*",
         "ext-ctype": "*",
-        "planetteamspeak/ts3-php-framework": "dev-master",
+        "planetteamspeak/ts3-php-framework": "dev-php85",
         "latte/latte": "^3.0",
         "wruczek/php-file-cache": "^0",
         "catfan/medoo": "^2.4"
@@ -27,6 +27,8 @@
         }
     ],
     "autoload": {
-        "psr-4": {"Wruczek\\TSWebsite\\": "private/php"}
+        "psr-4": {
+            "Wruczek\\TSWebsite\\": "private/php"
+        }
     }
 }

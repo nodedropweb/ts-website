@@ -1,0 +1,14 @@
+<div class="game-grid">
+    <a n:foreach="$games as $game" n:class="game-tile, $game['cover'] ? has-cover" href="spiele/{$game['slug']|escapeUrl}" hx-boost="true" n:attr="style => '--game-accent: ' . $game['accent']">
+        {if $game["cover"]}
+            <img class="game-tile-cover" src="{$game['cover']}" alt="" loading="lazy">
+        {else}
+            <i class="fas {$game['icon']} game-tile-icon" aria-hidden="true"></i>
+        {/if}
+        {include "now-playing.latte", slug => $game["slug"], nowPlaying => $nowPlaying}
+        <span class="game-tile-info">
+            <span class="game-tile-title">{$game["title"]}</span>
+            <span class="game-tile-genre">{$game["genre"]}</span>
+        </span>
+    </a>
+</div>

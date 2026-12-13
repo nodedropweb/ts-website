@@ -6,6 +6,8 @@ require_once __DIR__ . '/_layout.php';
 use Wruczek\TSWebsite\Utils\CsrfUtils;
 
 $themes = [
+    'neon'            => ['label' => 'Neon',             'color' => 'linear-gradient(135deg,#0b0a16,#7c5cff)', 'fallback' => false],
+    'glass'           => ['label' => 'Glass',            'color' => 'linear-gradient(135deg,#11505c,#ff7a59)', 'fallback' => true],
     'dark'            => ['label' => 'Dark',             'color' => '#1e202f',                                 'fallback' => false],
     'light'           => ['label' => 'Light',            'color' => 'linear-gradient(135deg,#e8edf5,#5c6bc0)', 'fallback' => true],
     'acrylic'         => ['label' => 'Acrylic',          'color' => 'linear-gradient(135deg,#7c83f5,#a78bfa)', 'fallback' => true],

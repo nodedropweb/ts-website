@@ -34,6 +34,7 @@ $(function () {
                 var clientsPrecent = Math.round(data.clientsOnline * 100 / data.maxClients);
                 var badges = $(".server-status .data .badge")
 
+                $("[data-live-clients]").text(data.clientsOnline + " / " + data.maxClients)
                 badges.eq(0).text(data.clientsOnline + " / " + data.maxClients + " (" + clientsPrecent + "%)")
                 updateTooltipWithTranslation(badges.eq(0), data.reservedSlots)
 
@@ -56,6 +57,29 @@ $(function () {
             }
         })
     }
+
+    // "Now playing" badges on the game covers
+    setInterval(function () {
+        // looked up every time, htmx may have exchanged the page
+        var nowPlaying = $("[data-now-playing]")
+
+        if (nowPlaying.length) {
+            $.ajax({
+                url: "api/getnowplaying.php",
+                success: function (json) {
+                    if (!json.success) return
+
+                    nowPlaying.each(function () {
+                        var count = json.data[$(this).attr("data-now-playing")]
+                        $(this).prop("hidden", !count).find("[data-now-playing-count]").text(count || 0)
+                    })
+                }
+            })
+        }
+    }, 10 * 1000)
+
+    // fill the server status of exchanged page content right away
+    document.addEventListener("htmx:afterSwap", checkStatus)
 
     function getPlatformIcon(platform) {
         var platformIcon = '<i class="fab fa-[0] mr-0"></i>'

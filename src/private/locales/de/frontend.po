@@ -356,3 +356,129 @@ msgstr "Es wurden keine Änderungen vorgenommen"
 
 msgid "IMPRINT_TITLE"
 msgstr "Impressum"
+
+msgid "NAV_GAMES"
+msgstr "Spiele"
+
+msgid "GAMES_TITLE"
+msgstr "Spiele"
+
+msgid "GAMES_INTRO"
+msgstr "Das zocken wir. Such dir ein Spiel aus und komm dazu."
+
+msgid "GAMES_EMPTY"
+msgstr "Noch keine Spiele eingetragen."
+
+msgid "GAMES_ALL"
+msgstr "Alle Spiele"
+
+msgid "GAMES_GENRE"
+msgstr "Genre"
+
+msgid "GAMES_GROUPSIZE"
+msgstr "Zusammen spielen"
+
+msgid "GAMES_WEBSITE"
+msgstr "Zur Spielseite"
+
+msgid "GAMES_JOIN"
+msgstr "Auf TeamSpeak verbinden"
+
+msgid "GAMES_MORE"
+msgstr "Andere Spiele"
+
+msgid "HERO_TEXT"
+msgstr "Wir spielen zusammen und reden dabei. Bei uns macht keiner den Gildenleiter. Komm auf den TeamSpeak und sag hallo."
+
+msgid "HERO_ONLINE"
+msgstr "gerade online"
+
+msgid "GAMES_NOT_FOUND"
+msgstr "Dieses Spiel gibt es hier nicht."
+
+msgid "GAMES_SCREENSHOTS"
+msgstr "Screenshots"
+
+msgid "GAMES_PREVIOUS"
+msgstr "Vorheriges Bild"
+
+msgid "GAMES_NEXT"
+msgstr "Nächstes Bild"
+
+msgid "GAMES_CLOSE"
+msgstr "Schließen"
+
+msgid "APP_BUTTON"
+msgstr "Viewer als App"
+
+msgid "APP_HELP_TITLE"
+msgstr "Direkt zum Viewer"
+
+msgid "APP_HELP_DESKTOP"
+msgstr "Am PC: Viewer öffnen und Strg+D drücken (Mac: Cmd+D). In Chrome und Edge geht auch „App installieren“ in der Adresszeile."
+
+msgid "APP_HELP_IOS"
+msgstr "iPhone und iPad: In Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“."
+
+msgid "APP_HELP_ANDROID"
+msgstr "Android: Im Browser-Menü „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen."
+
+msgid "APP_HELP_OPEN"
+msgstr "Zum Viewer"
+
+msgid "NEWS_MORE"
+msgstr "Weiterlesen"
+
+msgid "VIEWER_SUB"
+msgstr "Wer ist gerade da? Klick auf einen Channel und komm dazu."
+
+msgid "BANS_SUB"
+msgstr "Wer draußen bleiben muss."
+
+msgid "BANS_EMPTY_SUB"
+msgstr "Alle benehmen sich. So soll es sein."
+
+msgid "ASSIGNER_SUB"
+msgstr "Such dir deine Gruppen selbst aus."
+
+msgid "RULES_SUB"
+msgstr "Am liebsten wäre uns, ihr lest das einmal."
+
+msgid "NAV_ADMIN"
+msgstr "Adminbereich"
+
+msgid "FAQ_SUB"
+msgstr "Neu hier? Das Wichtigste in Kürze."
+
+msgid "FAQ_STEP1"
+msgstr "TeamSpeak holen"
+
+msgid "FAQ_STEP1_TEXT"
+msgstr "Kostenlos herunterladen"
+
+msgid "FAQ_STEP2"
+msgstr "Verbinden"
+
+msgid "FAQ_STEP3"
+msgstr "Hallo sagen"
+
+msgid "FAQ_STEP3_TEXT"
+msgstr "Ab in die Lobby"
+
+msgid "FAQ_CONNECT"
+msgstr "Direkt verbinden"
+
+msgid "FAQ_MORE"
+msgstr "Noch Fragen?"
+
+msgid "FAQ_MORE_TEXT"
+msgstr "Komm auf den Server und frag einfach. Keiner beißt."
+
+msgid "GAMES_NOW_PLAYING"
+msgstr "Wird gerade gespielt"
+
+msgid "CONSENT_SETTINGS"
+msgstr "Datenschutz-Einstellungen"
+
+msgid "PRIVACY_TITLE"
+msgstr "Datenschutzerklärung"

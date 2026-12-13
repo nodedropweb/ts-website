@@ -64,16 +64,10 @@ $(function () {
     $('[data-toggle="popover"]').popover();
 
     // Display or hide offline admins by default
-    $(".admin-status").each(function (key, status) {
-        var hide = $(status).data("hidebydefault")
-
-        if (hide) {
-            adminStatusDisplayOffline(false)
-        }
-    })
+    applyAdminStatusDefault()
 
     // Show / hide offline admins from admin status
-    $("[data-adminstatusoffline]").click(function (e) {
+    $(document).on("click", "[data-adminstatusoffline]", function (e) {
         var el = $(this)
         var show = el.data("adminstatusoffline") === "show"
         $("[data-adminstatusoffline]").show()
@@ -85,6 +79,21 @@ $(function () {
     $('.news-edited').each(function() {
         updateTooltipWithTranslation($(this), timestampToDate($(this).data('timestamp'), true))
     });
+
+    // htmx exchanged the page content
+    document.addEventListener("htmx:afterSwap", function () {
+        updateRelativeTime()
+        $('#page [data-toggle="tooltip"]').tooltip()
+        applyAdminStatusDefault()
+    })
+
+    function applyAdminStatusDefault() {
+        $(".admin-status").each(function (key, status) {
+            if ($(status).data("hidebydefault")) {
+                adminStatusDisplayOffline(false)
+            }
+        })
+    }
 
     function adminStatusDisplayOffline(show) {
         var offlineAdmins = $(".admin-status .status-offline")
@@ -148,7 +157,10 @@ function updateTooltip(el, text) {
 function updateTooltipWithTranslation(el) {
     var args = Array.prototype.slice.call(arguments);
     args.shift()
-    updateTooltip(el, "".format.apply(el.data("translation"), args))
+    var translation = el.data("translation")
+    if (typeof translation === "undefined") return // element not on this page
+
+    updateTooltip(el, "".format.apply(translation, args))
 }
 
 function copyTextToClipboard(text) {

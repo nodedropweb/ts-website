@@ -45,6 +45,7 @@ if (!function_exists('__a')) {
 function adminHeader(string $title, string $activeNav = ''): void {
     $nav = [
         'news'     => ['href' => 'news.php',      'label' => '<i class="fas fa-newspaper"></i> '     . htmlspecialchars(__a('ADMIN_NAV_NEWS'))],
+        'games'    => ['href' => 'games.php',     'label' => '<i class="fas fa-dice-d20"></i> '      . htmlspecialchars(__a('ADMIN_NAV_GAMES'))],
         'faq'      => ['href' => 'faq.php',       'label' => '<i class="fas fa-question-circle"></i> ' . htmlspecialchars(__a('ADMIN_NAV_FAQ'))],
         'rules'    => ['href' => 'rules-edit.php', 'label' => '<i class="fas fa-book"></i> '          . htmlspecialchars(__a('ADMIN_NAV_RULES'))],
         'assigner' => ['href' => 'assigner.php',  'label' => '<i class="fas fa-gamepad"></i> '       . htmlspecialchars(__a('ADMIN_NAV_ASSIGNER'))],
@@ -104,7 +105,7 @@ function adminHeader(string $title, string $activeNav = ''): void {
             </li>
             <?php endif; ?>
             <li class="nav-item">
-                <a class="nav-link" href="../" target="_blank">
+                <a class="nav-link" href="../">
                     <i class="fas fa-external-link-alt"></i> <?= htmlspecialchars(__a('ADMIN_NAV_GOTO_WEBSITE')) ?>
                 </a>
             </li>

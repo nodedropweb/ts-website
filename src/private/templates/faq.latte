@@ -3,13 +3,26 @@
 {var $navActiveIndex = 5}
 
 {block content}
-    <div class="card card-accent">
-        <div class="card-header bigger-title">
-            <i class="far fa-question-circle"></i>{_"FAQ_PANEL_TITLE"}
-        </div>
-        <div class="card-body">
-            {$additionaltext|mediaConsent}
+    <header class="page-head">
+        <h1>{_"FAQ_TITLE"}</h1>
+        <p>{_"FAQ_SUB"}</p>
+    </header>
 
+    {if $tsAddress}
+        <div class="card card-accent">
+            <div class="card-body">
+                <ol class="quickstart">
+                    <li><strong>{_"FAQ_STEP1"}</strong><span><a href="https://www.teamspeak.com/de/downloads/" target="_blank" rel="noopener">{_"FAQ_STEP1_TEXT"}</a></span></li>
+                    <li><strong>{_"FAQ_STEP2"}</strong><span>{$tsAddress}</span></li>
+                    <li><strong>{_"FAQ_STEP3"}</strong><span>{_"FAQ_STEP3_TEXT"}</span></li>
+                </ol>
+                <a class="btn btn-primary" href="ts3server://{$tsAddress|noescape}"><i class="fas fa-headset"></i> {_"FAQ_CONNECT"}</a>
+            </div>
+        </div>
+    {/if}
+
+    <div class="card">
+        <div class="card-body">
             <div class="accordion" id="faqaccordion">
                 {foreach $qa as $id => $value}
                     <div class="card">
@@ -29,6 +42,13 @@
                 {/foreach}
             </div>
         </div>
+    </div>
+
+    <div class="faq-more">
+        <h4>{_"FAQ_MORE"}</h4>
+        <p>{_"FAQ_MORE_TEXT"}</p>
+        <a class="btn btn-glass" href="viewer"><i class="fas fa-eye"></i> {_"NAV_VIEWER"}</a>
+        {if $contactUrl}<a class="btn btn-glass" href="{$contactUrl}"><i class="fas fa-envelope"></i> {_"FAQ_CONTACT_LINK"}</a>{/if}
     </div>
 {/block}
 

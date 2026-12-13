@@ -681,3 +681,96 @@ msgstr "Vorschaubild (OG:Image)"
 
 msgid "ADMIN_SEO_FIELD_OG_IMAGE_HINT"
 msgstr "Empfohlene Größe: 1200x630 px. Wird beim Teilen in sozialen Medien als Vorschau angezeigt."
+
+msgid "ADMIN_NAV_GAMES"
+msgstr "Spiele"
+
+msgid "ADMIN_GAMES_NEW"
+msgstr "Neues Spiel"
+
+msgid "ADMIN_GAMES_EDIT"
+msgstr "Spiel bearbeiten"
+
+msgid "ADMIN_GAMES_EMPTY"
+msgstr "Noch keine Spiele. Lege das erste an."
+
+msgid "ADMIN_GAMES_CONFIRM_DELETE"
+msgstr "Dieses Spiel wirklich löschen?"
+
+msgid "ADMIN_GAMES_NAME"
+msgstr "Name"
+
+msgid "ADMIN_GAMES_GENRE"
+msgstr "Genre"
+
+msgid "ADMIN_GAMES_GROUPSIZE"
+msgstr "Gruppengröße"
+
+msgid "ADMIN_GAMES_TAGLINE"
+msgstr "Kurztext"
+
+msgid "ADMIN_GAMES_DESCRIPTION"
+msgstr "Beschreibung"
+
+msgid "ADMIN_GAMES_COVER"
+msgstr "Titelbild"
+
+msgid "ADMIN_GAMES_COVER_HINT"
+msgstr "JPG, PNG, GIF oder WEBP, am besten im Querformat. Ohne Bild wird das Symbol auf farbigem Grund gezeigt."
+
+msgid "ADMIN_GAMES_COVER_REMOVE"
+msgstr "Titelbild entfernen"
+
+msgid "ADMIN_GAMES_ACCENT"
+msgstr "Farbe"
+
+msgid "ADMIN_GAMES_ICON"
+msgstr "Symbol (Font Awesome 5, z. B. fa-dragon)"
+
+msgid "ADMIN_GAMES_WEBSITE"
+msgstr "Website des Spiels"
+
+msgid "ADMIN_GAMES_SORT"
+msgstr "Reihenfolge"
+
+msgid "ADMIN_GAMES_VISIBLE"
+msgstr "Auf der Website anzeigen"
+
+msgid "ADMIN_GAMES_HIDDEN"
+msgstr "ausgeblendet"
+
+msgid "ADMIN_GAMES_SAVED"
+msgstr "Spiel gespeichert."
+
+msgid "ADMIN_GAMES_DELETED"
+msgstr "Spiel gelöscht."
+
+msgid "ADMIN_GAMES_ERR_TITLE"
+msgstr "Der Name darf nicht leer sein."
+
+msgid "ADMIN_GAMES_SHOTS"
+msgstr "Screenshots"
+
+msgid "ADMIN_GAMES_SHOTS_UPLOAD"
+msgstr "Bilder hochladen"
+
+msgid "ADMIN_GAMES_CHANNELS"
+msgstr "TeamSpeak-Kanäle („Wird gerade gespielt“)"
+
+msgid "ADMIN_GAMES_CHANNELS_HINT"
+msgstr "Sitzt jemand in einem der ausgewählten Kanäle oder in deren Unterkanälen, wird das auf dem Cover angezeigt. Kanäle, die so heißen wie das Spiel, zählen automatisch mit, auch ohne Haken."
+
+msgid "ADMIN_GAMES_CHANNELS_OFFLINE"
+msgstr "Die Kanalliste ist gerade nicht abrufbar. Die gespeicherte Auswahl bleibt erhalten."
+
+msgid "ADMIN_GAMES_CHANNELS_AUTO"
+msgstr "automatisch (Name)"
+
+msgid "ADMIN_GAMES_CATCH_ALL"
+msgstr "Alle Kanäle ohne eigenes Spiel zählen hierzu"
+
+msgid "ADMIN_GAMES_EXCLUDED"
+msgstr "Ausnahmen vom Auffangen"
+
+msgid "ADMIN_GAMES_EXCLUDED_HINT"
+msgstr "Wer in diesen Kanälen oder deren Unterkanälen sitzt, wird nicht mitgezählt (z. B. AFK). Gilt nur zusammen mit „Alle Kanäle ohne eigenes Spiel zählen hierzu“."

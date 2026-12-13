@@ -22,7 +22,7 @@ $deletedCount = 0;
 
 foreach ($files as $file) {
     $filePath = $uploadDir . '/' . $file;
-    if (is_file($filePath)) {
+    if ($file[0] !== '.' && is_file($filePath)) {
         unlink($filePath);
         $deletedCount++;
     }

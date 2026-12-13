@@ -88,7 +88,7 @@ adminHeader(__a('ADMIN_SEO_TITLE'), 'config');
                     <?= htmlspecialchars(__a('ADMIN_SEO_FIELD_OG_TITLE_LABEL')) ?>
                 </label>
                 <div class="col-sm-8">
-                    <input type="text" class="form-control" id="seo_og_title" name="seo_og_title" value="<?= htmlspecialchars(Config::get('seo_og_title')) ?>">
+                    <input type="text" class="form-control" id="seo_og_title" name="seo_og_title" value="<?= htmlspecialchars((string)Config::get('seo_og_title')) ?>">
                     <small class="form-text text-muted"><?= htmlspecialchars(__a('ADMIN_SEO_FIELD_OG_TITLE_HINT')) ?></small>
                 </div>
             </div>
@@ -99,7 +99,7 @@ adminHeader(__a('ADMIN_SEO_TITLE'), 'config');
                     <?= htmlspecialchars(__a('ADMIN_SEO_FIELD_DESCRIPTION_LABEL')) ?>
                 </label>
                 <div class="col-sm-8">
-                    <textarea class="form-control" id="seo_description" name="seo_description" rows="3"><?= htmlspecialchars(Config::get('seo_description')) ?></textarea>
+                    <textarea class="form-control" id="seo_description" name="seo_description" rows="3"><?= htmlspecialchars((string)Config::get('seo_description')) ?></textarea>
                     <small class="form-text text-muted"><?= htmlspecialchars(__a('ADMIN_SEO_FIELD_DESCRIPTION_HINT')) ?></small>
                 </div>
             </div>

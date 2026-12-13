@@ -4,13 +4,16 @@
 
 {block content}
 
+    <header class="page-head">
+        <h1>{_"ASSIGNER_PANEL_TITLE"}</h1>
+        <p>{_"ASSIGNER_SUB"}</p>
+    </header>
+
     <div class="card card-accent">
-        <div class="card-header bigger-title">
-            <i class="fas fa-gamepad"></i>{_"ASSIGNER_PANEL_TITLE"}
-        </div>
         <div class="card-body group-assigner">
             {if !$isLoggedIn}
-                <div class="text-center">
+                <div class="assigner-locked">
+                    <i class="fas fa-user-tag"></i>
                     <h4 class="mb-4">{_"ASSIGNER_NOT_LOGGED_IN"}</h4>
 
                     <button type="button" class="btn btn-primary btn-lg" data-openLoginModal>

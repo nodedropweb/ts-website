@@ -45,7 +45,7 @@ require_once __PRIVATE_DIR . "/vendor/autoload.php";
 require_once __DIR__ . "/I18n.php";
 
 // Detect locale from cookie / Accept-Language header
-I18n::detectLocale();
+I18n::detectLocale('de');
 
 // Check CSRF token if needed and validate it
 if (!defined("DISABLE_CSRF_CHECK") &&

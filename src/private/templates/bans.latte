@@ -4,16 +4,20 @@
 
 {block content}
 
+    <header class="page-head">
+        <h1>{_"BANS_TITLE"}</h1>
+        <p>{_"BANS_SUB"}</p>
+    </header>
+
     <div class="card card-accent">
-        <div class="card-header bigger-title">
-            <i class="fas fa-ban"></i>{_"BANS_PANEL_TITLE"}
-        </div>
         <div class="card-body">
             {if $banlist === null || $banlist === false}
                 {include "utils/data-problem.latte", message => __get("CANNOT_GET_DATA", "banlist")}
             {elseif empty($banlist)}
-                <div class="alert alert-info text-center" role="alert">
-                    <i class="fas fa-info-circle"></i>{_"BANS_EMPTY"}
+                <div class="bans-empty">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>{_"BANS_EMPTY"}</h4>
+                    <p class="mb-0">{_"BANS_EMPTY_SUB"}</p>
                 </div>
             {else}
                 <!-- Tip shown when the table shrinks, telling you that you can tap a row to view more -->

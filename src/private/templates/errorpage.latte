@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
+    <base href="{rtrim(dirname($_SERVER['SCRIPT_NAME']), '/')}/">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="generator" content="TS-website {\__TSWEBSITE_VERSION} by Wruczek / https://github.com/Wruczek/ts-website">
 
     <title>{$errorname}</title>
 
-    <!-- FontAwesome CSS 5.2.0 -->
+    <!-- FontAwesome CSS 5.15.3 -->
     <!-- Used for the warning triangle in the background. Probably overkill, svg would be enough... -->
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.2.0/css/all.css"
-          integrity="sha256-iJGhYPiir7gd5SWfn2jlrzeCNI6iknrZ6Wm8iMfTmYQ=" crossorigin="anonymous">
+    <link rel="stylesheet" href="lib/font-awesome/5.15.3/css/all.min.css">
 
     <style>
         html, body {

@@ -10,7 +10,7 @@ $(document).ready(function() {
             [3, "desc"]
         ],
         language: {
-            url: "https://cdn.datatables.net/plug-ins/1.10.19/i18n/" + DATATABLES_LANGUAGE_NAME + ".json"
+            url: "lib/datatables/1.10.21/i18n/" + DATATABLES_LANGUAGE_NAME + ".json"
         },
         initComplete: function(settings, json) {
             console.log("DataTables Loaded")

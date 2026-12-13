@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && ($_SERVER['CONTENT
     exit;
 }
 
-$allowed = ['dark', 'light', 'acrylic', 'acrylic-midnight', 'acrylic-ember', 'acrylic-forest'];
+$allowed = ['neon', 'glass', 'dark', 'light', 'acrylic', 'acrylic-midnight', 'acrylic-ember', 'acrylic-forest'];
 $theme = $_POST['theme'] ?? '';
 
 if (!in_array($theme, $allowed, true)) {

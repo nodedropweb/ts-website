@@ -678,3 +678,96 @@ msgstr "Sharing Image (OG:Image)"
 
 msgid "ADMIN_SEO_FIELD_OG_IMAGE_HINT"
 msgstr "Recommended size: 1200x630 px. Shown as a preview when shared on social media."
+
+msgid "ADMIN_NAV_GAMES"
+msgstr "Games"
+
+msgid "ADMIN_GAMES_NEW"
+msgstr "New game"
+
+msgid "ADMIN_GAMES_EDIT"
+msgstr "Edit game"
+
+msgid "ADMIN_GAMES_EMPTY"
+msgstr "No games yet. Add the first one."
+
+msgid "ADMIN_GAMES_CONFIRM_DELETE"
+msgstr "Really delete this game?"
+
+msgid "ADMIN_GAMES_NAME"
+msgstr "Name"
+
+msgid "ADMIN_GAMES_GENRE"
+msgstr "Genre"
+
+msgid "ADMIN_GAMES_GROUPSIZE"
+msgstr "Group size"
+
+msgid "ADMIN_GAMES_TAGLINE"
+msgstr "Short text"
+
+msgid "ADMIN_GAMES_DESCRIPTION"
+msgstr "Description"
+
+msgid "ADMIN_GAMES_COVER"
+msgstr "Cover image"
+
+msgid "ADMIN_GAMES_COVER_HINT"
+msgstr "JPG, PNG, GIF or WEBP, ideally landscape. Without an image the icon is shown on a coloured background."
+
+msgid "ADMIN_GAMES_COVER_REMOVE"
+msgstr "Remove cover image"
+
+msgid "ADMIN_GAMES_ACCENT"
+msgstr "Colour"
+
+msgid "ADMIN_GAMES_ICON"
+msgstr "Icon (Font Awesome 5, e.g. fa-dragon)"
+
+msgid "ADMIN_GAMES_WEBSITE"
+msgstr "Game website"
+
+msgid "ADMIN_GAMES_SORT"
+msgstr "Order"
+
+msgid "ADMIN_GAMES_VISIBLE"
+msgstr "Show on website"
+
+msgid "ADMIN_GAMES_HIDDEN"
+msgstr "hidden"
+
+msgid "ADMIN_GAMES_SAVED"
+msgstr "Game saved."
+
+msgid "ADMIN_GAMES_DELETED"
+msgstr "Game deleted."
+
+msgid "ADMIN_GAMES_ERR_TITLE"
+msgstr "The name must not be empty."
+
+msgid "ADMIN_GAMES_SHOTS"
+msgstr "Screenshots"
+
+msgid "ADMIN_GAMES_SHOTS_UPLOAD"
+msgstr "Upload images"
+
+msgid "ADMIN_GAMES_CHANNELS"
+msgstr "TeamSpeak channels (“Now Playing”)"
+
+msgid "ADMIN_GAMES_CHANNELS_HINT"
+msgstr "If anybody is in one of the selected channels or their sub channels, the cover shows it. Channels named like the game count automatically, ticked or not."
+
+msgid "ADMIN_GAMES_CHANNELS_OFFLINE"
+msgstr "The channel list is not available right now. The saved selection is kept."
+
+msgid "ADMIN_GAMES_CHANNELS_AUTO"
+msgstr "automatic (name)"
+
+msgid "ADMIN_GAMES_CATCH_ALL"
+msgstr "Count all channels without a game of their own"
+
+msgid "ADMIN_GAMES_EXCLUDED"
+msgstr "Exceptions from counting all"
+
+msgid "ADMIN_GAMES_EXCLUDED_HINT"
+msgstr "People in these channels or their sub channels are not counted (e.g. AFK). Only applies together with “Count all channels without a game of their own”."

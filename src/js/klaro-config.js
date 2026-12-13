@@ -9,7 +9,7 @@ window.klaroConfig = {
     hideDeclineAll: false,
     lang: document.documentElement.lang ? document.documentElement.lang.split('-')[0] : 'de',
     translations: {
-        zz: { privacyPolicyUrl: '#' },
+        zz: { privacyPolicyUrl: 'datenschutz' },
         de: {
             consentNotice: {
                 description: 'Diese Seite bettet externe Medien (YouTube, Vimeo) ein. Bitte stimme zu, damit eingebettete Inhalte geladen werden dürfen.'
@@ -82,3 +82,10 @@ window.klaroConfig = {
         }
     ]
 };
+
+/* Footer link: consent can be withdrawn at any time */
+document.addEventListener('click', function (event) {
+    if (!event.target.closest('[data-consent-settings]')) return
+    event.preventDefault()
+    if (window.klaro) window.klaro.show(window.klaroConfig, true)
+})

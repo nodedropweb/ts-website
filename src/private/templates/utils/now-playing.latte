@@ -1,0 +1,5 @@
+{* "Now playing" badge, kept up to date by status.js *}
+<span class="now-playing" data-now-playing="{$slug}" n:attr="hidden => empty($nowPlaying[$slug])">
+    <span class="now-playing-dot" aria-hidden="true"></span>{_"GAMES_NOW_PLAYING"}
+    · <i class="fas fa-user" aria-hidden="true"></i> <span data-now-playing-count>{$nowPlaying[$slug] ?? 0}</span>
+</span>

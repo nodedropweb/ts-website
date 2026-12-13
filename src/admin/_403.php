@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars(__a('ADMIN_403_TITLE')) ?></title>
     <link rel="stylesheet" href="../lib/bootstrap/4.6.0/css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/admin.css?v=<?= filemtime(__DIR__ . '/css/admin.css') ?>">
 </head>
 <body class="admin-body d-flex align-items-center justify-content-center" style="min-height:100vh">
     <div class="text-center">
