@@ -136,10 +136,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 preview.src = '../' + data.url;
                 deleteBtn.disabled = false;
             } else {
-                alert('Error: ' + data.error);
+                alert(<?= json_encode(__a('ADMIN_JS_ERROR')) ?> + ' ' + data.error);
             }
         })
-        .catch(err => alert('Upload failed: ' + err));
+        .catch(err => alert(<?= json_encode(__a('ADMIN_JS_UPLOAD_FAILED')) ?> + ' ' + err));
     });
 
     deleteBtn.addEventListener('click', function() {
@@ -162,7 +162,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (label) label.textContent = <?= json_encode(__a('ADMIN_GENERAL_ICON_CHOOSE_BTN')) ?>;
             }
         })
-        .catch(err => alert('Delete failed: ' + err));
+        .catch(err => alert(<?= json_encode(__a('ADMIN_JS_DELETE_FAILED')) ?> + ' ' + err));
     });
 });
 </script>

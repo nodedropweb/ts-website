@@ -96,7 +96,7 @@ adminHeader(__a('ADMIN_VIEWER_TITLE'), 'config');
                             </th>
                             <th><?= htmlspecialchars(__a('ADMIN_VIEWER_SECTION')) ?></th>
                             <th class="text-center" style="width: 100px;">ID</th>
-                            <th class="text-center" style="width: 150px;">Status</th>
+                            <th class="text-center" style="width: 150px;"><?= htmlspecialchars(__a('ADMIN_STATUS')) ?></th>
                         </tr>
                     </thead>
                     <tbody>

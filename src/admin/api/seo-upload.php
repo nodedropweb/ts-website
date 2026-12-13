@@ -35,7 +35,7 @@ if ($action === 'delete') {
 
 if (empty($_FILES['image']['tmp_name'])) {
     http_response_code(400);
-    echo json_encode(['error' => 'No file uploaded']);
+    echo json_encode(['error' => __a('ADMIN_UPLOAD_NONE')]);
     exit;
 }
 
@@ -47,14 +47,14 @@ finfo_close($finfo);
 $allowed_mimes = ['image/jpeg', 'image/png', 'image/webp'];
 if (!in_array($mime, $allowed_mimes, true)) {
     http_response_code(415);
-    echo json_encode(['error' => 'Only JPEG, PNG and WebP are allowed']);
+    echo json_encode(['error' => __a('ADMIN_UPLOAD_ONLY_IMAGES')]);
     exit;
 }
 
 if (!function_exists('imagecreatefromjpeg')) {
     http_response_code(500);
     ob_end_clean();
-    echo json_encode(['error' => 'GD extension missing']);
+    echo json_encode(['error' => __a('ADMIN_UPLOAD_NO_GD')]);
     exit;
 }
 
@@ -68,7 +68,7 @@ $img = match($mime) {
 if (!$img) {
     http_response_code(500);
     ob_end_clean();
-    echo json_encode(['error' => 'Image processing failed']);
+    echo json_encode(['error' => __a('ADMIN_UPLOAD_UNREADABLE')]);
     exit;
 }
 

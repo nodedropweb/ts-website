@@ -12,29 +12,29 @@ function renderEditor(string $fieldName, string $initialHtml = '', string $edito
     $safeHtml      = htmlspecialchars($initialHtml, ENT_QUOTES);
     ?>
 <div class="lexical-toolbar">
-    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.undo('<?= $containerId ?>')" title="Rückgängig"><i class="fas fa-undo"></i></button>
-    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.redo('<?= $containerId ?>')" title="Wiederholen"><i class="fas fa-redo"></i></button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.undo('<?= $containerId ?>')" title="<?= htmlspecialchars(__a('ADMIN_EDITOR_UNDO')) ?>"><i class="fas fa-undo"></i></button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.redo('<?= $containerId ?>')" title="<?= htmlspecialchars(__a('ADMIN_EDITOR_REDO')) ?>"><i class="fas fa-redo"></i></button>
     <span class="toolbar-sep"></span>
-    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.bold('<?= $containerId ?>')" title="Fett"><b>B</b></button>
-    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.italic('<?= $containerId ?>')" title="Kursiv"><i>I</i></button>
-    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.underline('<?= $containerId ?>')" title="Unterstrichen"><u>U</u></button>
-    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.strikethrough('<?= $containerId ?>')" title="Durchgestrichen"><s>S</s></button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.bold('<?= $containerId ?>')" title="<?= htmlspecialchars(__a('ADMIN_EDITOR_BOLD')) ?>"><b>B</b></button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.italic('<?= $containerId ?>')" title="<?= htmlspecialchars(__a('ADMIN_EDITOR_ITALIC')) ?>"><i>I</i></button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.underline('<?= $containerId ?>')" title="<?= htmlspecialchars(__a('ADMIN_EDITOR_UNDERLINE')) ?>"><u>U</u></button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.strikethrough('<?= $containerId ?>')" title="<?= htmlspecialchars(__a('ADMIN_EDITOR_STRIKE')) ?>"><s>S</s></button>
     <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.code('<?= $containerId ?>')" title="Code"><i class="fas fa-code"></i></button>
     <span class="toolbar-sep"></span>
     <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.h1('<?= $containerId ?>')">H1</button>
     <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.h2('<?= $containerId ?>')">H2</button>
     <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.h3('<?= $containerId ?>')">H3</button>
     <span class="toolbar-sep"></span>
-    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.ul('<?= $containerId ?>')" title="Liste"><i class="fas fa-list-ul"></i></button>
-    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.ol('<?= $containerId ?>')" title="Nummerierte Liste"><i class="fas fa-list-ol"></i></button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.ul('<?= $containerId ?>')" title="<?= htmlspecialchars(__a('ADMIN_EDITOR_UL')) ?>"><i class="fas fa-list-ul"></i></button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.ol('<?= $containerId ?>')" title="<?= htmlspecialchars(__a('ADMIN_EDITOR_OL')) ?>"><i class="fas fa-list-ol"></i></button>
     <span class="toolbar-sep"></span>
-    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.link('<?= $containerId ?>')" title="Link"><i class="fas fa-link"></i></button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.link('<?= $containerId ?>')" title="<?= htmlspecialchars(__a('ADMIN_EDITOR_LINK')) ?>"><i class="fas fa-link"></i></button>
     <span class="toolbar-sep"></span>
-    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.image('<?= $containerId ?>')" title="Bild einfügen/hochladen"><i class="fas fa-image"></i></button>
-    <button type="button" class="btn btn-sm btn-outline-danger" onclick="LexicalAdmin.clearUploads()" title="Alle Bilder vom Server löschen"><i class="fas fa-trash-alt"></i></button>
-    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.video('<?= $containerId ?>')" title="YouTube/Vimeo einfügen"><i class="fab fa-youtube"></i></button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.image('<?= $containerId ?>')" title="<?= htmlspecialchars(__a('ADMIN_EDITOR_IMAGE')) ?>"><i class="fas fa-image"></i></button>
+    <button type="button" class="btn btn-sm btn-outline-danger" onclick="LexicalAdmin.clearUploads()" title="<?= htmlspecialchars(__a('ADMIN_EDITOR_CLEAR')) ?>"><i class="fas fa-trash-alt"></i></button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.video('<?= $containerId ?>')" title="<?= htmlspecialchars(__a('ADMIN_EDITOR_VIDEO')) ?>"><i class="fab fa-youtube"></i></button>
     <span class="toolbar-sep"></span>
-    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.toggleSource('<?= $containerId ?>')" title="Quellcode anzeigen"><i class="fas fa-code"></i></button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="LexicalAdmin.toggleSource('<?= $containerId ?>')" title="<?= htmlspecialchars(__a('ADMIN_EDITOR_SOURCE')) ?>"><i class="fas fa-code"></i></button>
 </div>
 <div class="lexical-editor-wrap" style="position: relative;">
     <div id="<?= $containerId ?>"></div>
@@ -51,6 +51,7 @@ function renderEditor(string $fieldName, string $initialHtml = '', string $edito
 <script src="../lib/codemirror/5.65.13/mode/javascript/javascript.min.js"></script>
 <script src="../lib/codemirror/5.65.13/mode/css/css.min.js"></script>
 <script src="../lib/codemirror/5.65.13/mode/htmlmixed/htmlmixed.min.js"></script>
+<script>window.tswEditorTexts = <?= json_encode(['linkPrompt' => __a('ADMIN_EDITOR_LINK_PROMPT'), 'uploadFailed' => __a('ADMIN_EDITOR_UPLOAD_FAILED'), 'videoPrompt' => __a('ADMIN_EDITOR_VIDEO_PROMPT'), 'videoInvalid' => __a('ADMIN_EDITOR_VIDEO_INVALID'), 'requestFailed' => __a('ADMIN_EDITOR_REQUEST_FAILED'), 'clearConfirm' => __a('ADMIN_EDITOR_CLEAR_CONFIRM'), 'clearDone' => __a('ADMIN_EDITOR_CLEAR_DONE'), 'clearFailed' => __a('ADMIN_EDITOR_CLEAR_FAILED')]) ?>;</script>
 <script>window.ADMIN_CSRF_TOKEN = <?= json_encode(\Wruczek\TSWebsite\Utils\CsrfUtils::getToken()) ?>;</script>
 <script src="js/editor.bundle.js?v=<?= filemtime(__DIR__ . '/js/editor.bundle.js') ?>"></script>
 <?php endif; ?>

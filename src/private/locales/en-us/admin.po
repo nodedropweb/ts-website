@@ -339,41 +339,11 @@ msgstr "Enable if the website is behind Cloudflare"
 msgid "ADMIN_GENERAL_SAVED"
 msgstr "Settings saved."
 
-msgid "ADMIN_ADMINS_TITLE"
-msgstr "Admin Access"
-
-msgid "ADMIN_ADMINS_CURRENT"
-msgstr "Current Admins"
-
-msgid "ADMIN_ADMINS_TABLE_CLDBID"
-msgstr "Client Database ID"
-
-msgid "ADMIN_ADMINS_TABLE_ACTION"
-msgstr "Action"
-
-msgid "ADMIN_ADMINS_YOU_BADGE"
-msgstr "You"
-
-msgid "ADMIN_ADMINS_CONFIRM_REMOVE"
-msgstr "Remove admin?"
-
-msgid "ADMIN_ADMINS_CANNOT_REMOVE_SELF"
-msgstr "You cannot remove yourself."
-
-msgid "ADMIN_ADMINS_ADD_TITLE"
-msgstr "Add Admin"
-
 msgid "ADMIN_ADMINS_CLDBID_LABEL"
 msgstr "Client database ID"
 
 msgid "ADMIN_ADMINS_ONLINE_LABEL"
 msgstr "Currently online (select from list)"
-
-msgid "ADMIN_ADMINS_ADDED"
-msgstr "Admin added."
-
-msgid "ADMIN_ADMINS_REMOVED"
-msgstr "Admin removed."
 
 msgid "ADMIN_ADMINSTATUS_TITLE"
 msgstr "Admin Status Widget"

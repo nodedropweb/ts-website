@@ -50,7 +50,7 @@ if ($action === 'delete') {
 
 if (empty($_FILES['image']['tmp_name'])) {
     http_response_code(400);
-    echo json_encode(['error' => 'No file uploaded']);
+    echo json_encode(['error' => __a('ADMIN_UPLOAD_NONE')]);
     exit;
 }
 
@@ -58,7 +58,7 @@ $file = $_FILES['image'];
 
 if ($file['error'] !== UPLOAD_ERR_OK) {
     http_response_code(400);
-    echo json_encode(['error' => 'Upload error: ' . $file['error']]);
+    echo json_encode(['error' => __a('ADMIN_UPLOAD_ERROR', [$file['error']])]);
     exit;
 }
 
@@ -70,14 +70,14 @@ finfo_close($finfo);
 $allowed_mimes = ['image/jpeg', 'image/png', 'image/webp', 'image/x-icon', 'image/vnd.microsoft.icon'];
 if (!in_array($mime, $allowed_mimes, true)) {
     http_response_code(415);
-    echo json_encode(['error' => 'Only JPEG, PNG, WebP and ICO images are allowed (MIME: ' . $mime . ')']);
+    echo json_encode(['error' => __a('ADMIN_UPLOAD_ONLY_ICONS', [$mime])]);
     exit;
 }
 
 if (!function_exists('imagecreatefromjpeg')) {
     http_response_code(500);
     ob_end_clean();
-    echo json_encode(['error' => 'GD extension is not enabled on this server']);
+    echo json_encode(['error' => __a('ADMIN_UPLOAD_NO_GD')]);
     exit;
 }
 
@@ -92,7 +92,7 @@ $img = match($mime) {
 if (!$img) {
     http_response_code(500);
     ob_end_clean();
-    echo json_encode(['error' => 'Could not process image (GD might not support this format)']);
+    echo json_encode(['error' => __a('ADMIN_UPLOAD_UNREADABLE')]);
     exit;
 }
 

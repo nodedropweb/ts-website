@@ -31,11 +31,11 @@ adminHeader('Theme Backgrounds', 'themes');
             <span style="display:inline-block;width:16px;height:16px;border-radius:50%;background:<?= htmlspecialchars($meta['color']) ?>;margin-right:8px;flex-shrink:0"></span>
             <strong><?= htmlspecialchars($meta['label']) ?></strong>
             <?php if ($hasImg): ?>
-                <span class="badge badge-success ml-auto">Custom image</span>
+                <span class="badge badge-success ml-auto"><?= htmlspecialchars(__a('ADMIN_THEMES_CUSTOM')) ?></span>
             <?php elseif ($meta['fallback']): ?>
-                <span class="badge badge-secondary ml-auto">Picsum fallback</span>
+                <span class="badge badge-secondary ml-auto"><?= htmlspecialchars(__a('ADMIN_THEMES_PICSUM')) ?></span>
             <?php else: ?>
-                <span class="badge badge-dark ml-auto">Custom only</span>
+                <span class="badge badge-dark ml-auto"><?= htmlspecialchars(__a('ADMIN_THEMES_CUSTOM_ONLY')) ?></span>
             <?php endif; ?>
         </div>
 
@@ -43,7 +43,7 @@ adminHeader('Theme Backgrounds', 'themes');
         <div class="card-img-top" style="height:160px;background:url('<?= htmlspecialchars($imgBase . 'bg-' . $key . '.jpg') ?>?v=<?= filemtime($imgFile) ?>') center/cover no-repeat;border-bottom:1px solid rgba(0,0,0,.1)"></div>
         <?php else: ?>
         <div class="card-img-top d-flex align-items-center justify-content-center" style="height:160px;background:#1a1a2a;color:#666;font-size:.85rem;border-bottom:1px solid rgba(0,0,0,.1)">
-            <i class="fas fa-image mr-2"></i> <?= $meta['fallback'] ? 'No custom image &mdash; using Picsum' : 'No custom image &mdash; solid background' ?>
+            <i class="fas fa-image mr-2"></i> <?= htmlspecialchars(__a($meta['fallback'] ? 'ADMIN_THEMES_NONE_PICSUM' : 'ADMIN_THEMES_NONE_SOLID')) ?>
         </div>
         <?php endif; ?>
 
@@ -52,13 +52,13 @@ adminHeader('Theme Backgrounds', 'themes');
                 <input type="hidden" name="csrf-token" value="<?= htmlspecialchars(CsrfUtils::getToken()) ?>">
                 <div class="custom-file mb-2">
                     <input type="file" class="custom-file-input" id="file-<?= htmlspecialchars($key) ?>" accept="image/jpeg,image/png,image/webp" required>
-                    <label class="custom-file-label" for="file-<?= htmlspecialchars($key) ?>">Choose image…</label>
+                    <label class="custom-file-label" for="file-<?= htmlspecialchars($key) ?>"><?= htmlspecialchars(__a('ADMIN_THEMES_CHOOSE')) ?></label>
                 </div>
-                <p class="text-muted small mb-2">JPEG, PNG or WebP · max 8 MB · will be scaled to 1920 px width</p>
+                <p class="text-muted small mb-2"><?= htmlspecialchars(__a('ADMIN_THEMES_HINT')) ?></p>
                 <div class="d-flex">
-                    <button type="submit" class="btn btn-primary btn-sm mr-2"><i class="fas fa-upload"></i> Upload</button>
+                    <button type="submit" class="btn btn-primary btn-sm mr-2"><i class="fas fa-upload"></i> <?= htmlspecialchars(__a('ADMIN_BTN_UPLOAD')) ?></button>
                     <?php if ($hasImg): ?>
-                    <button type="button" class="btn btn-danger btn-sm btn-delete" data-theme="<?= htmlspecialchars($key) ?>"><i class="fas fa-trash"></i> Remove</button>
+                    <button type="button" class="btn btn-danger btn-sm btn-delete" data-theme="<?= htmlspecialchars($key) ?>"><i class="fas fa-trash"></i> <?= htmlspecialchars(__a('ADMIN_BTN_REMOVE')) ?></button>
                     <?php endif; ?>
                 </div>
                 <div class="upload-feedback mt-2"></div>
@@ -119,7 +119,7 @@ document.querySelectorAll('.theme-upload-form').forEach(function (form) {
 
 document.querySelectorAll('.btn-delete').forEach(function (btn) {
     btn.addEventListener('click', function () {
-        if (!confirm('Remove custom background for ' + btn.dataset.theme + '?')) return;
+        if (!confirm(<?= json_encode(__a('ADMIN_THEMES_CONFIRM')) ?>.replace('{0}', btn.dataset.theme))) return;
         var fd = new FormData();
         fd.append('theme', btn.dataset.theme);
         fd.append('action', 'delete');

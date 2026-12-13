@@ -1,7 +1,25 @@
-# TS-Website admin panel translations - English
-# Domain: admin
+# TS-Website: English texts for the admin panel (file "admin.po")
+#
+# This is the master for all other languages. How to add a language: docs/TRANSLATING.md
+#
+# How an entry works:
+#     msgid  "NAV_RULES"      the name of the text. NEVER change or translate it.
+#     msgstr "Rules"          the text itself. Translate only what is between the quotes.
+#
+# Rules:
+#   - Keep placeholders like {0} or {1}: the website puts a name or number there.
+#   - Keep tags like <b>...</b>, <a href=...> or [b]...[/b] around the matching words.
+#   - A quotation mark inside a text needs a backslash in front of it: \"
+#   - Lines starting with # are comments. They are ignored.
+#   - Save the file as UTF-8. Afterwards run: php tsw.phar cache:clear
 msgid ""
 msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+
+
+# ── Menu, buttons and table headings used on many admin pages ─────────────────
 
 msgid "ADMIN_NAV_BRAND"
 msgstr "TS-Website Admin"
@@ -72,17 +90,44 @@ msgstr "Actions"
 msgid "ADMIN_NO_GROUPS_AVAILABLE"
 msgstr "No server groups available."
 
+msgid "ADMIN_NAV_GAMES"
+msgstr "Games"
+
+msgid "ADMIN_ROLE_ADMIN"
+msgstr "Admin"
+
+msgid "ADMIN_ROLE_EDITOR"
+msgstr "Editor"
+
+msgid "ADMIN_BTN_MANAGE"
+msgstr "Manage"
+
+msgid "ADMIN_BTN_EDIT_SECTION"
+msgstr "Edit"
+
+msgid "ADMIN_BTN_UPLOAD"
+msgstr "Upload"
+
+msgid "ADMIN_STATUS"
+msgstr "Status"
+
+
+# ── Page "Access denied" ──────────────────────────────────────────────────────
+
 msgid "ADMIN_403_TITLE"
 msgstr "Access Denied - Admin"
 
 msgid "ADMIN_403_TEXT"
-msgstr "No access. You are not registered as an admin."
+msgstr "No access. Your account has no role which allows this page."
 
 msgid "ADMIN_403_HINT"
-msgstr "Please first log in on the main website with TeamSpeak, then ask an admin to add your cldbid to admin_cldbids."
+msgstr "Log in on the main website with TeamSpeak first. If this page still appears, ask an admin to give you a role (Configuration, then \"Manage roles and access\")."
 
 msgid "ADMIN_403_BTN"
 msgstr "Go to Main Site"
+
+
+# ── Registering the first admin ───────────────────────────────────────────────
 
 msgid "ADMIN_SETUP_TITLE"
 msgstr "Admin Panel - Initial Setup"
@@ -117,6 +162,60 @@ msgstr "Setup locked"
 msgid "ADMIN_SETUP_LOCKED_MSG"
 msgstr "An admin is already registered. This page is locked. To re-enable it, delete the file <code>src/private/SETUP_LOCK</code> on the server."
 
+msgid "ADMIN_SETUP_TOKEN_LABEL"
+msgstr "One-time code"
+
+msgid "ADMIN_SETUP_TOKEN_HINT"
+msgstr "From the end of the installation or from: php tsw.phar setup:token"
+
+msgid "ADMIN_SETUP_ERR_TOKEN"
+msgstr "The one-time code is wrong."
+
+
+# ── Roles and access ──────────────────────────────────────────────────────────
+
+msgid "ADMIN_ADMINS_CLDBID_LABEL"
+msgstr "Client database ID"
+
+msgid "ADMIN_ADMINS_ONLINE_LABEL"
+msgstr "Currently online (select from list)"
+
+msgid "ADMIN_ROLES_TITLE"
+msgstr "Roles and access"
+
+msgid "ADMIN_ROLES_INTRO"
+msgstr "Admins may do everything. Editors maintain news, FAQ and games. Only give the editor role to people you trust: their texts are shown with unfiltered HTML."
+
+msgid "ADMIN_ROLES_PEOPLE"
+msgstr "People"
+
+msgid "ADMIN_ROLES_ADD"
+msgstr "Give a role"
+
+msgid "ADMIN_ROLES_ROLE"
+msgstr "Role"
+
+msgid "ADMIN_ROLES_GROUPS"
+msgstr "Roles for TeamSpeak server groups"
+
+msgid "ADMIN_ROLES_GROUPS_OFFLINE"
+msgstr "The server groups are not available right now."
+
+msgid "ADMIN_ROLES_SAVED"
+msgstr "Saved."
+
+msgid "ADMIN_ROLES_ERR_SELF"
+msgstr "Not saved: you would remove your own admin access."
+
+msgid "ADMIN_ROLES_ERR_INPUT"
+msgstr "Invalid input."
+
+msgid "ADMIN_ROLES_CONFIRM_REMOVE"
+msgstr "Remove access for this person?"
+
+
+# ── News ──────────────────────────────────────────────────────────────────────
+
 msgid "ADMIN_NEWS_TITLE"
 msgstr "News"
 
@@ -140,6 +239,9 @@ msgstr "Title"
 
 msgid "ADMIN_NEWS_FORM_CONTENT"
 msgstr "Content"
+
+
+# ── FAQ ───────────────────────────────────────────────────────────────────────
 
 msgid "ADMIN_FAQ_TITLE"
 msgstr "FAQ"
@@ -165,6 +267,12 @@ msgstr "Question"
 msgid "ADMIN_FAQ_FORM_ANSWER"
 msgstr "Answer"
 
+msgid "ADMIN_FAQ_SETTINGS"
+msgstr "FAQ settings"
+
+
+# ── Rules and imprint ─────────────────────────────────────────────────────────
+
 msgid "ADMIN_RULES_TITLE"
 msgstr "Server Rules"
 
@@ -174,513 +282,17 @@ msgstr "Content"
 msgid "ADMIN_IMPRINT_TITLE"
 msgstr "Imprint"
 
-msgid "ADMIN_ASSIGNER_TITLE"
-msgstr "Assigner Configuration"
+msgid "ADMIN_IMPRINT_ENABLED"
+msgstr "Imprint enabled"
 
-msgid "ADMIN_ASSIGNER_NO_GROUPS_WARNING"
-msgstr "No server groups found. Make sure the TS3 server is connected."
+msgid "ADMIN_IMPRINT_ENABLED_HINT"
+msgstr "Shows the link to the imprint in the footer."
 
-msgid "ADMIN_ASSIGNER_DESCRIPTION"
-msgstr "Define categories for group assignment. Each category has a name, icon, max selectable groups, and corresponding server groups."
+msgid "ADMIN_IMPRINT_URL_HINT"
+msgstr "opens the built-in page; you can also enter an external URL."
 
-msgid "ADMIN_ASSIGNER_GENERAL"
-msgstr "General Settings"
 
-msgid "ADMIN_ASSIGNER_COOLDOWN_LABEL"
-msgstr "Cooldown (seconds)"
-
-msgid "ADMIN_ASSIGNER_COOLDOWN_HINT"
-msgstr "How long a user must wait before changing their group assignment again. 0 = no cooldown."
-
-msgid "ADMIN_ASSIGNER_REQUIRED_GROUPS_LABEL"
-msgstr "Required server groups"
-
-msgid "ADMIN_ASSIGNER_REQUIRED_GROUPS_HINT"
-msgstr "Only members of these groups can use the assigner. Empty = everyone."
-
-msgid "ADMIN_ASSIGNER_ADD_CATEGORY"
-msgstr "Add Category"
-
-msgid "ADMIN_ASSIGNER_SAVED"
-msgstr "Assigner configuration saved."
-
-msgid "ADMIN_ASSIGNER_JS_MOVE_UP"
-msgstr "Move up"
-
-msgid "ADMIN_ASSIGNER_JS_MOVE_DOWN"
-msgstr "Move down"
-
-msgid "ADMIN_ASSIGNER_JS_NEW_CATEGORY"
-msgstr "New Category"
-
-msgid "ADMIN_ASSIGNER_JS_NAME_LABEL"
-msgstr "Name"
-
-msgid "ADMIN_ASSIGNER_JS_NAME_PLACEHOLDER"
-msgstr "e.g. Country, Game, Hobby"
-
-msgid "ADMIN_ASSIGNER_JS_MAX_LABEL"
-msgstr "Max. selection"
-
-msgid "ADMIN_ASSIGNER_JS_ICON_LABEL"
-msgstr "Icon"
-
-msgid "ADMIN_ASSIGNER_JS_GROUPS_LABEL"
-msgstr "Server groups in this category"
-
-msgid "ADMIN_ASSIGNER_JS_NO_GROUPS"
-msgstr "No server groups available."
-
-msgid "ADMIN_ASSIGNER_JS_SAVE_ERROR"
-msgstr "Error saving."
-
-msgid "ADMIN_CONFIG_TITLE"
-msgstr "Configuration"
-
-msgid "ADMIN_CONFIG_SECTION_ADMINSTATUS"
-msgstr "Admin Status Widget"
-
-msgid "ADMIN_CONFIG_SECTION_ASSIGNER"
-msgstr "Group Assignment"
-
-msgid "ADMIN_CONFIG_SECTION_CACHE"
-msgstr "Cache Times"
-
-msgid "ADMIN_CONFIG_SECTION_GENERAL"
-msgstr "General"
-
-msgid "ADMIN_CONFIG_SECTION_IMPRINT"
-msgstr "Imprint"
-
-msgid "ADMIN_CONFIG_SECTION_ONLINERECORD"
-msgstr "Online Record"
-
-msgid "ADMIN_CONFIG_SECTION_VIEWER"
-msgstr "Channel Viewer"
-
-msgid "ADMIN_CONFIG_SECTION_QUERY"
-msgstr "TeamSpeak Query"
-
-msgid "ADMIN_CONFIG_SECTION_ADMIN"
-msgstr "Admin Panel"
-
-msgid "ADMIN_CONFIG_BTN_ADMINSTATUS"
-msgstr "Configure Admin Status Widget"
-
-msgid "ADMIN_CONFIG_BTN_ASSIGNER"
-msgstr "Configure Group Assignment"
-
-msgid "ADMIN_CONFIG_BTN_CACHE"
-msgstr "Configure Cache Times"
-
-msgid "ADMIN_CONFIG_BTN_GENERAL"
-msgstr "Edit General Settings"
-
-msgid "ADMIN_CONFIG_BTN_IMPRINT"
-msgstr "Edit Imprint"
-
-msgid "ADMIN_CONFIG_BTN_ONLINERECORD"
-msgstr "Edit Online Record"
-
-msgid "ADMIN_CONFIG_BTN_VIEWER"
-msgstr "Configure Channel Viewer"
-
-msgid "ADMIN_CONFIG_BTN_QUERY"
-msgstr "Configure TeamSpeak Connection"
-
-msgid "ADMIN_CONFIG_BTN_ADMINS"
-msgstr "Manage roles and access"
-
-msgid "ADMIN_CONFIG_EDIT_IN_ASSIGNER"
-msgstr "Edit in Assigner Editor"
-
-msgid "ADMIN_CONFIG_MANAGED_IN_ASSIGNER"
-msgstr "Managed in the Assigner editor."
-
-msgid "ADMIN_CONFIG_WHO_HAS_ACCESS"
-msgstr "Who has access to this admin panel?"
-
-msgid "ADMIN_GENERAL_TITLE"
-msgstr "General Settings"
-
-msgid "ADMIN_GENERAL_FIELD_WEBSITE_TITLE_LABEL"
-msgstr "TS Server Name (Display)"
-
-msgid "ADMIN_GENERAL_FIELD_WEBSITE_TITLE_HINT"
-msgstr "Overrides the IP address in the sidebar and login dialog. Also shown in browser tab and footer. Leave empty = IP is displayed."
-
-msgid "ADMIN_GENERAL_FIELD_NAV_BRAND_LABEL"
-msgstr "Website Title (Navbar)"
-
-msgid "ADMIN_GENERAL_FIELD_NAV_BRAND_HINT"
-msgstr "Text of the logo in the top-left navigation."
-
-msgid "ADMIN_GENERAL_FIELD_BASEURL_LABEL"
-msgstr "Base URL"
-
-msgid "ADMIN_GENERAL_FIELD_BASEURL_HINT"
-msgstr "Full URL of the website, e.g. https://example.com"
-
-msgid "ADMIN_GENERAL_FIELD_LOGINPOKE_LABEL"
-msgstr "Login: Poke client"
-
-msgid "ADMIN_GENERAL_FIELD_LOGINPOKE_HINT"
-msgstr "Poke the TS client during login attempt"
-
-msgid "ADMIN_GENERAL_FIELD_TIMEZONE_LABEL"
-msgstr "Timezone"
-
-msgid "ADMIN_GENERAL_FIELD_TIMEZONE_HINT"
-msgstr "PHP timezone, e.g. Europe/Berlin"
-
-msgid "ADMIN_GENERAL_FIELD_CLOUDFLARE_LABEL"
-msgstr "Cloudflare active"
-
-msgid "ADMIN_GENERAL_FIELD_CLOUDFLARE_HINT"
-msgstr "Enable if the website is behind Cloudflare"
-
-msgid "ADMIN_GENERAL_FIELD_FAQ_CONTACT_URL_LABEL"
-msgstr "FAQ Contact Link"
-
-msgid "ADMIN_GENERAL_FIELD_FAQ_CONTACT_URL_HINT"
-msgstr "The link for 'contact us' on the FAQ page (e.g. mailto:admin@example.com or a URL)."
-
-msgid "ADMIN_GENERAL_SAVED"
-msgstr "Settings saved."
-
-msgid "ADMIN_ADMINS_TITLE"
-msgstr "Admin Access"
-
-msgid "ADMIN_ADMINS_CURRENT"
-msgstr "Current Admins"
-
-msgid "ADMIN_ADMINS_TABLE_CLDBID"
-msgstr "Client Database ID"
-
-msgid "ADMIN_ADMINS_TABLE_ACTION"
-msgstr "Action"
-
-msgid "ADMIN_ADMINS_YOU_BADGE"
-msgstr "You"
-
-msgid "ADMIN_ADMINS_CONFIRM_REMOVE"
-msgstr "Remove admin?"
-
-msgid "ADMIN_ADMINS_CANNOT_REMOVE_SELF"
-msgstr "You cannot remove yourself."
-
-msgid "ADMIN_ADMINS_ADD_TITLE"
-msgstr "Add Admin"
-
-msgid "ADMIN_ADMINS_CLDBID_LABEL"
-msgstr "Client database ID"
-
-msgid "ADMIN_ADMINS_ONLINE_LABEL"
-msgstr "Currently online (select from list)"
-
-msgid "ADMIN_ADMINS_ADDED"
-msgstr "Admin added."
-
-msgid "ADMIN_ADMINS_REMOVED"
-msgstr "Admin removed."
-
-msgid "ADMIN_ADMINSTATUS_TITLE"
-msgstr "Admin Status Widget"
-
-msgid "ADMIN_ADMINSTATUS_SECTION_GENERAL"
-msgstr "General"
-
-msgid "ADMIN_ADMINSTATUS_WIDGET_ENABLED_LABEL"
-msgstr "Widget enabled"
-
-msgid "ADMIN_ADMINSTATUS_HIDE_OFFLINE_LABEL"
-msgstr "Hide offline users"
-
-msgid "ADMIN_ADMINSTATUS_HIDE_OFFLINE_HINT"
-msgstr "Offline users are completely suppressed."
-
-msgid "ADMIN_ADMINSTATUS_OFFLINE_COLLAPSED_LABEL"
-msgstr "Offline collapsed by default"
-
-msgid "ADMIN_ADMINSTATUS_OFFLINE_COLLAPSED_HINT"
-msgstr "Offline entries in the widget only visible after clicking."
-
-msgid "ADMIN_ADMINSTATUS_DISPLAY_MODE_LABEL"
-msgstr "Display mode"
-
-msgid "ADMIN_ADMINSTATUS_MODE_1"
-msgstr "Grouped"
-
-msgid "ADMIN_ADMINSTATUS_MODE_2"
-msgstr "Grouped (hide empty groups)"
-
-msgid "ADMIN_ADMINSTATUS_MODE_3"
-msgstr "List"
-
-msgid "ADMIN_ADMINSTATUS_MODE_4"
-msgstr "List (online first)"
-
-msgid "ADMIN_ADMINSTATUS_SECTION_GROUPS"
-msgstr "Server Groups to Display"
-
-msgid "ADMIN_ADMINSTATUS_NO_GROUPS"
-msgstr "No server groups available - check TS connection."
-
-msgid "ADMIN_ADMINSTATUS_SECTION_IGNORED"
-msgstr "Ignored Users"
-
-msgid "ADMIN_ADMINSTATUS_IGNORED_HINT"
-msgstr "Users from the selected groups. Checked ones will not appear in the widget."
-
-msgid "ADMIN_ADMINSTATUS_NO_GROUPS_SELECTED"
-msgstr "Please first select server groups and save."
-
-msgid "ADMIN_ADMINSTATUS_NO_CACHE"
-msgstr "No cache yet - wait a moment and reload the page."
-
-msgid "ADMIN_ADMINSTATUS_CURRENTLY_IGNORED"
-msgstr "Currently ignored DBIDs:"
-
-msgid "ADMIN_ADMINSTATUS_SAVED"
-msgstr "Admin status saved."
-
-msgid "ADMIN_CACHE_TITLE"
-msgstr "Cache Times"
-
-msgid "ADMIN_CACHE_HINT"
-msgstr "All values in seconds. Lower = more current data, but higher load on the TS server."
-
-msgid "ADMIN_CACHE_SERVERINFO_LABEL"
-msgstr "Server Info"
-
-msgid "ADMIN_CACHE_SERVERINFO_HINT"
-msgstr "General TS server information (name, slots, ...)"
-
-msgid "ADMIN_CACHE_CLIENTLIST_LABEL"
-msgstr "Client List"
-
-msgid "ADMIN_CACHE_CLIENTLIST_HINT"
-msgstr "Online player list - keep short so login status stays current"
-
-msgid "ADMIN_CACHE_CHANNELLIST_LABEL"
-msgstr "Channel List"
-
-msgid "ADMIN_CACHE_CHANNELLIST_HINT"
-msgstr "Channel Viewer"
-
-msgid "ADMIN_CACHE_SERVERGROUPS_LABEL"
-msgstr "Server Groups"
-
-msgid "ADMIN_CACHE_SERVERGROUPS_HINT"
-msgstr "List of all server groups"
-
-msgid "ADMIN_CACHE_CHANNELGROUPS_LABEL"
-msgstr "Channel Groups"
-
-msgid "ADMIN_CACHE_CHANNELGROUPS_HINT"
-msgstr "List of all channel groups"
-
-msgid "ADMIN_CACHE_BANLIST_LABEL"
-msgstr "Ban List"
-
-msgid "ADMIN_CACHE_BANLIST_HINT"
-msgstr "Banned users"
-
-msgid "ADMIN_CACHE_ADMINSTATUS_LABEL"
-msgstr "Admin Status"
-
-msgid "ADMIN_CACHE_ADMINSTATUS_HINT"
-msgstr "Members of the admin groups for the status widget"
-
-msgid "ADMIN_CACHE_SERVERICONS_LABEL"
-msgstr "Server Icons"
-
-msgid "ADMIN_CACHE_SERVERICONS_HINT"
-msgstr "Icon data from the TS server"
-
-msgid "ADMIN_CACHE_LANGUAGES_LABEL"
-msgstr "Languages"
-
-msgid "ADMIN_CACHE_LANGUAGES_HINT"
-msgstr "Language files from the database"
-
-msgid "ADMIN_CACHE_LOGINCODE_LABEL"
-msgstr "Login Code"
-
-msgid "ADMIN_CACHE_LOGINCODE_HINT"
-msgstr "Temporary login codes"
-
-msgid "ADMIN_CACHE_SAVED"
-msgstr "Cache times saved."
-
-msgid "ADMIN_ONLINERECORD_TITLE"
-msgstr "Online Record"
-
-msgid "ADMIN_ONLINERECORD_VALUE_LABEL"
-msgstr "Record (player count)"
-
-msgid "ADMIN_ONLINERECORD_DATE_LABEL"
-msgstr "Date and Time"
-
-msgid "ADMIN_ONLINERECORD_DATE_HINT"
-msgstr "Automatically overwritten when a new record is reached."
-
-msgid "ADMIN_ONLINERECORD_SAVED"
-msgstr "Online record saved."
-
-msgid "ADMIN_VIEWER_TITLE"
-msgstr "Channel Viewer"
-
-msgid "ADMIN_VIEWER_SECTION"
-msgstr "Hidden Channels"
-
-msgid "ADMIN_VIEWER_HINT"
-msgstr "Check = channel is hidden on the website. Password-protected channels disappear automatically - no need to list them here."
-
-msgid "ADMIN_VIEWER_NO_CHANNELS"
-msgstr "No channels available - check TS connection."
-
-msgid "ADMIN_VIEWER_HIDDEN_BADGE"
-msgstr "hidden"
-
-msgid "ADMIN_VIEWER_SAVED"
-msgstr "Channel viewer saved."
-
-msgid "ADMIN_QUERY_TITLE"
-msgstr "TeamSpeak Connection"
-
-msgid "ADMIN_QUERY_WARNING_TITLE"
-msgstr "Warning"
-
-msgid "ADMIN_QUERY_WARNING_TEXT"
-msgstr "Do you really want to edit these settings? If you do not know what you are doing, you may disrupt the connection to the TeamSpeak server."
-
-msgid "ADMIN_QUERY_WARNING_CONFIRM"
-msgstr "Yes, I know what I am doing"
-
-msgid "ADMIN_QUERY_SECTION"
-msgstr "TeamSpeak Connection Settings"
-
-msgid "ADMIN_QUERY_HOSTNAME_LABEL"
-msgstr "Server Address"
-
-msgid "ADMIN_QUERY_HOSTNAME_HINT"
-msgstr "IP or hostname of the TeamSpeak server (e.g. 127.0.0.1)"
-
-msgid "ADMIN_QUERY_PORT_LABEL"
-msgstr "ServerQuery Port"
-
-msgid "ADMIN_QUERY_PORT_HINT"
-msgstr "Default: 10011"
-
-msgid "ADMIN_QUERY_USERNAME_LABEL"
-msgstr "ServerQuery Username"
-
-msgid "ADMIN_QUERY_USERNAME_HINT"
-msgstr "The query account created for the website"
-
-msgid "ADMIN_QUERY_PASSWORD_LABEL"
-msgstr "ServerQuery Password"
-
-msgid "ADMIN_QUERY_PASSWORD_HINT"
-msgstr "Password of the query account"
-
-msgid "ADMIN_QUERY_NICKNAME_LABEL"
-msgstr "Display Name in Query"
-
-msgid "ADMIN_QUERY_NICKNAME_HINT"
-msgstr "Name displayed when the website logs into the query"
-
-msgid "ADMIN_QUERY_DISPLAYIP_LABEL"
-msgstr "Public Server IP"
-
-msgid "ADMIN_QUERY_DISPLAYIP_HINT"
-msgstr "IP used as ts3server:// link in the Channel Viewer"
-
-msgid "ADMIN_QUERY_VOICEPORT_LABEL"
-msgstr "TeamSpeak Voice Port"
-
-msgid "ADMIN_QUERY_VOICEPORT_HINT"
-msgstr "Port clients connect to (default: 9987)"
-
-msgid "ADMIN_QUERY_SAVED"
-msgstr "Connection settings saved."
-
-
-msgid "ADMIN_GENERAL_SYNC_ICONS_TITLE"
-msgstr "TeamSpeak Channel & Group Icons"
-
-msgid "ADMIN_GENERAL_SYNC_ICONS_BTN"
-msgstr "Synchronize icons from server"
-
-msgid "ADMIN_GENERAL_SYNC_ICONS_HINT"
-msgstr "Downloads all channel, group and client icons from the TeamSpeak server to the local cache."
-
-msgid "ADMIN_GENERAL_SYNC_ICONS_SUCCESS"
-msgstr "TeamSpeak icons have been successfully synchronized and are now available."
-
-msgid "ADMIN_GENERAL_ICON_MANAGEMENT_TITLE"
-msgstr "Favicon & Site-Icon"
-
-msgid "ADMIN_GENERAL_FAVICON_LABEL"
-msgstr "Favicon (16x16 / 32x32)"
-
-msgid "ADMIN_GENERAL_FAVICON_HINT"
-msgstr "Displayed in the browser tab. Supports: PNG, JPEG, ICO, WebP."
-
-msgid "ADMIN_GENERAL_SITEICON_LABEL"
-msgstr "Site-Icon (Apple Touch Icon / Logo)"
-
-msgid "ADMIN_GENERAL_SITEICON_HINT"
-msgstr "Used when saving to the home screen or as an app icon."
-
-msgid "ADMIN_GENERAL_ICON_CHOOSE_BTN"
-msgstr "Choose image..."
-
-msgid "ADMIN_GENERAL_ICON_DELETE_BTN"
-msgstr "Delete"
-
-msgid "ADMIN_GENERAL_ICON_DELETE_CONFIRM"
-msgstr "Really delete icon?"
-
-msgid "ADMIN_VIEWER_VISIBLE_BADGE"
-msgstr "Visible"
-
-msgid "ADMIN_VIEWER_HIDDEN_HINT"
-msgstr "Selected channels will not be displayed in the public viewer."
-
-msgid "ADMIN_CONFIG_SECTION_SEO"
-msgstr "SEO & Social Media"
-
-msgid "ADMIN_CONFIG_BTN_SEO"
-msgstr "Manage SEO Settings"
-
-msgid "ADMIN_SEO_TITLE"
-msgstr "SEO & Social Media Settings"
-
-msgid "ADMIN_SEO_HINT"
-msgstr "Configure how your website appears on search engines and social media platforms (Discord, Facebook, etc.)."
-
-msgid "ADMIN_SEO_FIELD_DESCRIPTION_LABEL"
-msgstr "Meta Description"
-
-msgid "ADMIN_SEO_FIELD_DESCRIPTION_HINT"
-msgstr "A short summary of your community (recommended: 150-160 characters)."
-
-msgid "ADMIN_SEO_FIELD_OG_TITLE_LABEL"
-msgstr "Social Media Title (OG:Title)"
-
-msgid "ADMIN_SEO_FIELD_OG_TITLE_HINT"
-msgstr "The title shown when shared on Discord/Facebook. Leave empty to use the Website Title."
-
-msgid "ADMIN_SEO_FIELD_OG_IMAGE_LABEL"
-msgstr "Sharing Image (OG:Image)"
-
-msgid "ADMIN_SEO_FIELD_OG_IMAGE_HINT"
-msgstr "Recommended size: 1200x630 px. Shown as a preview when shared on social media."
-
-msgid "ADMIN_NAV_GAMES"
-msgstr "Games"
+# ── Games ─────────────────────────────────────────────────────────────────────
 
 msgid "ADMIN_GAMES_NEW"
 msgstr "New game"
@@ -772,50 +384,782 @@ msgstr "Exceptions from counting all"
 msgid "ADMIN_GAMES_EXCLUDED_HINT"
 msgstr "People in these channels or their sub channels are not counted (e.g. AFK). Only applies together with “Count all channels without a game of their own”."
 
-msgid "ADMIN_ROLE_ADMIN"
-msgstr "Admin"
 
-msgid "ADMIN_ROLE_EDITOR"
-msgstr "Editor"
+# ── Text editor: tooltips of the buttons and its dialogs ──────────────────────
 
-msgid "ADMIN_ROLES_TITLE"
-msgstr "Roles and access"
+msgid "ADMIN_EDITOR_UNDO"
+msgstr "Undo"
 
-msgid "ADMIN_ROLES_INTRO"
-msgstr "Admins may do everything. Editors maintain news, FAQ and games. Only give the editor role to people you trust: their texts are shown with unfiltered HTML."
+msgid "ADMIN_EDITOR_REDO"
+msgstr "Redo"
 
-msgid "ADMIN_ROLES_PEOPLE"
-msgstr "People"
+msgid "ADMIN_EDITOR_BOLD"
+msgstr "Bold"
 
-msgid "ADMIN_ROLES_ADD"
-msgstr "Give a role"
+msgid "ADMIN_EDITOR_ITALIC"
+msgstr "Italic"
 
-msgid "ADMIN_ROLES_ROLE"
-msgstr "Role"
+msgid "ADMIN_EDITOR_UNDERLINE"
+msgstr "Underline"
 
-msgid "ADMIN_ROLES_GROUPS"
-msgstr "Roles for TeamSpeak server groups"
+msgid "ADMIN_EDITOR_STRIKE"
+msgstr "Strikethrough"
 
-msgid "ADMIN_ROLES_GROUPS_OFFLINE"
-msgstr "The server groups are not available right now."
+msgid "ADMIN_EDITOR_UL"
+msgstr "Bulleted list"
 
-msgid "ADMIN_ROLES_SAVED"
-msgstr "Saved."
+msgid "ADMIN_EDITOR_OL"
+msgstr "Numbered list"
 
-msgid "ADMIN_ROLES_ERR_SELF"
-msgstr "Not saved: you would remove your own admin access."
+msgid "ADMIN_EDITOR_LINK"
+msgstr "Link"
 
-msgid "ADMIN_ROLES_ERR_INPUT"
+msgid "ADMIN_EDITOR_IMAGE"
+msgstr "Insert or upload image"
+
+msgid "ADMIN_EDITOR_CLEAR"
+msgstr "Delete all images from the server"
+
+msgid "ADMIN_EDITOR_VIDEO"
+msgstr "Insert YouTube or Vimeo video"
+
+msgid "ADMIN_EDITOR_SOURCE"
+msgstr "Show source code"
+
+msgid "ADMIN_EDITOR_LINK_PROMPT"
+msgstr "Enter the URL (leave empty to remove the link):"
+
+msgid "ADMIN_EDITOR_UPLOAD_FAILED"
+msgstr "The upload failed."
+
+msgid "ADMIN_EDITOR_VIDEO_PROMPT"
+msgstr "Enter a YouTube or Vimeo URL:"
+
+msgid "ADMIN_EDITOR_VIDEO_INVALID"
+msgstr "This is not a valid YouTube or Vimeo URL."
+
+msgid "ADMIN_EDITOR_REQUEST_FAILED"
+msgstr "The request to the server failed."
+
+msgid "ADMIN_EDITOR_CLEAR_CONFIRM"
+msgstr "Do you really want to delete all uploaded images from the server? This cannot be undone."
+
+msgid "ADMIN_EDITOR_CLEAR_DONE"
+msgstr "The images have been deleted."
+
+msgid "ADMIN_EDITOR_CLEAR_FAILED"
+msgstr "The images could not be deleted:"
+
+
+# ── Group assigner settings and the names of its icons ────────────────────────
+
+msgid "ADMIN_ASSIGNER_TITLE"
+msgstr "Assigner Configuration"
+
+msgid "ADMIN_ASSIGNER_NO_GROUPS_WARNING"
+msgstr "No server groups found. Make sure the TS3 server is connected."
+
+msgid "ADMIN_ASSIGNER_DESCRIPTION"
+msgstr "Define categories for group assignment. Each category has a name, icon, max selectable groups, and corresponding server groups."
+
+msgid "ADMIN_ASSIGNER_GENERAL"
+msgstr "General Settings"
+
+msgid "ADMIN_ASSIGNER_COOLDOWN_LABEL"
+msgstr "Cooldown (seconds)"
+
+msgid "ADMIN_ASSIGNER_COOLDOWN_HINT"
+msgstr "How long a user must wait before changing their group assignment again. 0 = no cooldown."
+
+msgid "ADMIN_ASSIGNER_REQUIRED_GROUPS_LABEL"
+msgstr "Required server groups"
+
+msgid "ADMIN_ASSIGNER_REQUIRED_GROUPS_HINT"
+msgstr "Only members of these groups can use the assigner. Empty = everyone."
+
+msgid "ADMIN_ASSIGNER_ADD_CATEGORY"
+msgstr "Add Category"
+
+msgid "ADMIN_ASSIGNER_SAVED"
+msgstr "Assigner configuration saved."
+
+msgid "ADMIN_ASSIGNER_JS_MOVE_UP"
+msgstr "Move up"
+
+msgid "ADMIN_ASSIGNER_JS_MOVE_DOWN"
+msgstr "Move down"
+
+msgid "ADMIN_ASSIGNER_JS_NEW_CATEGORY"
+msgstr "New Category"
+
+msgid "ADMIN_ASSIGNER_JS_NAME_LABEL"
+msgstr "Name"
+
+msgid "ADMIN_ASSIGNER_JS_NAME_PLACEHOLDER"
+msgstr "e.g. Country, Game, Hobby"
+
+msgid "ADMIN_ASSIGNER_JS_MAX_LABEL"
+msgstr "Max. selection"
+
+msgid "ADMIN_ASSIGNER_JS_ICON_LABEL"
+msgstr "Icon"
+
+msgid "ADMIN_ASSIGNER_JS_GROUPS_LABEL"
+msgstr "Server groups in this category"
+
+msgid "ADMIN_ASSIGNER_JS_NO_GROUPS"
+msgstr "No server groups available."
+
+msgid "ADMIN_ASSIGNER_JS_SAVE_ERROR"
+msgstr "Could not save."
+
+msgid "ADMIN_ICON_GLOBE"
+msgstr "Globe"
+
+msgid "ADMIN_ICON_CONTROLLER"
+msgstr "Controller"
+
+msgid "ADMIN_ICON_FLAG"
+msgstr "Flag"
+
+msgid "ADMIN_ICON_STAR"
+msgstr "Star"
+
+msgid "ADMIN_ICON_MUSIC"
+msgstr "Music"
+
+msgid "ADMIN_ICON_TROPHY"
+msgstr "Trophy"
+
+msgid "ADMIN_ICON_SHIELD"
+msgstr "Shield"
+
+msgid "ADMIN_ICON_CROWN"
+msgstr "Crown"
+
+msgid "ADMIN_ICON_HEART"
+msgstr "Heart"
+
+msgid "ADMIN_ICON_LIGHTNING"
+msgstr "Lightning"
+
+msgid "ADMIN_ICON_FIRE"
+msgstr "Fire"
+
+msgid "ADMIN_ICON_GROUP"
+msgstr "Group"
+
+msgid "ADMIN_ICON_PERSON"
+msgstr "Person"
+
+msgid "ADMIN_ICON_LANGUAGE"
+msgstr "Language"
+
+msgid "ADMIN_ICON_MICROPHONE"
+msgstr "Microphone"
+
+msgid "ADMIN_ICON_HEADPHONES"
+msgstr "Headphones"
+
+msgid "ADMIN_ICON_BRUSH"
+msgstr "Brush"
+
+msgid "ADMIN_ICON_CODE"
+msgstr "Code"
+
+msgid "ADMIN_ICON_TOOL"
+msgstr "Tool"
+
+msgid "ADMIN_ICON_GRADUATION"
+msgstr "Graduation"
+
+msgid "ADMIN_ICON_DUMBBELL"
+msgstr "Dumbbell"
+
+msgid "ADMIN_ICON_DRAGON"
+msgstr "Dragon"
+
+msgid "ADMIN_ICON_ROBOT"
+msgstr "Robot"
+
+msgid "ADMIN_ICON_CAT"
+msgstr "Cat"
+
+msgid "ADMIN_ICON_DOG"
+msgstr "Dog"
+
+msgid "ADMIN_ICON_CROSS"
+msgstr "Cross"
+
+
+# ── Configuration overview ────────────────────────────────────────────────────
+
+msgid "ADMIN_CONFIG_TITLE"
+msgstr "Configuration"
+
+msgid "ADMIN_CONFIG_SECTION_ADMINSTATUS"
+msgstr "Admin Status Widget"
+
+msgid "ADMIN_CONFIG_SECTION_ASSIGNER"
+msgstr "Group Assignment"
+
+msgid "ADMIN_CONFIG_SECTION_CACHE"
+msgstr "Cache Times"
+
+msgid "ADMIN_CONFIG_SECTION_GENERAL"
+msgstr "General"
+
+msgid "ADMIN_CONFIG_SECTION_IMPRINT"
+msgstr "Imprint"
+
+msgid "ADMIN_CONFIG_SECTION_ONLINERECORD"
+msgstr "Online Record"
+
+msgid "ADMIN_CONFIG_SECTION_VIEWER"
+msgstr "Channel Viewer"
+
+msgid "ADMIN_CONFIG_SECTION_QUERY"
+msgstr "TeamSpeak Query"
+
+msgid "ADMIN_CONFIG_SECTION_ADMIN"
+msgstr "Admin Panel"
+
+msgid "ADMIN_CONFIG_BTN_ADMINSTATUS"
+msgstr "Configure Admin Status Widget"
+
+msgid "ADMIN_CONFIG_BTN_ASSIGNER"
+msgstr "Configure Group Assignment"
+
+msgid "ADMIN_CONFIG_BTN_CACHE"
+msgstr "Configure Cache Times"
+
+msgid "ADMIN_CONFIG_BTN_GENERAL"
+msgstr "Edit General Settings"
+
+msgid "ADMIN_CONFIG_BTN_IMPRINT"
+msgstr "Edit Imprint"
+
+msgid "ADMIN_CONFIG_BTN_ONLINERECORD"
+msgstr "Edit Online Record"
+
+msgid "ADMIN_CONFIG_BTN_VIEWER"
+msgstr "Configure Channel Viewer"
+
+msgid "ADMIN_CONFIG_BTN_QUERY"
+msgstr "Configure TeamSpeak Connection"
+
+msgid "ADMIN_CONFIG_BTN_ADMINS"
+msgstr "Manage roles and access"
+
+msgid "ADMIN_CONFIG_EDIT_IN_ASSIGNER"
+msgstr "Edit in Assigner Editor"
+
+msgid "ADMIN_CONFIG_MANAGED_IN_ASSIGNER"
+msgstr "Managed in the Assigner editor."
+
+msgid "ADMIN_CONFIG_WHO_HAS_ACCESS"
+msgstr "Who has access to this admin panel?"
+
+msgid "ADMIN_CONFIG_SECTION_SEO"
+msgstr "SEO & Social Media"
+
+msgid "ADMIN_CONFIG_BTN_SEO"
+msgstr "Manage SEO Settings"
+
+msgid "ADMIN_CONFIG_JSON_HINT"
+msgstr "This value is stored as JSON. Keep the brackets and quotation marks."
+
+
+# ── General settings and icons ────────────────────────────────────────────────
+
+msgid "ADMIN_GENERAL_TITLE"
+msgstr "General Settings"
+
+msgid "ADMIN_GENERAL_FIELD_WEBSITE_TITLE_LABEL"
+msgstr "TS Server Name (Display)"
+
+msgid "ADMIN_GENERAL_FIELD_WEBSITE_TITLE_HINT"
+msgstr "Overrides the IP address in the sidebar and login dialog. Also shown in browser tab and footer. Leave empty = IP is displayed."
+
+msgid "ADMIN_GENERAL_FIELD_NAV_BRAND_LABEL"
+msgstr "Website Title (Navbar)"
+
+msgid "ADMIN_GENERAL_FIELD_NAV_BRAND_HINT"
+msgstr "Text of the logo in the top-left navigation."
+
+msgid "ADMIN_GENERAL_FIELD_BASEURL_LABEL"
+msgstr "Base URL"
+
+msgid "ADMIN_GENERAL_FIELD_BASEURL_HINT"
+msgstr "Full URL of the website, e.g. https://example.com"
+
+msgid "ADMIN_GENERAL_FIELD_LOGINPOKE_LABEL"
+msgstr "Login: Poke client"
+
+msgid "ADMIN_GENERAL_FIELD_LOGINPOKE_HINT"
+msgstr "Poke the TS client during login attempt"
+
+msgid "ADMIN_GENERAL_FIELD_TIMEZONE_LABEL"
+msgstr "Timezone"
+
+msgid "ADMIN_GENERAL_FIELD_TIMEZONE_HINT"
+msgstr "PHP timezone, e.g. Europe/Berlin"
+
+msgid "ADMIN_GENERAL_FIELD_CLOUDFLARE_LABEL"
+msgstr "Cloudflare active"
+
+msgid "ADMIN_GENERAL_FIELD_CLOUDFLARE_HINT"
+msgstr "Enable if the website is behind Cloudflare"
+
+msgid "ADMIN_GENERAL_FIELD_FAQ_CONTACT_URL_LABEL"
+msgstr "FAQ Contact Link"
+
+msgid "ADMIN_GENERAL_FIELD_FAQ_CONTACT_URL_HINT"
+msgstr "The link for 'contact us' on the FAQ page (e.g. mailto:admin@example.com or a URL)."
+
+msgid "ADMIN_GENERAL_SAVED"
+msgstr "Settings saved."
+
+msgid "ADMIN_GENERAL_SYNC_ICONS_TITLE"
+msgstr "TeamSpeak Channel & Group Icons"
+
+msgid "ADMIN_GENERAL_SYNC_ICONS_BTN"
+msgstr "Synchronize icons from server"
+
+msgid "ADMIN_GENERAL_SYNC_ICONS_HINT"
+msgstr "Downloads all channel, group and client icons from the TeamSpeak server to the local cache."
+
+msgid "ADMIN_GENERAL_SYNC_ICONS_SUCCESS"
+msgstr "TeamSpeak icons have been successfully synchronized and are now available."
+
+msgid "ADMIN_GENERAL_ICON_MANAGEMENT_TITLE"
+msgstr "Favicon & Site-Icon"
+
+msgid "ADMIN_GENERAL_FAVICON_LABEL"
+msgstr "Favicon (16x16 / 32x32)"
+
+msgid "ADMIN_GENERAL_FAVICON_HINT"
+msgstr "Displayed in the browser tab. Supports: PNG, JPEG, ICO, WebP."
+
+msgid "ADMIN_GENERAL_SITEICON_LABEL"
+msgstr "Site-Icon (Apple Touch Icon / Logo)"
+
+msgid "ADMIN_GENERAL_SITEICON_HINT"
+msgstr "Used when saving to the home screen or as an app icon."
+
+msgid "ADMIN_GENERAL_ICON_CHOOSE_BTN"
+msgstr "Choose image..."
+
+msgid "ADMIN_GENERAL_ICON_DELETE_BTN"
+msgstr "Delete"
+
+msgid "ADMIN_GENERAL_ICON_DELETE_CONFIRM"
+msgstr "Really delete icon?"
+
+
+# ── Search engines and social media ───────────────────────────────────────────
+
+msgid "ADMIN_SEO_TITLE"
+msgstr "SEO & Social Media Settings"
+
+msgid "ADMIN_SEO_HINT"
+msgstr "Configure how your website appears on search engines and social media platforms (Discord, Facebook, etc.)."
+
+msgid "ADMIN_SEO_FIELD_DESCRIPTION_LABEL"
+msgstr "Meta Description"
+
+msgid "ADMIN_SEO_FIELD_DESCRIPTION_HINT"
+msgstr "A short summary of your community (recommended: 150-160 characters)."
+
+msgid "ADMIN_SEO_FIELD_OG_TITLE_LABEL"
+msgstr "Social Media Title (OG:Title)"
+
+msgid "ADMIN_SEO_FIELD_OG_TITLE_HINT"
+msgstr "The title shown when shared on Discord/Facebook. Leave empty to use the Website Title."
+
+msgid "ADMIN_SEO_FIELD_OG_IMAGE_LABEL"
+msgstr "Sharing Image (OG:Image)"
+
+msgid "ADMIN_SEO_FIELD_OG_IMAGE_HINT"
+msgstr "Recommended size: 1200x630 px. Shown as a preview when shared on social media."
+
+
+# ── Settings of the box "Admin status" ────────────────────────────────────────
+
+msgid "ADMIN_ADMINSTATUS_TITLE"
+msgstr "Admin Status Widget"
+
+msgid "ADMIN_ADMINSTATUS_SECTION_GENERAL"
+msgstr "General"
+
+msgid "ADMIN_ADMINSTATUS_WIDGET_ENABLED_LABEL"
+msgstr "Widget enabled"
+
+msgid "ADMIN_ADMINSTATUS_HIDE_OFFLINE_LABEL"
+msgstr "Hide offline users"
+
+msgid "ADMIN_ADMINSTATUS_HIDE_OFFLINE_HINT"
+msgstr "Offline users are completely suppressed."
+
+msgid "ADMIN_ADMINSTATUS_OFFLINE_COLLAPSED_LABEL"
+msgstr "Offline collapsed by default"
+
+msgid "ADMIN_ADMINSTATUS_OFFLINE_COLLAPSED_HINT"
+msgstr "Offline entries in the widget only become visible after a click."
+
+msgid "ADMIN_ADMINSTATUS_DISPLAY_MODE_LABEL"
+msgstr "Display mode"
+
+msgid "ADMIN_ADMINSTATUS_MODE_1"
+msgstr "Grouped"
+
+msgid "ADMIN_ADMINSTATUS_MODE_2"
+msgstr "Grouped (hide empty groups)"
+
+msgid "ADMIN_ADMINSTATUS_MODE_3"
+msgstr "List"
+
+msgid "ADMIN_ADMINSTATUS_MODE_4"
+msgstr "List (online first)"
+
+msgid "ADMIN_ADMINSTATUS_SECTION_GROUPS"
+msgstr "Server Groups to Display"
+
+msgid "ADMIN_ADMINSTATUS_NO_GROUPS"
+msgstr "No server groups available. Check the TeamSpeak connection."
+
+msgid "ADMIN_ADMINSTATUS_SECTION_IGNORED"
+msgstr "Ignored Users"
+
+msgid "ADMIN_ADMINSTATUS_IGNORED_HINT"
+msgstr "Users from the selected groups. Checked ones will not appear in the widget."
+
+msgid "ADMIN_ADMINSTATUS_NO_GROUPS_SELECTED"
+msgstr "Please select server groups and save first."
+
+msgid "ADMIN_ADMINSTATUS_NO_CACHE"
+msgstr "No cache yet - wait a moment and reload the page."
+
+msgid "ADMIN_ADMINSTATUS_CURRENTLY_IGNORED"
+msgstr "Currently ignored DBIDs:"
+
+msgid "ADMIN_ADMINSTATUS_SAVED"
+msgstr "Admin status saved."
+
+
+# ── Cache times ───────────────────────────────────────────────────────────────
+
+msgid "ADMIN_CACHE_TITLE"
+msgstr "Cache Times"
+
+msgid "ADMIN_CACHE_HINT"
+msgstr "All values in seconds. Lower = more current data, but higher load on the TS server."
+
+msgid "ADMIN_CACHE_SERVERINFO_LABEL"
+msgstr "Server Info"
+
+msgid "ADMIN_CACHE_SERVERINFO_HINT"
+msgstr "General TS server information (name, slots, ...)"
+
+msgid "ADMIN_CACHE_CLIENTLIST_LABEL"
+msgstr "Client List"
+
+msgid "ADMIN_CACHE_CLIENTLIST_HINT"
+msgstr "Online player list - keep short so login status stays current"
+
+msgid "ADMIN_CACHE_CHANNELLIST_LABEL"
+msgstr "Channel List"
+
+msgid "ADMIN_CACHE_CHANNELLIST_HINT"
+msgstr "Channel Viewer"
+
+msgid "ADMIN_CACHE_SERVERGROUPS_LABEL"
+msgstr "Server Groups"
+
+msgid "ADMIN_CACHE_SERVERGROUPS_HINT"
+msgstr "List of all server groups"
+
+msgid "ADMIN_CACHE_CHANNELGROUPS_LABEL"
+msgstr "Channel Groups"
+
+msgid "ADMIN_CACHE_CHANNELGROUPS_HINT"
+msgstr "List of all channel groups"
+
+msgid "ADMIN_CACHE_BANLIST_LABEL"
+msgstr "Ban List"
+
+msgid "ADMIN_CACHE_BANLIST_HINT"
+msgstr "Banned users"
+
+msgid "ADMIN_CACHE_ADMINSTATUS_LABEL"
+msgstr "Admin Status"
+
+msgid "ADMIN_CACHE_ADMINSTATUS_HINT"
+msgstr "Members of the admin groups for the status widget"
+
+msgid "ADMIN_CACHE_SERVERICONS_LABEL"
+msgstr "Server Icons"
+
+msgid "ADMIN_CACHE_SERVERICONS_HINT"
+msgstr "Icon data from the TS server"
+
+msgid "ADMIN_CACHE_LANGUAGES_LABEL"
+msgstr "Languages"
+
+msgid "ADMIN_CACHE_LANGUAGES_HINT"
+msgstr "Language files from the database"
+
+msgid "ADMIN_CACHE_LOGINCODE_LABEL"
+msgstr "Login Code"
+
+msgid "ADMIN_CACHE_LOGINCODE_HINT"
+msgstr "Temporary login codes"
+
+msgid "ADMIN_CACHE_SAVED"
+msgstr "Cache times saved."
+
+
+# ── Online record ─────────────────────────────────────────────────────────────
+
+msgid "ADMIN_ONLINERECORD_TITLE"
+msgstr "Online Record"
+
+msgid "ADMIN_ONLINERECORD_VALUE_LABEL"
+msgstr "Record (player count)"
+
+msgid "ADMIN_ONLINERECORD_DATE_LABEL"
+msgstr "Date and Time"
+
+msgid "ADMIN_ONLINERECORD_DATE_HINT"
+msgstr "Automatically overwritten when a new record is reached."
+
+msgid "ADMIN_ONLINERECORD_SAVED"
+msgstr "Online record saved."
+
+
+# ── Channel viewer settings ───────────────────────────────────────────────────
+
+msgid "ADMIN_VIEWER_TITLE"
+msgstr "Channel Viewer"
+
+msgid "ADMIN_VIEWER_SECTION"
+msgstr "Hidden Channels"
+
+msgid "ADMIN_VIEWER_HINT"
+msgstr "A ticked channel is hidden on the website. Channels with a password are hidden automatically, you do not need to tick them."
+
+msgid "ADMIN_VIEWER_NO_CHANNELS"
+msgstr "No channels available - check TS connection."
+
+msgid "ADMIN_VIEWER_HIDDEN_BADGE"
+msgstr "hidden"
+
+msgid "ADMIN_VIEWER_SAVED"
+msgstr "Channel viewer saved."
+
+msgid "ADMIN_VIEWER_VISIBLE_BADGE"
+msgstr "Visible"
+
+msgid "ADMIN_VIEWER_HIDDEN_HINT"
+msgstr "Selected channels will not be displayed in the public viewer."
+
+
+# ── Connection to TeamSpeak ───────────────────────────────────────────────────
+
+msgid "ADMIN_QUERY_TITLE"
+msgstr "TeamSpeak Connection"
+
+msgid "ADMIN_QUERY_WARNING_TITLE"
+msgstr "Warning"
+
+msgid "ADMIN_QUERY_WARNING_TEXT"
+msgstr "Do you really want to edit these settings? If you do not know what you are doing, you may disrupt the connection to the TeamSpeak server."
+
+msgid "ADMIN_QUERY_WARNING_CONFIRM"
+msgstr "Yes, I know what I am doing"
+
+msgid "ADMIN_QUERY_SECTION"
+msgstr "TeamSpeak Connection Settings"
+
+msgid "ADMIN_QUERY_HOSTNAME_LABEL"
+msgstr "Server Address"
+
+msgid "ADMIN_QUERY_HOSTNAME_HINT"
+msgstr "IP or hostname of the TeamSpeak server (e.g. 127.0.0.1)"
+
+msgid "ADMIN_QUERY_PORT_LABEL"
+msgstr "ServerQuery Port"
+
+msgid "ADMIN_QUERY_PORT_HINT"
+msgstr "Default: 10011"
+
+msgid "ADMIN_QUERY_USERNAME_LABEL"
+msgstr "ServerQuery Username"
+
+msgid "ADMIN_QUERY_USERNAME_HINT"
+msgstr "The query account created for the website"
+
+msgid "ADMIN_QUERY_PASSWORD_LABEL"
+msgstr "ServerQuery Password"
+
+msgid "ADMIN_QUERY_PASSWORD_HINT"
+msgstr "Password of the query account"
+
+msgid "ADMIN_QUERY_NICKNAME_LABEL"
+msgstr "Display Name in Query"
+
+msgid "ADMIN_QUERY_NICKNAME_HINT"
+msgstr "Name displayed when the website logs into the query"
+
+msgid "ADMIN_QUERY_DISPLAYIP_LABEL"
+msgstr "Public Server IP"
+
+msgid "ADMIN_QUERY_DISPLAYIP_HINT"
+msgstr "IP used as ts3server:// link in the Channel Viewer"
+
+msgid "ADMIN_QUERY_VOICEPORT_LABEL"
+msgstr "TeamSpeak Voice Port"
+
+msgid "ADMIN_QUERY_VOICEPORT_HINT"
+msgstr "Port clients connect to (default: 9987)"
+
+msgid "ADMIN_QUERY_SAVED"
+msgstr "Connection settings saved."
+
+
+# ── Background images of the themes ───────────────────────────────────────────
+
+msgid "ADMIN_THEMES_CUSTOM"
+msgstr "Own image"
+
+msgid "ADMIN_THEMES_PICSUM"
+msgstr "Picsum fallback"
+
+msgid "ADMIN_THEMES_CUSTOM_ONLY"
+msgstr "Own image only"
+
+msgid "ADMIN_THEMES_NONE_PICSUM"
+msgstr "No own image, using Picsum"
+
+msgid "ADMIN_THEMES_NONE_SOLID"
+msgstr "No own image, solid background"
+
+msgid "ADMIN_THEMES_CHOOSE"
+msgstr "Choose image…"
+
+msgid "ADMIN_THEMES_HINT"
+msgstr "JPEG, PNG or WebP · up to 8 MB · scaled to a width of 1920 px"
+
+msgid "ADMIN_THEMES_CONFIRM"
+msgstr "Remove your own background for \"{0}\"?"
+
+
+# ── Messages after saving or uploading ────────────────────────────────────────
+
+msgid "ADMIN_MSG_BAD_INPUT"
 msgstr "Invalid input."
 
-msgid "ADMIN_ROLES_CONFIRM_REMOVE"
-msgstr "Remove access for this person?"
+msgid "ADMIN_MSG_BAD_ID"
+msgstr "Invalid ID."
 
-msgid "ADMIN_SETUP_TOKEN_LABEL"
-msgstr "One-time code"
+msgid "ADMIN_MSG_UNKNOWN_ACTION"
+msgstr "Unknown action."
 
-msgid "ADMIN_SETUP_TOKEN_HINT"
-msgstr "From the end of the installation or from: php tsw.phar setup:token"
+msgid "ADMIN_MSG_NEWS_EMPTY"
+msgstr "Title and content must not be empty."
 
-msgid "ADMIN_SETUP_ERR_TOKEN"
-msgstr "The one-time code is wrong."
+msgid "ADMIN_MSG_NEWS_CREATED"
+msgstr "News entry created."
+
+msgid "ADMIN_MSG_NEWS_SAVED"
+msgstr "News entry saved."
+
+msgid "ADMIN_MSG_NEWS_DELETED"
+msgstr "News entry deleted."
+
+msgid "ADMIN_MSG_FAQ_EMPTY"
+msgstr "Question and answer must not be empty."
+
+msgid "ADMIN_MSG_FAQ_CREATED"
+msgstr "FAQ entry created."
+
+msgid "ADMIN_MSG_FAQ_SAVED"
+msgstr "FAQ entry saved."
+
+msgid "ADMIN_MSG_FAQ_DELETED"
+msgstr "FAQ entry deleted."
+
+msgid "ADMIN_MSG_BAD_DATA"
+msgstr "Invalid data."
+
+msgid "ADMIN_MSG_CONFIG_SAVED"
+msgstr "Configuration saved."
+
+msgid "ADMIN_MSG_BAD_JSON"
+msgstr "Invalid JSON for \"{0}\":"
+
+msgid "ADMIN_MSG_NOT_A_NUMBER"
+msgstr "\"{0}\" must be a number."
+
+msgid "ADMIN_MSG_SAVE_FAILED"
+msgstr "\"{0}\" could not be saved:"
+
+msgid "ADMIN_UPLOAD_FAILED"
+msgstr "The upload failed or the file is too large."
+
+msgid "ADMIN_UPLOAD_FORMAT"
+msgstr "Invalid file format. Allowed are JPG, PNG, GIF and WEBP."
+
+msgid "ADMIN_UPLOAD_FOLDER"
+msgstr "The upload folder could not be created."
+
+msgid "ADMIN_UPLOAD_SAVE"
+msgstr "The file could not be saved."
+
+msgid "ADMIN_UPLOAD_NONE"
+msgstr "No file uploaded"
+
+msgid "ADMIN_UPLOAD_NO_GD"
+msgstr "The PHP extension GD is not enabled on this server"
+
+msgid "ADMIN_UPLOAD_ERROR"
+msgstr "Upload error, code {0}"
+
+msgid "ADMIN_UPLOAD_ONLY_IMAGES"
+msgstr "Only JPEG, PNG and WebP are allowed"
+
+msgid "ADMIN_UPLOAD_UNREADABLE"
+msgstr "The image could not be processed (damaged file or unsupported format)"
+
+msgid "ADMIN_UPLOAD_TOO_LARGE_SERVER"
+msgstr "File too large for server configuration (post_max_size)"
+
+msgid "ADMIN_UPLOAD_UNKNOWN_THEME"
+msgstr "Unknown theme"
+
+msgid "ADMIN_UPLOAD_TOO_LARGE"
+msgstr "File too large (max 10 MB)"
+
+msgid "ADMIN_UPLOAD_NOT_WRITABLE"
+msgstr "The upload folder is not writable: {0}"
+
+msgid "ADMIN_UPLOAD_ONLY_ICONS"
+msgstr "Only JPEG, PNG, WebP and ICO images are allowed (found: {0})"
+
+msgid "ADMIN_MSG_NO_TS"
+msgstr "No connection to TeamSpeak."
+
+msgid "ADMIN_MSG_NO_UPLOADS"
+msgstr "The uploads folder does not exist."
+
+msgid "ADMIN_MSG_IMAGES_DELETED"
+msgstr "Images deleted: {0}"
+
+msgid "ADMIN_JS_ERROR"
+msgstr "Error:"
+
+msgid "ADMIN_JS_UPLOAD_FAILED"
+msgstr "The upload failed:"
+
+msgid "ADMIN_JS_DELETE_FAILED"
+msgstr "Deleting failed:"

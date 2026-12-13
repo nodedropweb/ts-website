@@ -20,7 +20,7 @@ ob_start();
 // Check if POST was truncated due to post_max_size
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
     http_response_code(413);
-    echo json_encode(['error' => 'File too large for server configuration (post_max_size)']);
+    echo json_encode(['error' => __a('ADMIN_UPLOAD_TOO_LARGE_SERVER')]);
     exit;
 }
 
@@ -29,7 +29,7 @@ $theme = $_POST['theme'] ?? '';
 
 if (!in_array($theme, $allowed, true)) {
     http_response_code(400);
-    echo json_encode(['error' => 'Unknown theme']);
+    echo json_encode(['error' => __a('ADMIN_UPLOAD_UNKNOWN_THEME')]);
     exit;
 }
 
@@ -59,7 +59,7 @@ if ($action === 'delete') {
 
 if (empty($_FILES['image']['tmp_name'])) {
     http_response_code(400);
-    echo json_encode(['error' => 'No file uploaded']);
+    echo json_encode(['error' => __a('ADMIN_UPLOAD_NONE')]);
     exit;
 }
 
@@ -67,7 +67,7 @@ $file = $_FILES['image'];
 
 if ($file['error'] !== UPLOAD_ERR_OK) {
     http_response_code(400);
-    echo json_encode(['error' => 'Upload error: ' . $file['error']]);
+    echo json_encode(['error' => __a('ADMIN_UPLOAD_ERROR', [$file['error']])]);
     exit;
 }
 
@@ -79,14 +79,14 @@ finfo_close($finfo);
 $allowed_mimes = ['image/jpeg', 'image/png', 'image/webp'];
 if (!in_array($mime, $allowed_mimes, true)) {
     http_response_code(415);
-    echo json_encode(['error' => 'Only JPEG, PNG and WebP images are allowed']);
+    echo json_encode(['error' => __a('ADMIN_UPLOAD_ONLY_IMAGES')]);
     exit;
 }
 
 // Max 10 MB
 if ($file['size'] > 10 * 1024 * 1024) {
     http_response_code(413);
-    echo json_encode(['error' => 'File too large (max 10 MB)']);
+    echo json_encode(['error' => __a('ADMIN_UPLOAD_TOO_LARGE')]);
     exit;
 }
 
@@ -94,7 +94,7 @@ if ($file['size'] > 10 * 1024 * 1024) {
 if (!function_exists('imagecreatefromjpeg')) {
     http_response_code(500);
     ob_end_clean();
-    echo json_encode(['error' => 'GD extension is not enabled on this server']);
+    echo json_encode(['error' => __a('ADMIN_UPLOAD_NO_GD')]);
     exit;
 }
 
@@ -102,7 +102,7 @@ if (!function_exists('imagecreatefromjpeg')) {
 if (!is_writable($uploadDir)) {
     http_response_code(500);
     ob_end_clean();
-    echo json_encode(['error' => 'Upload directory is not writable: ' . $uploadDir]);
+    echo json_encode(['error' => __a('ADMIN_UPLOAD_NOT_WRITABLE', [$uploadDir])]);
     exit;
 }
 
@@ -119,7 +119,7 @@ $img = match($mime) {
 if (!$img) {
     http_response_code(500);
     ob_end_clean();
-    echo json_encode(['error' => 'Could not process image (corrupt or unsupported file)']);
+    echo json_encode(['error' => __a('ADMIN_UPLOAD_UNREADABLE')]);
     exit;
 }
 

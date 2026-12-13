@@ -1,12 +1,25 @@
-# TS-Website frontend translations — English
-# Domain: frontend
+# TS-Website: English texts for what visitors see (file "frontend.po")
+#
+# This is the master for all other languages. How to add a language: docs/TRANSLATING.md
+#
+# How an entry works:
+#     msgid  "NAV_RULES"      the name of the text. NEVER change or translate it.
+#     msgstr "Rules"          the text itself. Translate only what is between the quotes.
+#
+# Rules:
+#   - Keep placeholders like {0} or {1}: the website puts a name or number there.
+#   - Keep tags like <b>...</b>, <a href=...> or [b]...[/b] around the matching words.
+#   - A quotation mark inside a text needs a backslash in front of it: \"
+#   - Lines starting with # are comments. They are ignored.
+#   - Save the file as UTF-8. Afterwards run: php tsw.phar cache:clear
 msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
 
-# ── Navigation ──────────────────────────────────────────────────────────────
+
+# ── Menu at the top of every page ─────────────────────────────────────────────
 
 msgid "NAV_TOGGLE"
 msgstr "Toggle navigation"
@@ -26,242 +39,94 @@ msgstr "Rules"
 msgid "NAV_FAQ"
 msgstr "FAQ"
 
-msgid "LOGIN_CONFIRMATION_CODE"
-msgstr "Hello, your login confirmation code is: [b]{0}[/b]"
-
 msgid "NAV_ACCOUNT_LOGIN"
 msgstr "Login"
 
 msgid "NAV_ACCOUNT_LOGOUT"
 msgstr "Logout"
 
-# ── Global ───────────────────────────────────────────────────────────────────
+msgid "NAV_GAMES"
+msgstr "Games"
 
-msgid "ARIA_CLOSE"
-msgstr "Close"
+msgid "NAV_ADMIN"
+msgstr "Admin panel"
 
-msgid "WEBSITE_TITLE"
-msgstr " | TS-website"
 
+# ── Login window (LOGIN_CONFIRMATION_CODE is sent as a TeamSpeak message) ─────
+
+# [b]...[/b] is TeamSpeak formatting for bold text. {0} is the code.
+msgid "LOGIN_CONFIRMATION_CODE"
+msgstr "Hello, your login confirmation code is: [b]{0}[/b]"
+
+msgid "LOGIN_TITLE"
+msgstr "Login"
+
+msgid "LOGIN_ERR_LOAD"
+msgstr "The login data could not be loaded. Is the server offline?"
+
+msgid "LOGIN_ERR_SEND"
+msgstr "The code could not be sent to you. Are you connected, and is the website allowed to poke you?"
+
+msgid "LOGIN_NOT_CONNECTED"
+msgstr "Not connected"
+
+msgid "LOGIN_CONNECT"
+msgstr "Connect"
+
+msgid "LOGIN_WAITING"
+msgstr "Waiting for you to connect"
+
+msgid "LOGIN_SELECT"
+msgstr "Select your account"
+
+msgid "LOGIN_LOADING"
+msgstr "Loading…"
+
+msgid "LOGIN_ENTER_CODE"
+msgstr "Enter your code"
+
+msgid "LOGIN_SEND"
+msgstr "Confirm"
+
+msgid "LOGIN_BAD_CODE"
+msgstr "That code is not correct, please try again."
+
+msgid "LOGIN_CODE_PLACEHOLDER"
+msgstr "Confirmation code"
+
+msgid "LOGIN_CONNECT_TO"
+msgstr "Connect to"
+
+msgid "LOGIN_CONNECT_WAIT"
+msgstr "Then wait about 30 seconds. This window updates by itself."
+
+msgid "LOGIN_CODE_SENT"
+msgstr "We have sent a confirmation code to:"
+
+
+# ── Date, time and table settings. See docs/TRANSLATING.md before changing these ───
+
+# Language code for texts like "3 hours ago" (dayjs), for example en-gb, de, fr.
 msgid "DAYJS_LANG"
 msgstr "en-gb"
 
+# PHP date format: d = day, m = month, Y = year. Do not translate the letters.
 msgid "DATE_FORMAT"
 msgstr "d.m.Y"
 
+# PHP time format: H = hour, i = minutes.
 msgid "TIME_FORMAT"
 msgstr "H:i"
 
+# English name of your language, for example "French". Used for the table texts.
 msgid "DATATABLES_LANGUAGE_NAME"
 msgstr "English"
 
 msgid "DATATABLES_PLACEHOLDER_SEARCH"
 msgstr "Search..."
 
-msgid "NO_JAVASCRIPT_ENABLED"
-msgstr "This website will not work without <a href=\"https://www.enable-javascript.com/\" target=\"_blank\">JavaScript enabled</a>."
 
-msgid "UNSUPPORTED_BROWSER"
-msgstr "Your browser is not supported. Please switch to the latest version of Chrome, Firefox, Safari or Edge to use this website."
-
-msgid "CANNOT_GET_DATA"
-msgstr "Cannot get data for \"{0}\"! Please contact website owner."
-
-msgid "OUTDATED_DATA"
-msgstr "<b>Warning!</b> Some information cannot be obtained now. Showing outdated data from {0}."
-
-msgid "SHOW_PROBLEMS"
-msgstr "Show problems"
-
-msgid "PROBLEMS_DESCRIPTION"
-msgstr "Problems encountered while connecting to the TeamSpeak server"
-
-# ── Cookie alert ─────────────────────────────────────────────────────────────
-
-msgid "COOKIEALERT_MESSAGE"
-msgstr "<b>Do you like cookies?</b> &#x1F36A; We use cookies to ensure you get the best experience on our website. <a href=\"http://cookiesandyou.com/\" target=\"_blank\">Learn more</a>"
-
-msgid "COOKIEALERT_AGREE"
-msgstr "I agree"
-
-# ── Server status ────────────────────────────────────────────────────────────
-
-msgid "STATUS_PANEL_TITLE"
-msgstr "Server status"
-
-msgid "STATUS_ADDRESS"
-msgstr "Address:"
-
-msgid "STATUS_CLIENTS_ONLINE"
-msgstr "Online:"
-
-msgid "STATUS_RESERVED_SLOTS"
-msgstr "{0} reserved slots"
-
-msgid "STATUS_TOP_ONLINE"
-msgstr "Most online:"
-
-msgid "STATUS_TOP_ONLINE_DESC"
-msgstr "Achieved on {0}"
-
-msgid "STATUS_UPTIME"
-msgstr "Uptime:"
-
-msgid "STATUS_VERSION"
-msgstr "Version:"
-
-msgid "STATUS_VERSION_DESC"
-msgstr "{0} on {1}"
-
-msgid "STATUS_PING"
-msgstr "Avg. ping:"
-
-msgid "STATUS_PACKETLOSS"
-msgstr "Avg. packet loss:"
-
-msgid "STATUS_ERROR"
-msgstr "Cannot retrieve server status"
-
-# ── Admin status ─────────────────────────────────────────────────────────────
-
-msgid "ADMIN_STATUS_PANEL_TITLE"
-msgstr "Admin status"
-
-msgid "ADMIN_STATUS_ONLINE"
-msgstr "Online"
-
-msgid "ADMIN_STATUS_AWAY"
-msgstr "Away"
-
-msgid "ADMIN_STATUS_OFFLINE"
-msgstr "Offline"
-
-msgid "ADMIN_STATUS_EMPTY_GROUP"
-msgstr "Nothing to show"
-
-msgid "ADMIN_STATUS_EMPTY_STATUS"
-msgstr "Admin status is empty"
-
-msgid "ADMIN_STATUS_HIDE_OFFLINE_TIP"
-msgstr "Hide offline admins"
-
-msgid "ADMIN_STATUS_SHOW_OFFLINE_TIP"
-msgstr "Show offline admins"
-
-msgid "ADMIN_STATUS_ERROR"
-msgstr "Admin status error"
-
-# ── Group assigner ───────────────────────────────────────────────────────────
-
-msgid "ASSIGNER_PANEL_TITLE"
-msgstr "Group assigner"
-
-msgid "ASSIGNER_TITLE"
-msgstr "Group assigner"
-
-msgid "ASSIGNER_NOT_CONFIGURED"
-msgstr "Group assigner is not configured by the website administrator"
-
-msgid "ASSIGNER_NOT_LOGGED_IN"
-msgstr "Log in before using group assigner"
-
-msgid "ASSIGNER_LOGIN_BUTTON"
-msgstr "Login"
-
-msgid "ASSIGNER_SAVE_BUTTON"
-msgstr "Save"
-
-msgid "ASSIGNER_SAVE_SUCCESS"
-msgstr "Your groups have been updated"
-
-msgid "ASSIGNER_SAVE_NO_CHANGE"
-msgstr "No changes has been made"
-
-msgid "ASSIGNER_SAVE_ERROR"
-msgstr "Group change error"
-
-msgid "ASSIGNER_NO_REQUIRED_GROUPS"
-msgstr "You don't have any of the required groups"
-
-msgid "ASSIGNER_INVALID_GROUPS"
-msgstr "Invalid group settings"
-
-msgid "ASSIGNER_COOLDOWN_MESSAGE"
-msgstr "Please wait {0} to be able to change your groups again."
-
-# ── Banlist ──────────────────────────────────────────────────────────────────
-
-msgid "BANS_PANEL_TITLE"
-msgstr "Banlist"
-
-msgid "BANS_TITLE"
-msgstr "Banlist"
-
-msgid "BANS_EMPTY"
-msgstr "Banlist is empty"
-
-msgid "BANS_HEADER_TARGET"
-msgstr "Ban"
-
-msgid "BANS_HEADER_REASON"
-msgstr "Reason"
-
-msgid "BANS_HEADER_INVOKER"
-msgstr "Banned by"
-
-msgid "BANS_HEADER_BANDATE"
-msgstr "Ban date"
-
-msgid "BANS_HEADER_EXPIRES"
-msgstr "Expires"
-
-msgid "BANS_NEVEREXPIRES"
-msgstr "Never"
-
-msgid "BANS_BANNED_ALERT_TITLE"
-msgstr "Your IP has been banned by {0}"
-
-msgid "BANS_BANNED_ALERT_REASON"
-msgstr "Reason: {0}"
-
-msgid "BANS_VIEW_MORE_TIP"
-msgstr "Click on a row to view more details about a ban"
-
-msgid "NO_REASON_SET"
-msgstr "<b>(no reason set)</b>"
-
-# ── Rules ────────────────────────────────────────────────────────────────────
-
-msgid "RULES_PANEL_TITLE"
-msgstr "Rules"
-
-msgid "RULES_TITLE"
-msgstr "Rules"
-
-# ── FAQ ──────────────────────────────────────────────────────────────────────
-
-msgid "FAQ_PANEL_TITLE"
-msgstr "FAQ"
-
-msgid "FAQ_TITLE"
-msgstr "FAQ"
-
-msgid "FAQ_COPY_LINK"
-msgstr "Copy link to that answer"
-
-msgid "FAQ_COPY_LINK_SUCCESS"
-msgstr "Copied!"
-
-msgid "FAQ_COPY_LINK_ERROR"
-msgstr "Error!"
-
-msgid "FAQ_CONTACT_TEXT"
-msgstr "If you have any more questions feel free to"
-
-msgid "FAQ_CONTACT_LINK"
-msgstr "contact us"
-
-# ── News ─────────────────────────────────────────────────────────────────────
+# ── Home page and news ────────────────────────────────────────────────────────
 
 msgid "HOME_PANEL_TITLE"
 msgstr "News"
@@ -270,7 +135,7 @@ msgid "HOME_TITLE"
 msgstr "News"
 
 msgid "HOME_EMPTY"
-msgstr "No news available at this moment"
+msgstr "There is no news at the moment"
 
 msgid "HOME_INVALID_PAGE"
 msgstr "Invalid page number"
@@ -284,7 +149,65 @@ msgstr "Previous"
 msgid "HOME_NEXT_NEWS"
 msgstr "Next"
 
-# ── Channel viewer ───────────────────────────────────────────────────────────
+msgid "HERO_TEXT"
+msgstr "We play together and talk while we do. Join our TeamSpeak and say hello."
+
+msgid "HERO_ONLINE"
+msgstr "online now"
+
+msgid "NEWS_MORE"
+msgstr "Read more"
+
+
+# ── Games pages ───────────────────────────────────────────────────────────────
+
+msgid "GAMES_TITLE"
+msgstr "Games"
+
+msgid "GAMES_INTRO"
+msgstr "This is what we play. Pick a game and join us."
+
+msgid "GAMES_EMPTY"
+msgstr "No games added yet."
+
+msgid "GAMES_ALL"
+msgstr "All games"
+
+msgid "GAMES_GENRE"
+msgstr "Genre"
+
+msgid "GAMES_GROUPSIZE"
+msgstr "Playing together"
+
+msgid "GAMES_WEBSITE"
+msgstr "Game website"
+
+msgid "GAMES_JOIN"
+msgstr "Connect on TeamSpeak"
+
+msgid "GAMES_MORE"
+msgstr "Other games"
+
+msgid "GAMES_NOT_FOUND"
+msgstr "We could not find this game."
+
+msgid "GAMES_SCREENSHOTS"
+msgstr "Screenshots"
+
+msgid "GAMES_PREVIOUS"
+msgstr "Previous image"
+
+msgid "GAMES_NEXT"
+msgstr "Next image"
+
+msgid "GAMES_CLOSE"
+msgstr "Close"
+
+msgid "GAMES_NOW_PLAYING"
+msgstr "Now Playing"
+
+
+# ── Server viewer: who is in which channel ────────────────────────────────────
 
 msgid "VIEWER_PANEL_TITLE"
 msgstr "Server viewer"
@@ -341,7 +264,7 @@ msgid "VIEWER_CLIENT_LASTACTIVE"
 msgstr "Last active:"
 
 msgid "VIEWER_CLIENT_ONLINE"
-msgstr "Online time:"
+msgstr "Online for:"
 
 msgid "VIEWER_CLIENT_JOINED"
 msgstr "First joined:"
@@ -376,59 +299,11 @@ msgstr "Talk power granted"
 msgid "VIEWER_CLIENT_TALK_POWER_INSUFFICIENT"
 msgstr "Insufficient talk power"
 
-msgid "IMPRINT_TITLE"
-msgstr "Imprint"
+msgid "VIEWER_SUB"
+msgstr "Who is around? Click a channel and join."
 
-msgid "NAV_GAMES"
-msgstr "Games"
 
-msgid "GAMES_TITLE"
-msgstr "Games"
-
-msgid "GAMES_INTRO"
-msgstr "This is what we play. Pick a game and join us."
-
-msgid "GAMES_EMPTY"
-msgstr "No games added yet."
-
-msgid "GAMES_ALL"
-msgstr "All games"
-
-msgid "GAMES_GENRE"
-msgstr "Genre"
-
-msgid "GAMES_GROUPSIZE"
-msgstr "Playing together"
-
-msgid "GAMES_WEBSITE"
-msgstr "Game website"
-
-msgid "GAMES_JOIN"
-msgstr "Connect on TeamSpeak"
-
-msgid "GAMES_MORE"
-msgstr "Other games"
-
-msgid "HERO_TEXT"
-msgstr "We play together and talk while we do. Join our TeamSpeak and say hello."
-
-msgid "HERO_ONLINE"
-msgstr "online now"
-
-msgid "GAMES_NOT_FOUND"
-msgstr "We could not find this game."
-
-msgid "GAMES_SCREENSHOTS"
-msgstr "Screenshots"
-
-msgid "GAMES_PREVIOUS"
-msgstr "Previous image"
-
-msgid "GAMES_NEXT"
-msgstr "Next image"
-
-msgid "GAMES_CLOSE"
-msgstr "Close"
+# ── "Viewer as app": installing the website on a phone or computer ────────────
 
 msgid "APP_BUTTON"
 msgstr "Viewer as app"
@@ -448,11 +323,167 @@ msgstr "Android: choose “Install app” or “Add to Home screen” in the bro
 msgid "APP_HELP_OPEN"
 msgstr "Open viewer"
 
-msgid "NEWS_MORE"
-msgstr "Read more"
+msgid "MANIFEST_SCREEN_VIEWER"
+msgstr "Who is on TeamSpeak right now"
 
-msgid "VIEWER_SUB"
-msgstr "Who is around? Click a channel and join."
+msgid "MANIFEST_SCREEN_GAMES"
+msgstr "Our games"
+
+msgid "MANIFEST_DESCRIPTION"
+msgstr "The TeamSpeak viewer of our community"
+
+
+# ── Box "Server status" ───────────────────────────────────────────────────────
+
+msgid "STATUS_PANEL_TITLE"
+msgstr "Server status"
+
+msgid "STATUS_ADDRESS"
+msgstr "Address:"
+
+msgid "STATUS_CLIENTS_ONLINE"
+msgstr "Online:"
+
+msgid "STATUS_RESERVED_SLOTS"
+msgstr "{0} reserved slots"
+
+msgid "STATUS_TOP_ONLINE"
+msgstr "Most online:"
+
+msgid "STATUS_TOP_ONLINE_DESC"
+msgstr "Achieved on {0}"
+
+msgid "STATUS_UPTIME"
+msgstr "Uptime:"
+
+msgid "STATUS_VERSION"
+msgstr "Version:"
+
+msgid "STATUS_VERSION_DESC"
+msgstr "{0} on {1}"
+
+msgid "STATUS_PING"
+msgstr "Avg. ping:"
+
+msgid "STATUS_PACKETLOSS"
+msgstr "Avg. packet loss:"
+
+msgid "STATUS_ERROR"
+msgstr "Cannot retrieve server status"
+
+
+# ── Box "Admin status" ────────────────────────────────────────────────────────
+
+msgid "ADMIN_STATUS_PANEL_TITLE"
+msgstr "Admin status"
+
+msgid "ADMIN_STATUS_ONLINE"
+msgstr "Online"
+
+msgid "ADMIN_STATUS_AWAY"
+msgstr "Away"
+
+msgid "ADMIN_STATUS_OFFLINE"
+msgstr "Offline"
+
+msgid "ADMIN_STATUS_EMPTY_GROUP"
+msgstr "Nothing to show"
+
+msgid "ADMIN_STATUS_EMPTY_STATUS"
+msgstr "Admin status is empty"
+
+msgid "ADMIN_STATUS_HIDE_OFFLINE_TIP"
+msgstr "Hide offline admins"
+
+msgid "ADMIN_STATUS_SHOW_OFFLINE_TIP"
+msgstr "Show offline admins"
+
+msgid "ADMIN_STATUS_ERROR"
+msgstr "The admin status could not be loaded"
+
+
+# ── Group assigner: visitors pick their own server groups ─────────────────────
+
+msgid "ASSIGNER_PANEL_TITLE"
+msgstr "Group assigner"
+
+msgid "ASSIGNER_TITLE"
+msgstr "Group assigner"
+
+msgid "ASSIGNER_NOT_CONFIGURED"
+msgstr "The website administrator has not set up the group assigner yet"
+
+msgid "ASSIGNER_NOT_LOGGED_IN"
+msgstr "Please log in to use the group assigner"
+
+msgid "ASSIGNER_LOGIN_BUTTON"
+msgstr "Login"
+
+msgid "ASSIGNER_SAVE_BUTTON"
+msgstr "Save"
+
+msgid "ASSIGNER_SAVE_SUCCESS"
+msgstr "Your groups have been updated"
+
+msgid "ASSIGNER_SAVE_NO_CHANGE"
+msgstr "No changes have been made"
+
+msgid "ASSIGNER_SAVE_ERROR"
+msgstr "Your groups could not be changed"
+
+msgid "ASSIGNER_NO_REQUIRED_GROUPS"
+msgstr "You don't have any of the required groups"
+
+msgid "ASSIGNER_INVALID_GROUPS"
+msgstr "Invalid group settings"
+
+msgid "ASSIGNER_COOLDOWN_MESSAGE"
+msgstr "Please wait {0} to be able to change your groups again."
+
+msgid "ASSIGNER_SUB"
+msgstr "Pick your own groups."
+
+
+# ── Ban list ──────────────────────────────────────────────────────────────────
+
+msgid "BANS_PANEL_TITLE"
+msgstr "Banlist"
+
+msgid "BANS_TITLE"
+msgstr "Banlist"
+
+msgid "BANS_EMPTY"
+msgstr "Banlist is empty"
+
+msgid "BANS_HEADER_TARGET"
+msgstr "Banned"
+
+msgid "BANS_HEADER_REASON"
+msgstr "Reason"
+
+msgid "BANS_HEADER_INVOKER"
+msgstr "Banned by"
+
+msgid "BANS_HEADER_BANDATE"
+msgstr "Ban date"
+
+msgid "BANS_HEADER_EXPIRES"
+msgstr "Expires"
+
+msgid "BANS_NEVEREXPIRES"
+msgstr "Never"
+
+msgid "BANS_BANNED_ALERT_TITLE"
+msgstr "Your IP has been banned by {0}"
+
+msgid "BANS_BANNED_ALERT_REASON"
+msgstr "Reason: {0}"
+
+msgid "BANS_VIEW_MORE_TIP"
+msgstr "Click on a row to view more details about a ban"
+
+msgid "NO_REASON_SET"
+msgstr "<b>(no reason set)</b>"
 
 msgid "BANS_SUB"
 msgstr "Who has to stay outside."
@@ -460,14 +491,41 @@ msgstr "Who has to stay outside."
 msgid "BANS_EMPTY_SUB"
 msgstr "Everyone is behaving."
 
-msgid "ASSIGNER_SUB"
-msgstr "Pick your own groups."
+
+# ── Rules page ────────────────────────────────────────────────────────────────
+
+msgid "RULES_PANEL_TITLE"
+msgstr "Rules"
+
+msgid "RULES_TITLE"
+msgstr "Rules"
 
 msgid "RULES_SUB"
 msgstr "Please read this once."
 
-msgid "NAV_ADMIN"
-msgstr "Admin panel"
+
+# ── FAQ page (questions and answers) ──────────────────────────────────────────
+
+msgid "FAQ_PANEL_TITLE"
+msgstr "FAQ"
+
+msgid "FAQ_TITLE"
+msgstr "FAQ"
+
+msgid "FAQ_COPY_LINK"
+msgstr "Copy link to this answer"
+
+msgid "FAQ_COPY_LINK_SUCCESS"
+msgstr "Copied!"
+
+msgid "FAQ_COPY_LINK_ERROR"
+msgstr "Error!"
+
+msgid "FAQ_CONTACT_TEXT"
+msgstr "If you have any more questions feel free to"
+
+msgid "FAQ_CONTACT_LINK"
+msgstr "contact us"
 
 msgid "FAQ_SUB"
 msgstr "New here? The essentials."
@@ -496,11 +554,225 @@ msgstr "More questions?"
 msgid "FAQ_MORE_TEXT"
 msgstr "Join the server and just ask."
 
-msgid "GAMES_NOW_PLAYING"
-msgstr "Now Playing"
+
+# ── Imprint, privacy policy and the links in the footer ───────────────────────
+
+msgid "IMPRINT_TITLE"
+msgstr "Imprint"
 
 msgid "CONSENT_SETTINGS"
 msgstr "Privacy settings"
 
 msgid "PRIVACY_TITLE"
 msgstr "Privacy policy"
+
+
+# ── Cookie and consent notice for YouTube and Vimeo videos ────────────────────
+
+msgid "COOKIEALERT_MESSAGE"
+msgstr "<b>Do you like cookies?</b> &#x1F36A; We use cookies to ensure you get the best experience on our website. <a href=\"http://cookiesandyou.com/\" target=\"_blank\">Learn more</a>"
+
+msgid "COOKIEALERT_AGREE"
+msgstr "I agree"
+
+msgid "KLARO_NOTICE"
+msgstr "This page embeds external media (YouTube, Vimeo). Please agree so that the embedded content can be loaded."
+
+msgid "KLARO_MODAL_TITLE"
+msgstr "Privacy settings"
+
+msgid "KLARO_MODAL_TEXT"
+msgstr "Here you choose which external services you want to allow. Your choice is saved in a cookie."
+
+msgid "KLARO_DECLINE"
+msgstr "Decline"
+
+msgid "KLARO_ACCEPT_ALL"
+msgstr "Accept all"
+
+msgid "KLARO_ACCEPT_SELECTED"
+msgstr "Save selection"
+
+msgid "KLARO_CLOSE"
+msgstr "Close"
+
+msgid "KLARO_SAVE"
+msgstr "Save"
+
+msgid "KLARO_PURPOSE_MEDIA"
+msgstr "External media"
+
+msgid "KLARO_YOUTUBE"
+msgstr "YouTube videos are hosted by Google LLC. If you agree, content is loaded from youtube-nocookie.com. Google may collect data about how you use it."
+
+msgid "KLARO_VIMEO"
+msgstr "Vimeo videos are hosted by Vimeo LLC. If you agree, content is loaded from player.vimeo.com. Vimeo may collect data about how you use it."
+
+msgid "KLARO_NOTICE_TITLE"
+msgstr "Privacy settings"
+
+msgid "KLARO_NOTICE_CHANGED"
+msgstr "Something has changed since your last visit, please renew your choice."
+
+msgid "KLARO_LEARN_MORE"
+msgstr "Let me choose"
+
+msgid "KLARO_OK"
+msgstr "OK"
+
+msgid "KLARO_PRIVACY_NAME"
+msgstr "privacy policy"
+
+msgid "KLARO_PRIVACY_TEXT"
+msgstr "To learn more, please read our {privacyPolicy}."
+
+msgid "KLARO_SERVICE"
+msgstr "service"
+
+msgid "KLARO_SERVICES"
+msgstr "services"
+
+msgid "KLARO_PURPOSE"
+msgstr "Purpose"
+
+msgid "KLARO_PURPOSES"
+msgstr "Purposes"
+
+msgid "KLARO_TOGGLE_ALL"
+msgstr "Enable or disable all services"
+
+msgid "KLARO_TOGGLE_ALL_TEXT"
+msgstr "Use this switch to enable or disable all services."
+
+msgid "KLARO_REQUIRED"
+msgstr "(always required)"
+
+msgid "KLARO_REQUIRED_TEXT"
+msgstr "This service is always required"
+
+msgid "KLARO_OPTOUT"
+msgstr "(opt-out)"
+
+msgid "KLARO_OPTOUT_TEXT"
+msgstr "This service is loaded by default, but you can switch it off"
+
+msgid "KLARO_EMBED_TEXT"
+msgstr "Do you want to load external content from {title}?"
+
+msgid "KLARO_EMBED_ONCE"
+msgstr "Yes, once"
+
+msgid "KLARO_EMBED_ALWAYS"
+msgstr "Always"
+
+msgid "KLARO_EMBED_NO_STORE"
+msgstr "To allow this permanently, you have to accept {title} in the {link}."
+
+msgid "KLARO_EMBED_LINK"
+msgstr "privacy settings"
+
+msgid "KLARO_POWERED_BY"
+msgstr "Powered by Klaro!"
+
+msgid "KLARO_NOTICE_TITLE"
+msgstr "Privacy settings"
+
+msgid "KLARO_NOTICE_CHANGED"
+msgstr "Something has changed since your last visit, please renew your choice."
+
+msgid "KLARO_LEARN_MORE"
+msgstr "Let me choose"
+
+msgid "KLARO_OK"
+msgstr "OK"
+
+msgid "KLARO_PRIVACY_NAME"
+msgstr "privacy policy"
+
+msgid "KLARO_PRIVACY_TEXT"
+msgstr "To learn more, please read our {privacyPolicy}."
+
+msgid "KLARO_SERVICE"
+msgstr "service"
+
+msgid "KLARO_SERVICES"
+msgstr "services"
+
+msgid "KLARO_PURPOSE"
+msgstr "Purpose"
+
+msgid "KLARO_PURPOSES"
+msgstr "Purposes"
+
+msgid "KLARO_TOGGLE_ALL"
+msgstr "Enable or disable all services"
+
+msgid "KLARO_TOGGLE_ALL_TEXT"
+msgstr "Use this switch to enable or disable all services."
+
+msgid "KLARO_REQUIRED"
+msgstr "(always required)"
+
+msgid "KLARO_REQUIRED_TEXT"
+msgstr "This service is always required"
+
+msgid "KLARO_OPTOUT"
+msgstr "(opt-out)"
+
+msgid "KLARO_OPTOUT_TEXT"
+msgstr "This service is loaded by default, but you can switch it off"
+
+msgid "KLARO_EMBED_TEXT"
+msgstr "Do you want to load external content from {title}?"
+
+msgid "KLARO_EMBED_ONCE"
+msgstr "Yes, once"
+
+msgid "KLARO_EMBED_ALWAYS"
+msgstr "Always"
+
+msgid "KLARO_EMBED_NO_STORE"
+msgstr "To allow this permanently, you have to accept {title} in the {link}."
+
+msgid "KLARO_EMBED_LINK"
+msgstr "privacy settings"
+
+msgid "KLARO_POWERED_BY"
+msgstr "Powered by Klaro!"
+
+
+# ── Error page ────────────────────────────────────────────────────────────────
+
+msgid "ERROR_TRY_AGAIN"
+msgstr "Try again"
+
+msgid "ERROR_GO_BACK"
+msgstr "Go back"
+
+
+# ── Messages which can appear anywhere ────────────────────────────────────────
+
+msgid "ARIA_CLOSE"
+msgstr "Close"
+
+# Old entry, normally not visible.
+msgid "WEBSITE_TITLE"
+msgstr " | TS-website"
+
+msgid "NO_JAVASCRIPT_ENABLED"
+msgstr "This website will not work without <a href=\"https://www.enable-javascript.com/\" target=\"_blank\">JavaScript enabled</a>."
+
+msgid "UNSUPPORTED_BROWSER"
+msgstr "Your browser is not supported. Please switch to the latest version of Chrome, Firefox, Safari or Edge to use this website."
+
+msgid "CANNOT_GET_DATA"
+msgstr "Could not load the data for \"{0}\". Please contact the website owner."
+
+msgid "OUTDATED_DATA"
+msgstr "<b>Warning!</b> Some information cannot be loaded right now. Showing older data from {0}."
+
+msgid "SHOW_PROBLEMS"
+msgstr "Show problems"
+
+msgid "PROBLEMS_DESCRIPTION"
+msgstr "Problems encountered while connecting to the TeamSpeak server"

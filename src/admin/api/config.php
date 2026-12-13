@@ -17,7 +17,7 @@ function redirect(string $msg, string $type = 'success'): void {
 
 $posted = $_POST['config'] ?? [];
 if (!is_array($posted)) {
-    redirect('Ungültige Daten.', 'danger');
+    redirect(__a('ADMIN_MSG_BAD_DATA'), 'danger');
 }
 
 // Load all known config types from DB
@@ -44,21 +44,21 @@ foreach ($types as $key => $type) {
     if ($type === 'json' && $value !== '') {
         json_decode($value);
         if (json_last_error() !== JSON_ERROR_NONE) {
-            $errors[] = "Ungültiges JSON für «$key»: " . json_last_error_msg();
+            $errors[] = __a('ADMIN_MSG_BAD_JSON', [$key]) . ' ' . json_last_error_msg();
             continue;
         }
     }
 
     // Validate INT
     if ($type === 'int' && !is_numeric($value)) {
-        $errors[] = "«$key» muss eine Zahl sein.";
+        $errors[] = __a('ADMIN_MSG_NOT_A_NUMBER', [$key]);
         continue;
     }
 
     try {
         Config::i()->setValue($key, $value);
     } catch (\Exception $e) {
-        $errors[] = "Fehler beim Speichern von «$key»: " . $e->getMessage();
+        $errors[] = __a('ADMIN_MSG_SAVE_FAILED', [$key]) . ' ' . $e->getMessage();
     }
 }
 
@@ -66,4 +66,4 @@ if ($errors) {
     redirect(implode(' | ', $errors), 'danger');
 }
 
-redirect('Konfiguration gespeichert.');
+redirect(__a('ADMIN_MSG_CONFIG_SAVED'));

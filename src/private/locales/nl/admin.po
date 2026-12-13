@@ -339,41 +339,11 @@ msgstr "Inschakelen als de website achter Cloudflare staat"
 msgid "ADMIN_GENERAL_SAVED"
 msgstr "Instellingen opgeslagen."
 
-msgid "ADMIN_ADMINS_TITLE"
-msgstr "Beheerderstoegang"
-
-msgid "ADMIN_ADMINS_CURRENT"
-msgstr "Huidige beheerders"
-
-msgid "ADMIN_ADMINS_TABLE_CLDBID"
-msgstr "Client-database-ID"
-
-msgid "ADMIN_ADMINS_TABLE_ACTION"
-msgstr "Actie"
-
-msgid "ADMIN_ADMINS_YOU_BADGE"
-msgstr "Jij"
-
-msgid "ADMIN_ADMINS_CONFIRM_REMOVE"
-msgstr "Beheerder verwijderen?"
-
-msgid "ADMIN_ADMINS_CANNOT_REMOVE_SELF"
-msgstr "Je kunt jezelf niet verwijderen."
-
-msgid "ADMIN_ADMINS_ADD_TITLE"
-msgstr "Beheerder toevoegen"
-
 msgid "ADMIN_ADMINS_CLDBID_LABEL"
 msgstr "Client-database-ID"
 
 msgid "ADMIN_ADMINS_ONLINE_LABEL"
 msgstr "Momenteel online (selecteer uit lijst)"
-
-msgid "ADMIN_ADMINS_ADDED"
-msgstr "Beheerder toegevoegd."
-
-msgid "ADMIN_ADMINS_REMOVED"
-msgstr "Beheerder verwijderd."
 
 msgid "ADMIN_ADMINSTATUS_TITLE"
 msgstr "Admin-statuswidget"

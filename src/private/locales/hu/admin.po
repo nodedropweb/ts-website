@@ -339,41 +339,11 @@ msgstr "Engedélyezd, ha a webhely Cloudflare mögött van"
 msgid "ADMIN_GENERAL_SAVED"
 msgstr "Beállítások mentve."
 
-msgid "ADMIN_ADMINS_TITLE"
-msgstr "Admin hozzáférés"
-
-msgid "ADMIN_ADMINS_CURRENT"
-msgstr "Jelenlegi adminok"
-
-msgid "ADMIN_ADMINS_TABLE_CLDBID"
-msgstr "Kliens adatbázis ID"
-
-msgid "ADMIN_ADMINS_TABLE_ACTION"
-msgstr "Művelet"
-
-msgid "ADMIN_ADMINS_YOU_BADGE"
-msgstr "Te"
-
-msgid "ADMIN_ADMINS_CONFIRM_REMOVE"
-msgstr "Eltávolítja az adminisztrátor?"
-
-msgid "ADMIN_ADMINS_CANNOT_REMOVE_SELF"
-msgstr "Nem távolíthatod el magadat."
-
-msgid "ADMIN_ADMINS_ADD_TITLE"
-msgstr "Admin hozzáadása"
-
 msgid "ADMIN_ADMINS_CLDBID_LABEL"
 msgstr "Kliens adatbázis ID"
 
 msgid "ADMIN_ADMINS_ONLINE_LABEL"
 msgstr "Jelenleg online (válassz a listából)"
-
-msgid "ADMIN_ADMINS_ADDED"
-msgstr "Admin hozzáadva."
-
-msgid "ADMIN_ADMINS_REMOVED"
-msgstr "Admin eltávolítva."
 
 msgid "ADMIN_ADMINSTATUS_TITLE"
 msgstr "Admin státusz widget"

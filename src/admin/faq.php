@@ -31,7 +31,7 @@ if ($flash): ?>
     <input type="hidden" name="csrf-token" value="<?= htmlspecialchars(CsrfUtils::getToken()) ?>">
     <input type="hidden" name="return_to" value="../faq.php">
     
-    <div class="card-header"><i class="fas fa-cog"></i> FAQ-Einstellungen</div>
+    <div class="card-header"><i class="fas fa-cog"></i> <?= htmlspecialchars(__a('ADMIN_FAQ_SETTINGS')) ?></div>
     <div class="card-body">
         <div class="form-group row mb-0 align-items-center">
             <label class="col-sm-3 col-form-label">
@@ -39,11 +39,11 @@ if ($flash): ?>
             </label>
             <div class="col-sm-7">
                 <?php $faqContactUrl = $db->get('config', 'value', ['identifier' => 'faq_contact_url']) ?? ''; ?>
-                <input type="text" class="form-control form-control-sm" name="config[faq_contact_url]" value="<?= htmlspecialchars($faqContactUrl) ?>" placeholder="z. B. https://example.com/kontakt">
+                <input type="text" class="form-control form-control-sm" name="config[faq_contact_url]" value="<?= htmlspecialchars($faqContactUrl) ?>" placeholder="https://example.com/contact">
             </div>
             <div class="col-sm-2 text-right">
                 <button type="submit" class="btn btn-sm btn-primary">
-                    <i class="fas fa-save"></i> Speichern
+                    <i class="fas fa-save"></i> <?= htmlspecialchars(__a('ADMIN_BTN_SAVE')) ?>
                 </button>
             </div>
         </div>

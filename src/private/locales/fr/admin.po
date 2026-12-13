@@ -339,41 +339,11 @@ msgstr "Activer si le site est derrière Cloudflare"
 msgid "ADMIN_GENERAL_SAVED"
 msgstr "Paramètres enregistrés."
 
-msgid "ADMIN_ADMINS_TITLE"
-msgstr "Accès administrateur"
-
-msgid "ADMIN_ADMINS_CURRENT"
-msgstr "Administrateurs actuels"
-
-msgid "ADMIN_ADMINS_TABLE_CLDBID"
-msgstr "ID base de données client"
-
-msgid "ADMIN_ADMINS_TABLE_ACTION"
-msgstr "Action"
-
-msgid "ADMIN_ADMINS_YOU_BADGE"
-msgstr "Vous"
-
-msgid "ADMIN_ADMINS_CONFIRM_REMOVE"
-msgstr "Supprimer l'administrateur ?"
-
-msgid "ADMIN_ADMINS_CANNOT_REMOVE_SELF"
-msgstr "Vous ne pouvez pas vous supprimer vous-même."
-
-msgid "ADMIN_ADMINS_ADD_TITLE"
-msgstr "Ajouter un administrateur"
-
 msgid "ADMIN_ADMINS_CLDBID_LABEL"
 msgstr "ID base de données client"
 
 msgid "ADMIN_ADMINS_ONLINE_LABEL"
 msgstr "Actuellement en ligne (sélectionner dans la liste)"
-
-msgid "ADMIN_ADMINS_ADDED"
-msgstr "Administrateur ajouté."
-
-msgid "ADMIN_ADMINS_REMOVED"
-msgstr "Administrateur supprimé."
 
 msgid "ADMIN_ADMINSTATUS_TITLE"
 msgstr "Widget statut admin"

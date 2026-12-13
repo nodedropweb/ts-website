@@ -482,3 +482,165 @@ msgstr "Datenschutz-Einstellungen"
 
 msgid "PRIVACY_TITLE"
 msgstr "Datenschutzerklärung"
+
+msgid "LOGIN_TITLE"
+msgstr "Anmelden"
+
+msgid "LOGIN_ERR_LOAD"
+msgstr "Die Anmeldedaten konnten nicht geladen werden. Ist der Server offline?"
+
+msgid "LOGIN_ERR_SEND"
+msgstr "Der Code konnte nicht gesendet werden. Bist du verbunden, und darf die Website dich anstupsen?"
+
+msgid "LOGIN_NOT_CONNECTED"
+msgstr "Nicht verbunden"
+
+msgid "LOGIN_CONNECT"
+msgstr "Verbinden"
+
+msgid "LOGIN_WAITING"
+msgstr "Warte, bis du verbunden bist"
+
+msgid "LOGIN_SELECT"
+msgstr "Wähle deinen Account"
+
+msgid "LOGIN_LOADING"
+msgstr "Wird geladen …"
+
+msgid "LOGIN_ENTER_CODE"
+msgstr "Gib deinen Code ein"
+
+msgid "LOGIN_SEND"
+msgstr "Bestätigen"
+
+msgid "LOGIN_BAD_CODE"
+msgstr "Der Code stimmt nicht, bitte versuche es noch einmal."
+
+msgid "LOGIN_CODE_PLACEHOLDER"
+msgstr "Bestätigungscode"
+
+msgid "LOGIN_CONNECT_TO"
+msgstr "Verbinde dich mit"
+
+msgid "LOGIN_CONNECT_WAIT"
+msgstr "Warte dann etwa 30 Sekunden. Das Fenster aktualisiert sich selbst."
+
+msgid "LOGIN_CODE_SENT"
+msgstr "Wir haben einen Bestätigungscode gesendet an:"
+
+msgid "ERROR_TRY_AGAIN"
+msgstr "Erneut versuchen"
+
+msgid "ERROR_GO_BACK"
+msgstr "Zurück"
+
+msgid "MANIFEST_SCREEN_VIEWER"
+msgstr "Wer ist gerade auf dem TeamSpeak"
+
+msgid "MANIFEST_SCREEN_GAMES"
+msgstr "Unsere Spiele"
+
+msgid "MANIFEST_DESCRIPTION"
+msgstr "Der TeamSpeak-Viewer unserer Community"
+
+msgid "KLARO_NOTICE"
+msgstr "Diese Seite bettet externe Medien (YouTube, Vimeo) ein. Bitte stimme zu, damit eingebettete Inhalte geladen werden dürfen."
+
+msgid "KLARO_MODAL_TITLE"
+msgstr "Datenschutz-Einstellungen"
+
+msgid "KLARO_MODAL_TEXT"
+msgstr "Hier kannst du einstellen, welche externen Dienste du erlauben möchtest. Deine Einstellung wird in einem Cookie gespeichert."
+
+msgid "KLARO_DECLINE"
+msgstr "Ablehnen"
+
+msgid "KLARO_ACCEPT_ALL"
+msgstr "Alle akzeptieren"
+
+msgid "KLARO_ACCEPT_SELECTED"
+msgstr "Auswahl bestätigen"
+
+msgid "KLARO_CLOSE"
+msgstr "Schließen"
+
+msgid "KLARO_SAVE"
+msgstr "Speichern"
+
+msgid "KLARO_PURPOSE_MEDIA"
+msgstr "Externe Medien"
+
+msgid "KLARO_YOUTUBE"
+msgstr "YouTube-Videos werden von Google LLC gehostet. Mit deiner Zustimmung werden Inhalte von youtube-nocookie.com geladen. Google kann dabei Daten über dein Nutzungsverhalten erheben."
+
+msgid "KLARO_VIMEO"
+msgstr "Vimeo-Videos werden von Vimeo LLC gehostet. Mit deiner Zustimmung werden Inhalte von player.vimeo.com geladen. Vimeo kann dabei Daten über dein Nutzungsverhalten erheben."
+
+
+msgid "KLARO_NOTICE_TITLE"
+msgstr "Datenschutz-Einstellungen"
+
+msgid "KLARO_NOTICE_CHANGED"
+msgstr "Seit deinem letzten Besuch hat sich etwas geändert, bitte bestätige deine Auswahl erneut."
+
+msgid "KLARO_LEARN_MORE"
+msgstr "Selbst auswählen"
+
+msgid "KLARO_OK"
+msgstr "OK"
+
+msgid "KLARO_PRIVACY_NAME"
+msgstr "Datenschutzerklärung"
+
+msgid "KLARO_PRIVACY_TEXT"
+msgstr "Mehr dazu steht in unserer {privacyPolicy}."
+
+msgid "KLARO_SERVICE"
+msgstr "Dienst"
+
+msgid "KLARO_SERVICES"
+msgstr "Dienste"
+
+msgid "KLARO_PURPOSE"
+msgstr "Zweck"
+
+msgid "KLARO_PURPOSES"
+msgstr "Zwecke"
+
+msgid "KLARO_TOGGLE_ALL"
+msgstr "Alle Dienste an- oder ausschalten"
+
+msgid "KLARO_TOGGLE_ALL_TEXT"
+msgstr "Mit diesem Schalter erlaubst oder sperrst du alle Dienste."
+
+msgid "KLARO_REQUIRED"
+msgstr "(immer erforderlich)"
+
+msgid "KLARO_REQUIRED_TEXT"
+msgstr "Dieser Dienst ist immer erforderlich"
+
+msgid "KLARO_OPTOUT"
+msgstr "(Opt-out)"
+
+msgid "KLARO_OPTOUT_TEXT"
+msgstr "Dieser Dienst wird geladen, du kannst ihn aber abschalten"
+
+msgid "KLARO_EMBED_TEXT"
+msgstr "Möchtest du externe Inhalte von {title} laden?"
+
+msgid "KLARO_EMBED_ONCE"
+msgstr "Ja, einmal"
+
+msgid "KLARO_EMBED_ALWAYS"
+msgstr "Immer"
+
+msgid "KLARO_EMBED_NO_STORE"
+msgstr "Um das dauerhaft zu erlauben, musst du {title} in den {link} zulassen."
+
+msgid "KLARO_EMBED_LINK"
+msgstr "Datenschutz-Einstellungen"
+
+msgid "KLARO_POWERED_BY"
+msgstr "Realisiert mit Klaro!"
+msgid "HOME_NEWS_EDITED"
+msgstr "Zuletzt bearbeitet: {0}"

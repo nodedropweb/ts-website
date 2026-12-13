@@ -3,7 +3,7 @@
 ![ts-website home page](docs/screenshots/home.png)
 
 **Version:** 3.0 · **Language:** English  
-*🇩🇪 [Deutsche Version](docs/README.de.md)*
+*🇩🇪 [Installation auf Deutsch, für Gamer erklärt](README.de.md) · [Deutsche Dokumentation](docs/README.de.md)*
 
 ---
 
@@ -23,6 +23,7 @@
 
 1. [What is ts-website?](#1-what-is-ts-website)
    - 1.1 [Why this fork exists](#11-why-this-fork-exists)
+   - 1.2 [Compared with the original](#12-compared-with-the-original)
 2. [What You Need Before You Start](#2-what-you-need-before-you-start)
 3. [Installation](#3-installation)
    - 3.1 [Getting the files](#31-getting-the-files)
@@ -104,6 +105,54 @@ The original `planetteamspeak/ts3-php-framework` had accumulated several PHP 8.x
 | **PHP 8.4 deprecation errors — implicitly nullable parameters** — dozens of methods across `Uri.php`, `Server.php`, `Host.php` and others declared `Type $param = null` without the required `?Type` syntax | All affected signatures updated to explicit nullable types (`?Type`) or union types (`Type\|null`) |
 | **`TCP.php` crash when TeamSpeak server is offline** — `stream_socket_client()` returns `false` when the server is unreachable; the code left `$this->stream` as `false` instead of `null`, causing `fwrite(false, ...)` to crash in the destructor | Fixed to set `$this->stream = null` on connection failure and guard `send()` against non-resource streams |
 | **Namespace migration** — the original library used the old `TeamSpeak3_*` class naming convention, incompatible with PHP 8 autoloading standards | All classes migrated to the `PlanetTeamSpeak\TeamSpeak3Framework\*` namespace; backward-compatible aliases provided |
+
+### 1.2 Compared with the original
+
+Compared with the `2.0` branch of [Wruczek/ts-website](https://github.com/Wruczek/ts-website), last changed in January 2025 (as of December 2026).
+
+**Server and technology**
+
+| Feature | Original | This fork |
+|---|:---:|:---:|
+| Required PHP version | 7.2 to 7.4 | 8.4 or newer |
+| Runs on PHP 8 | ❌ | ✅ |
+| Runs on PHP 7 | ✅ | ❌ |
+| TeamSpeak PHP framework | 1.1.35 | own fork with PHP 8 fixes |
+| Latte templates / Medoo database layer | 2.x / 1.7 | 3.x / 2.x |
+| Database MySQL or MariaDB | ✅ | ✅ |
+| SQLite | ❌ | ❌ |
+| JavaScript and CSS from your own server (no CDN) | ❌ | ✅ |
+
+**For visitors**
+
+| Feature | Original | This fork |
+|---|:---:|:---:|
+| News, server status, admin status | ✅ | ✅ |
+| Server viewer, ban list | ✅ | ✅ |
+| Rules, FAQ, imprint | ✅ | ✅ |
+| Login with TeamSpeak, group assigner | ✅ | ✅ |
+| Several languages, detected automatically | ✅ | ✅ |
+| Games pages with "Now Playing" | ❌ | ✅ |
+| Selectable themes | 1 | 8 |
+| Install as app on phone or computer | ❌ | ✅ |
+| Clean addresses such as /spiele or /faq | ❌ | ✅ |
+| Privacy policy page | ❌ | ✅ |
+| Cookie banner | notice only | consent with Klaro, videos blocked until then |
+
+**For operators**
+
+| Feature | Original | This fork |
+|---|:---:|:---:|
+| Admin panel | ❌ | ✅ |
+| Editor with image upload for news, FAQ and rules | ❌ | ✅ |
+| Roles admin and editor, also by server group | ❌ | ✅ |
+| Imprint editable in the browser | ❌ | ✅ |
+| SEO settings, favicon, own backgrounds | ❌ | ✅ |
+| Installer | 7 pages | 5 steps with a final guide |
+| Command-line tool with backup and restore | ❌ | ✅ |
+| Translation files you can edit in a text editor | ❌ | ✅ |
+
+**What speaks for the original:** it runs on older servers with PHP 7, and it has its own [wiki](https://github.com/Wruczek/ts-website/wiki), demo and Telegram group. In this fork only English and German contain all the new texts; the other languages show them in English.
 
 ---
 
@@ -200,6 +249,7 @@ php tsw.phar list
 | `admin:add <id> --role=admin\|editor` / `admin:remove <id>` | Give or remove personal access |
 | `admin:group <admin\|editor> [sgid...]` | Set the server groups of a role (none: clear) |
 | `setup:token` | One-time code for the first admin |
+| `lang:add <code> <name> [english name]` | Add a new language (see [docs/TRANSLATING.md](docs/TRANSLATING.md)) |
 | `backup [--without-media]` | Saves database, settings and uploads to `backups/` |
 | `restore <file>` | Restores such a backup |
 | `save` / `install` | Save the connection data as a profile, install from it without a browser |
@@ -301,13 +351,13 @@ The website automatically detects your browser's preferred language and uses the
 1. Click the **language selector** in the navigation bar (shown as a globe icon with the current language name)
 2. Select your preferred language from the dropdown
 
-The website supports **24 languages**, including English, German, French, Spanish, Polish, Russian, Turkish, Chinese (Simplified), Arabic, and more.
+The website supports **24 languages**, including English, German, French, Spanish, Polish, Russian, Turkish, Chinese (Simplified), Arabic, and more. English and German are complete; in the other languages some texts still appear in English. To improve one or add your own, see [docs/TRANSLATING.md](docs/TRANSLATING.md).
 
 ---
 
 ### 4.8 Switching the Theme
 
-ts-website ships with **six visual themes** that any visitor can switch between at any time. The chosen theme is saved in a cookie and persists across page reloads and browser restarts.
+ts-website ships with **eight visual themes** that any visitor can switch between at any time. The chosen theme is saved in a cookie and persists across page reloads and browser restarts.
 
 **To change the theme:**
 
@@ -319,7 +369,9 @@ ts-website ships with **six visual themes** that any visitor can switch between 
 
 | Theme | Description |
 |---|---|
-| **Dark** | The classic dark purple/pink look — the default |
+| **Neon** | Dark gaming look with a violet accent — the default |
+| **Glass** | The Neon design in front of a blue-green background |
+| **Dark** | The classic dark purple/pink look |
 | **Light** | Clean light layout with indigo accents |
 | **Acrylic** | Frosted-glass panels over a Picsum background image — violet/purple tint |
 | **Acrylic Midnight** | Same frosted-glass effect — deep blue/cyan tint |

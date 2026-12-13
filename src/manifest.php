@@ -21,7 +21,7 @@ if ($size && $size[0] === $size[1] && $size[0] >= 192) {
 
 // shown in the install dialog
 $screenshots = [];
-foreach (["viewer" => "Wer ist gerade auf dem TeamSpeak", "games" => "Unsere Spiele"] as $page => $label) {
+foreach (["viewer" => __get("MANIFEST_SCREEN_VIEWER"), "games" => __get("MANIFEST_SCREEN_GAMES")] as $page => $label) {
     foreach (["wide" => "1280x720", "narrow" => "540x1170"] as $form => $sizes) {
         $screenshots[] = ["src" => "img/pwa/$page-$form.jpg", "sizes" => $sizes, "type" => "image/jpeg", "form_factor" => $form, "label" => $label];
     }
@@ -40,6 +40,6 @@ echo json_encode([
     "background_color" => "#0b0a16",
     "theme_color" => "#0b0a16",
     "icons" => $icons,
-    "description" => "Der TeamSpeak-Viewer unserer Community",
+    "description" => __get("MANIFEST_DESCRIPTION"),
     "screenshots" => $screenshots,
 ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);

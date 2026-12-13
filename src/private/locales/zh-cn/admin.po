@@ -339,41 +339,11 @@ msgstr "如果网站在 Cloudflare 后面，请启用"
 msgid "ADMIN_GENERAL_SAVED"
 msgstr "设置已保存。"
 
-msgid "ADMIN_ADMINS_TITLE"
-msgstr "管理员访问"
-
-msgid "ADMIN_ADMINS_CURRENT"
-msgstr "当前管理员"
-
-msgid "ADMIN_ADMINS_TABLE_CLDBID"
-msgstr "客户端数据库 ID"
-
-msgid "ADMIN_ADMINS_TABLE_ACTION"
-msgstr "操作"
-
-msgid "ADMIN_ADMINS_YOU_BADGE"
-msgstr "您"
-
-msgid "ADMIN_ADMINS_CONFIRM_REMOVE"
-msgstr "删除管理员？"
-
-msgid "ADMIN_ADMINS_CANNOT_REMOVE_SELF"
-msgstr "您无法删除自己。"
-
-msgid "ADMIN_ADMINS_ADD_TITLE"
-msgstr "添加管理员"
-
 msgid "ADMIN_ADMINS_CLDBID_LABEL"
 msgstr "客户端数据库 ID"
 
 msgid "ADMIN_ADMINS_ONLINE_LABEL"
 msgstr "当前在线（从列表中选择）"
-
-msgid "ADMIN_ADMINS_ADDED"
-msgstr "管理员已添加。"
-
-msgid "ADMIN_ADMINS_REMOVED"
-msgstr "管理员已删除。"
 
 msgid "ADMIN_ADMINSTATUS_TITLE"
 msgstr "管理员状态小部件"

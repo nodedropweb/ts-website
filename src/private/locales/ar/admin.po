@@ -339,41 +339,11 @@ msgstr "فعّل إذا كان الموقع خلف Cloudflare"
 msgid "ADMIN_GENERAL_SAVED"
 msgstr "تم حفظ الإعدادات."
 
-msgid "ADMIN_ADMINS_TITLE"
-msgstr "صلاحيات المشرفين"
-
-msgid "ADMIN_ADMINS_CURRENT"
-msgstr "المشرفون الحاليون"
-
-msgid "ADMIN_ADMINS_TABLE_CLDBID"
-msgstr "معرف قاعدة بيانات العميل"
-
-msgid "ADMIN_ADMINS_TABLE_ACTION"
-msgstr "الإجراء"
-
-msgid "ADMIN_ADMINS_YOU_BADGE"
-msgstr "أنت"
-
-msgid "ADMIN_ADMINS_CONFIRM_REMOVE"
-msgstr "حذف المشرف؟"
-
-msgid "ADMIN_ADMINS_CANNOT_REMOVE_SELF"
-msgstr "لا يمكنك حذف نفسك."
-
-msgid "ADMIN_ADMINS_ADD_TITLE"
-msgstr "إضافة مشرف"
-
 msgid "ADMIN_ADMINS_CLDBID_LABEL"
 msgstr "معرف قاعدة بيانات العميل"
 
 msgid "ADMIN_ADMINS_ONLINE_LABEL"
 msgstr "متصل الآن (اختر من القائمة)"
-
-msgid "ADMIN_ADMINS_ADDED"
-msgstr "تمت إضافة المشرف."
-
-msgid "ADMIN_ADMINS_REMOVED"
-msgstr "تم حذف المشرف."
 
 msgid "ADMIN_ADMINSTATUS_TITLE"
 msgstr "ودجت حالة المشرف"

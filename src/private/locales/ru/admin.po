@@ -339,41 +339,11 @@ msgstr "Включить, если сайт за Cloudflare"
 msgid "ADMIN_GENERAL_SAVED"
 msgstr "Настройки сохранены."
 
-msgid "ADMIN_ADMINS_TITLE"
-msgstr "Доступ администраторов"
-
-msgid "ADMIN_ADMINS_CURRENT"
-msgstr "Текущие администраторы"
-
-msgid "ADMIN_ADMINS_TABLE_CLDBID"
-msgstr "ID базы данных клиента"
-
-msgid "ADMIN_ADMINS_TABLE_ACTION"
-msgstr "Действие"
-
-msgid "ADMIN_ADMINS_YOU_BADGE"
-msgstr "Вы"
-
-msgid "ADMIN_ADMINS_CONFIRM_REMOVE"
-msgstr "Удалить администратора?"
-
-msgid "ADMIN_ADMINS_CANNOT_REMOVE_SELF"
-msgstr "Вы не можете удалить себя."
-
-msgid "ADMIN_ADMINS_ADD_TITLE"
-msgstr "Добавить администратора"
-
 msgid "ADMIN_ADMINS_CLDBID_LABEL"
 msgstr "ID базы данных клиента"
 
 msgid "ADMIN_ADMINS_ONLINE_LABEL"
 msgstr "Сейчас онлайн (выбрать из списка)"
-
-msgid "ADMIN_ADMINS_ADDED"
-msgstr "Администратор добавлен."
-
-msgid "ADMIN_ADMINS_REMOVED"
-msgstr "Администратор удалён."
 
 msgid "ADMIN_ADMINSTATUS_TITLE"
 msgstr "Виджет статуса администраторов"

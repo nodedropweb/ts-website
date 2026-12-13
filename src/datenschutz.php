@@ -9,7 +9,7 @@ $file = __DIR__ . "/private/sql/datenschutz.html";
 if (!is_file($file)) $file = __DIR__ . "/private/sql/datenschutz.example.html";
 
 TemplateUtils::i()->renderTemplate("simple-page", [
-    "pagetitle"    => "Datenschutzerklärung",
+    "pagetitle"    => __get("PRIVACY_TITLE"),
     "pageclass"    => "page-imprint",
     "panelcontent" => file_get_contents($file),
 ]);

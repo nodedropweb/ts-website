@@ -8,7 +8,7 @@ use Wruczek\TSWebsite\Utils\TeamSpeakUtils;
 header('Content-Type: application/json');
 
 if (!TeamSpeakUtils::i()->checkTSConnection()) {
-    echo json_encode(['success' => false, 'message' => 'No TeamSpeak connection.']);
+    echo json_encode(['success' => false, 'message' => __a('ADMIN_MSG_NO_TS')]);
     exit;
 }
 

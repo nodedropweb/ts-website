@@ -41,14 +41,14 @@ adminHeader(__a('ADMIN_IMPRINT_TITLE'), 'config');
         <div class="card-header"><i class="fas fa-cog"></i> <?= htmlspecialchars(__a('ADMIN_CONFIG_SECTION_GENERAL')) ?></div>
         <div class="card-body">
             <div class="form-group row align-items-center">
-                <label class="col-sm-4 col-form-label">Imprint enabled</label>
+                <label class="col-sm-4 col-form-label"><?= htmlspecialchars(__a('ADMIN_IMPRINT_ENABLED')) ?></label>
                 <div class="col-sm-8">
                     <div class="custom-control custom-switch">
                         <input type="checkbox" class="custom-control-input" id="imprint_enabled"
                                name="imprint_enabled" <?= $enabled ? 'checked' : '' ?>>
                         <label class="custom-control-label" for="imprint_enabled"><?= htmlspecialchars(__a('ADMIN_ENABLED')) ?></label>
                     </div>
-                    <small class="form-text text-muted">Shows the imprint link in the navigation.</small>
+                    <small class="form-text text-muted"><?= htmlspecialchars(__a('ADMIN_IMPRINT_ENABLED_HINT')) ?></small>
                 </div>
             </div>
             <div class="form-group row align-items-center mb-0">
@@ -57,7 +57,7 @@ adminHeader(__a('ADMIN_IMPRINT_TITLE'), 'config');
                     <input type="text" class="form-control form-control-sm" id="imprint_url"
                            name="imprint_url" value="<?= htmlspecialchars($url) ?>">
                     <small class="form-text text-muted">
-                        <code>imprint.php</code> for the built-in page, or an external URL.
+                        <code>imprint.php</code> <?= htmlspecialchars(__a('ADMIN_IMPRINT_URL_HINT')) ?>
                     </small>
                 </div>
             </div>

@@ -189,10 +189,10 @@ adminHeader(__a('ADMIN_GENERAL_TITLE'), 'config');
                         document.getElementById('preview-' + type).src = '../' + data.url;
                         document.querySelector('.btn-icon-delete[data-type="' + type + '"]').disabled = false;
                     } else {
-                        alert('Error: ' + data.error);
+                        alert(<?= json_encode(__a('ADMIN_JS_ERROR')) ?> + ' ' + data.error);
                     }
                 })
-                .catch(err => alert('Upload failed: ' + err));
+                .catch(err => alert(<?= json_encode(__a('ADMIN_JS_UPLOAD_FAILED')) ?> + ' ' + err));
             });
         });
 
@@ -222,12 +222,12 @@ adminHeader(__a('ADMIN_GENERAL_TITLE'), 'config');
                         const label = document.querySelector('label[for="file-' + type + '"]');
                         if (label) label.textContent = <?= json_encode(__a('ADMIN_GENERAL_ICON_CHOOSE_BTN')) ?>;
                     } else {
-                        alert('Error: ' + data.error);
+                        alert(<?= json_encode(__a('ADMIN_JS_ERROR')) ?> + ' ' + data.error);
                     }
                 })
                 .catch(err => {
                     console.error(err);
-                    alert('Delete failed: ' + err);
+                    alert(<?= json_encode(__a('ADMIN_JS_DELETE_FAILED')) ?> + ' ' + err);
                 });
             });
         });

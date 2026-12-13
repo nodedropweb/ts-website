@@ -339,41 +339,11 @@ msgstr "Site Cloudflare nin arkasındaysa etkinleştir"
 msgid "ADMIN_GENERAL_SAVED"
 msgstr "Ayarlar kaydedildi."
 
-msgid "ADMIN_ADMINS_TITLE"
-msgstr "Yönetici erişimi"
-
-msgid "ADMIN_ADMINS_CURRENT"
-msgstr "Mevcut yöneticiler"
-
-msgid "ADMIN_ADMINS_TABLE_CLDBID"
-msgstr "İstemci veritabanı ID"
-
-msgid "ADMIN_ADMINS_TABLE_ACTION"
-msgstr "İşlem"
-
-msgid "ADMIN_ADMINS_YOU_BADGE"
-msgstr "Sen"
-
-msgid "ADMIN_ADMINS_CONFIRM_REMOVE"
-msgstr "Yönetici kaldırılsın mı?"
-
-msgid "ADMIN_ADMINS_CANNOT_REMOVE_SELF"
-msgstr "Kendinizi kaldıramazsınız."
-
-msgid "ADMIN_ADMINS_ADD_TITLE"
-msgstr "Yönetici ekle"
-
 msgid "ADMIN_ADMINS_CLDBID_LABEL"
 msgstr "İstemci veritabanı ID"
 
 msgid "ADMIN_ADMINS_ONLINE_LABEL"
 msgstr "Şu anda çevrimiçi (listeden seçin)"
-
-msgid "ADMIN_ADMINS_ADDED"
-msgstr "Yönetici eklendi."
-
-msgid "ADMIN_ADMINS_REMOVED"
-msgstr "Yönetici kaldırıldı."
 
 msgid "ADMIN_ADMINSTATUS_TITLE"
 msgstr "Admin durum widget i"

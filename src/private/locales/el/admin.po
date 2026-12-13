@@ -339,41 +339,11 @@ msgstr "Ενεργοποιήστε εάν ο ιστότοπος βρίσκετα
 msgid "ADMIN_GENERAL_SAVED"
 msgstr "Οι ρυθμίσεις αποθηκεύτηκαν."
 
-msgid "ADMIN_ADMINS_TITLE"
-msgstr "Πρόσβαση διαχειριστών"
-
-msgid "ADMIN_ADMINS_CURRENT"
-msgstr "Τρέχοντες διαχειριστές"
-
-msgid "ADMIN_ADMINS_TABLE_CLDBID"
-msgstr "ID βάσης δεδομένων πελάτη"
-
-msgid "ADMIN_ADMINS_TABLE_ACTION"
-msgstr "Ενέργεια"
-
-msgid "ADMIN_ADMINS_YOU_BADGE"
-msgstr "Εσείς"
-
-msgid "ADMIN_ADMINS_CONFIRM_REMOVE"
-msgstr "Αφαίρεση διαχειριστή;"
-
-msgid "ADMIN_ADMINS_CANNOT_REMOVE_SELF"
-msgstr "Δεν μπορείτε να αφαιρέσετε τον εαυτό σας."
-
-msgid "ADMIN_ADMINS_ADD_TITLE"
-msgstr "Προσθήκη διαχειριστή"
-
 msgid "ADMIN_ADMINS_CLDBID_LABEL"
 msgstr "ID βάσης δεδομένων πελάτη"
 
 msgid "ADMIN_ADMINS_ONLINE_LABEL"
 msgstr "Αυτή τη στιγμή online (επιλέξτε από τη λίστα)"
-
-msgid "ADMIN_ADMINS_ADDED"
-msgstr "Ο διαχειριστής προστέθηκε."
-
-msgid "ADMIN_ADMINS_REMOVED"
-msgstr "Ο διαχειριστής αφαιρέθηκε."
 
 msgid "ADMIN_ADMINSTATUS_TITLE"
 msgstr "Widget κατάστασης διαχειριστή"

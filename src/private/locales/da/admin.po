@@ -339,41 +339,11 @@ msgstr "Aktivér hvis hjemmesiden er bag Cloudflare"
 msgid "ADMIN_GENERAL_SAVED"
 msgstr "Indstillinger gemt."
 
-msgid "ADMIN_ADMINS_TITLE"
-msgstr "Administratoradgang"
-
-msgid "ADMIN_ADMINS_CURRENT"
-msgstr "Nuværende administratorer"
-
-msgid "ADMIN_ADMINS_TABLE_CLDBID"
-msgstr "Klientdatabase-ID"
-
-msgid "ADMIN_ADMINS_TABLE_ACTION"
-msgstr "Handling"
-
-msgid "ADMIN_ADMINS_YOU_BADGE"
-msgstr "Dig"
-
-msgid "ADMIN_ADMINS_CONFIRM_REMOVE"
-msgstr "Fjern administrator?"
-
-msgid "ADMIN_ADMINS_CANNOT_REMOVE_SELF"
-msgstr "Du kan ikke fjerne dig selv."
-
-msgid "ADMIN_ADMINS_ADD_TITLE"
-msgstr "Tilføj administrator"
-
 msgid "ADMIN_ADMINS_CLDBID_LABEL"
 msgstr "Klientdatabase-ID"
 
 msgid "ADMIN_ADMINS_ONLINE_LABEL"
 msgstr "Aktuelt online (vælg fra listen)"
-
-msgid "ADMIN_ADMINS_ADDED"
-msgstr "Administrator tilføjet."
-
-msgid "ADMIN_ADMINS_REMOVED"
-msgstr "Administrator fjernet."
 
 msgid "ADMIN_ADMINSTATUS_TITLE"
 msgstr "Admin-statuswidget"

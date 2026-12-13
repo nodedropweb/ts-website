@@ -339,41 +339,11 @@ msgstr "Aktiviraj ako je stranica iza Cloudflarea"
 msgid "ADMIN_GENERAL_SAVED"
 msgstr "Postavke su sačuvane."
 
-msgid "ADMIN_ADMINS_TITLE"
-msgstr "Pristup administratora"
-
-msgid "ADMIN_ADMINS_CURRENT"
-msgstr "Trenutni administratori"
-
-msgid "ADMIN_ADMINS_TABLE_CLDBID"
-msgstr "ID baze podataka klijenta"
-
-msgid "ADMIN_ADMINS_TABLE_ACTION"
-msgstr "Radnja"
-
-msgid "ADMIN_ADMINS_YOU_BADGE"
-msgstr "Vi"
-
-msgid "ADMIN_ADMINS_CONFIRM_REMOVE"
-msgstr "Ukloniti administratora?"
-
-msgid "ADMIN_ADMINS_CANNOT_REMOVE_SELF"
-msgstr "Ne možete ukloniti sebe."
-
-msgid "ADMIN_ADMINS_ADD_TITLE"
-msgstr "Dodaj administratora"
-
 msgid "ADMIN_ADMINS_CLDBID_LABEL"
 msgstr "ID baze podataka klijenta"
 
 msgid "ADMIN_ADMINS_ONLINE_LABEL"
 msgstr "Trenutno online (odaberite s liste)"
-
-msgid "ADMIN_ADMINS_ADDED"
-msgstr "Administrator dodan."
-
-msgid "ADMIN_ADMINS_REMOVED"
-msgstr "Administrator uklonjen."
 
 msgid "ADMIN_ADMINSTATUS_TITLE"
 msgstr "Admin status widget"

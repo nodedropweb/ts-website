@@ -105,6 +105,7 @@ function commands(): array {
         'admin:add'    => ['cmdAdminAdd',    '<id> [--role=admin|editor]', 'Give a person a role (default: editor)', 'Person eine Rolle geben (Standard: editor)'],
         'admin:remove' => ['cmdAdminRemove', '<id>', 'Remove a person\'s access', 'Zugriff einer Person entfernen'],
         'admin:group'  => ['cmdAdminGroup',  '<admin|editor> [sgid...]', 'Set the server groups of a role (none: clear)', 'Servergruppen einer Rolle setzen (keine: leeren)'],
+        'lang:add'     => ['cmdLangAdd',     '<code> <name> [english name]', 'Add a new language, e.g. fi Suomi Finnish', 'Neue Sprache anlegen, z. B. fi Suomi Finnish'],
         'setup:token'  => ['cmdSetupToken',  '', 'One-time code to register the first admin in the browser', 'Einmal-Code für den ersten Admin im Browser'],
         'backup'       => ['cmdBackup',      '[--without-media]', 'Save database, settings and uploads', 'Datenbank, Einstellungen und Uploads sichern'],
         'restore'      => ['cmdRestore',     '<file> [--yes]', 'Restore a backup', 'Sicherung zurückspielen'],
@@ -324,6 +325,43 @@ function cmdSetupToken(): void {
     if (file_exists(priv() . '/SETUP_LOCK')) {
         inf(t('The setup page is locked (an admin exists). Use admin:add instead.', 'Die Setup-Seite ist gesperrt (es gibt schon einen Admin). Nutze stattdessen admin:add.'));
     }
+}
+
+// ── Languages ────────────────────────────────────────────────────────────────
+/** A language needs a folder with the texts and a row in the database (for the menu) */
+function cmdLangAdd(): void {
+    $code = param(0, 'code');
+    if (!preg_match('/^[a-z]{2,3}(-[a-z]{2,4})?$/i', $code)) err(t('The code looks like "fi" or "pt-br"', 'Der Code sieht so aus wie "fi" oder "pt-br"'));
+    $name = param(1, 'name');
+    $english = $GLOBALS['params'][2] ?? $name;
+    if (!file_exists(cfg())) err(t('Not installed: dbconfig.php is missing', 'Nicht installiert: dbconfig.php fehlt'));
+
+    // 1. copy the English texts, an existing translation is never overwritten
+    $english_dir = priv() . '/locales/en';
+    $dir = priv() . '/locales/' . strtolower($code);
+    if (!is_dir($dir) && !mkdir($dir, 0755)) err(t('Cannot create ', 'Kann nicht anlegen: ') . $dir);
+    foreach (glob("$english_dir/*.po") as $file) {
+        $target = "$dir/" . basename($file);
+        if (file_exists($target)) continue;
+        if (!copy($file, $target)) err(t('Cannot write ', 'Kann nicht schreiben: ') . $target);
+    }
+    ok(t('Texts to translate: ', 'Zu übersetzende Texte: ') . $dir);
+
+    // 2. show it in the language menu
+    $db = require cfg();
+    $pdo = connectDb($db);
+    $table = ($db['prefix'] ?? 'tsw_') . 'languages';
+    $exists = $pdo->prepare("SELECT 1 FROM `$table` WHERE LOWER(langcode) = LOWER(?)");
+    $exists->execute([$code]);
+    if (!$exists->fetchColumn()) {
+        $id = 1 + (int) $pdo->query("SELECT MAX(langid) FROM `$table`")->fetchColumn();
+        $pdo->prepare("INSERT INTO `$table` (langid, englishname, nativename, langcode, isdefault) VALUES (?, ?, ?, ?, 0)")
+            ->execute([$id, $english, $name, $code]);
+        ok(t('Added to the language menu', 'Im Sprachmenü eingetragen'));
+    } else {
+        inf(t('Already in the language menu', 'Steht schon im Sprachmenü'));
+    }
+    clearCacheFiles();
 }
 
 // ── Backup ────────────────────────────────────────────────────────────────────

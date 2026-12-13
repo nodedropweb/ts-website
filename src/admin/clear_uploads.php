@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $uploadDir = __DIR__ . '/../uploads/';
 
 if (!is_dir($uploadDir)) {
-    echo json_encode(['success' => true, 'message' => 'Uploads folder does not exist.']);
+    echo json_encode(['success' => true, 'message' => __a('ADMIN_MSG_NO_UPLOADS')]);
     exit;
 }
 
@@ -30,5 +30,5 @@ foreach ($files as $file) {
 
 echo json_encode([
     'success' => true,
-    'message' => "Erfolgreich $deletedCount Bilder gelöscht."
+    'message' => __a('ADMIN_MSG_IMAGES_DELETED', [$deletedCount])
 ]);

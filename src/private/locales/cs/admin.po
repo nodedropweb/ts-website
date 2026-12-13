@@ -339,41 +339,11 @@ msgstr "Aktivovat, pokud web je za Cloudflare"
 msgid "ADMIN_GENERAL_SAVED"
 msgstr "Nastavení uložena."
 
-msgid "ADMIN_ADMINS_TITLE"
-msgstr "Přístup adminů"
-
-msgid "ADMIN_ADMINS_CURRENT"
-msgstr "Aktuální admini"
-
-msgid "ADMIN_ADMINS_TABLE_CLDBID"
-msgstr "ID databáze klienta"
-
-msgid "ADMIN_ADMINS_TABLE_ACTION"
-msgstr "Akce"
-
-msgid "ADMIN_ADMINS_YOU_BADGE"
-msgstr "Vy"
-
-msgid "ADMIN_ADMINS_CONFIRM_REMOVE"
-msgstr "Odebrat admina?"
-
-msgid "ADMIN_ADMINS_CANNOT_REMOVE_SELF"
-msgstr "Nemůžete odebrat sami sebe."
-
-msgid "ADMIN_ADMINS_ADD_TITLE"
-msgstr "Přidat admina"
-
 msgid "ADMIN_ADMINS_CLDBID_LABEL"
 msgstr "ID databáze klienta"
 
 msgid "ADMIN_ADMINS_ONLINE_LABEL"
 msgstr "Momentálně online (vyberte ze seznamu)"
-
-msgid "ADMIN_ADMINS_ADDED"
-msgstr "Admin přidán."
-
-msgid "ADMIN_ADMINS_REMOVED"
-msgstr "Admin odebrán."
 
 msgid "ADMIN_ADMINSTATUS_TITLE"
 msgstr "Widget stavu adminů"

@@ -79,10 +79,10 @@ msgid "ADMIN_403_TITLE"
 msgstr "Zugriff verweigert – Admin"
 
 msgid "ADMIN_403_TEXT"
-msgstr "Kein Zugriff. Du bist nicht als Admin registriert."
+msgstr "Kein Zugriff. Dein Konto hat keine Rolle, die diese Seite erlaubt."
 
 msgid "ADMIN_403_HINT"
-msgstr "Bitte zuerst auf der Hauptseite mit TeamSpeak einloggen, dann einen Admin bitten, deine cldbid in admin_cldbids einzutragen."
+msgstr "Melde dich zuerst auf der Website mit TeamSpeak an. Erscheint diese Seite weiterhin, bitte einen Admin um eine Rolle (Konfiguration, dann „Rollen und Zugriff verwalten“)."
 
 msgid "ADMIN_403_BTN"
 msgstr "Zur Hauptseite"
@@ -351,41 +351,11 @@ msgstr "Der Link für 'Kontaktieren Sie uns' auf der FAQ-Seite (z.B. mailto:admi
 msgid "ADMIN_GENERAL_SAVED"
 msgstr "Einstellungen gespeichert."
 
-msgid "ADMIN_ADMINS_TITLE"
-msgstr "Admin-Zugang"
-
-msgid "ADMIN_ADMINS_CURRENT"
-msgstr "Aktuelle Admins"
-
-msgid "ADMIN_ADMINS_TABLE_CLDBID"
-msgstr "Client-Datenbank-ID"
-
-msgid "ADMIN_ADMINS_TABLE_ACTION"
-msgstr "Aktion"
-
-msgid "ADMIN_ADMINS_YOU_BADGE"
-msgstr "Du"
-
-msgid "ADMIN_ADMINS_CONFIRM_REMOVE"
-msgstr "Admin entfernen?"
-
-msgid "ADMIN_ADMINS_CANNOT_REMOVE_SELF"
-msgstr "Du kannst dich selbst nicht entfernen."
-
-msgid "ADMIN_ADMINS_ADD_TITLE"
-msgstr "Admin hinzufügen"
-
 msgid "ADMIN_ADMINS_CLDBID_LABEL"
 msgstr "Client-Datenbank-ID"
 
 msgid "ADMIN_ADMINS_ONLINE_LABEL"
 msgstr "Aktuell online (aus Liste auswählen)"
-
-msgid "ADMIN_ADMINS_ADDED"
-msgstr "Admin hinzugefügt."
-
-msgid "ADMIN_ADMINS_REMOVED"
-msgstr "Admin entfernt."
 
 msgid "ADMIN_ADMINSTATUS_TITLE"
 msgstr "Admin-Status-Widget"
@@ -822,3 +792,303 @@ msgstr "Vom Ende der Installation oder aus: php tsw.phar setup:token"
 
 msgid "ADMIN_SETUP_ERR_TOKEN"
 msgstr "Der Einmal-Code stimmt nicht."
+
+msgid "ADMIN_EDITOR_UNDO"
+msgstr "Rückgängig"
+
+msgid "ADMIN_EDITOR_REDO"
+msgstr "Wiederholen"
+
+msgid "ADMIN_EDITOR_BOLD"
+msgstr "Fett"
+
+msgid "ADMIN_EDITOR_ITALIC"
+msgstr "Kursiv"
+
+msgid "ADMIN_EDITOR_UNDERLINE"
+msgstr "Unterstrichen"
+
+msgid "ADMIN_EDITOR_STRIKE"
+msgstr "Durchgestrichen"
+
+msgid "ADMIN_EDITOR_UL"
+msgstr "Liste"
+
+msgid "ADMIN_EDITOR_OL"
+msgstr "Nummerierte Liste"
+
+msgid "ADMIN_EDITOR_LINK"
+msgstr "Link"
+
+msgid "ADMIN_EDITOR_IMAGE"
+msgstr "Bild einfügen/hochladen"
+
+msgid "ADMIN_EDITOR_CLEAR"
+msgstr "Alle Bilder vom Server löschen"
+
+msgid "ADMIN_EDITOR_VIDEO"
+msgstr "YouTube/Vimeo einfügen"
+
+msgid "ADMIN_EDITOR_SOURCE"
+msgstr "Quellcode anzeigen"
+
+msgid "ADMIN_EDITOR_LINK_PROMPT"
+msgstr "URL eingeben (leer = Link entfernen):"
+
+msgid "ADMIN_EDITOR_UPLOAD_FAILED"
+msgstr "Fehler beim Upload."
+
+msgid "ADMIN_EDITOR_VIDEO_PROMPT"
+msgstr "YouTube oder Vimeo URL eingeben:"
+
+msgid "ADMIN_EDITOR_VIDEO_INVALID"
+msgstr "Ungültige YouTube oder Vimeo URL."
+
+msgid "ADMIN_EDITOR_REQUEST_FAILED"
+msgstr "Fehler beim Server-Request."
+
+msgid "ADMIN_MSG_BAD_INPUT"
+msgstr "Ungültige Eingabe."
+
+msgid "ADMIN_MSG_BAD_ID"
+msgstr "Ungültige ID."
+
+msgid "ADMIN_MSG_UNKNOWN_ACTION"
+msgstr "Unbekannte Aktion."
+
+msgid "ADMIN_MSG_NEWS_EMPTY"
+msgstr "Titel und Inhalt dürfen nicht leer sein."
+
+msgid "ADMIN_MSG_NEWS_CREATED"
+msgstr "News erfolgreich erstellt."
+
+msgid "ADMIN_MSG_NEWS_SAVED"
+msgstr "News erfolgreich gespeichert."
+
+msgid "ADMIN_MSG_NEWS_DELETED"
+msgstr "News gelöscht."
+
+msgid "ADMIN_MSG_FAQ_EMPTY"
+msgstr "Frage und Antwort dürfen nicht leer sein."
+
+msgid "ADMIN_MSG_FAQ_CREATED"
+msgstr "FAQ-Eintrag erstellt."
+
+msgid "ADMIN_MSG_FAQ_SAVED"
+msgstr "FAQ-Eintrag gespeichert."
+
+msgid "ADMIN_MSG_FAQ_DELETED"
+msgstr "FAQ-Eintrag gelöscht."
+
+msgid "ADMIN_MSG_BAD_DATA"
+msgstr "Ungültige Daten."
+
+msgid "ADMIN_MSG_CONFIG_SAVED"
+msgstr "Konfiguration gespeichert."
+
+msgid "ADMIN_MSG_BAD_JSON"
+msgstr "Ungültiges JSON für „{0}“:"
+
+msgid "ADMIN_MSG_NOT_A_NUMBER"
+msgstr "„{0}“ muss eine Zahl sein."
+
+msgid "ADMIN_MSG_SAVE_FAILED"
+msgstr "Fehler beim Speichern von „{0}“:"
+
+msgid "ADMIN_UPLOAD_FAILED"
+msgstr "Upload fehlgeschlagen oder Datei zu groß."
+
+msgid "ADMIN_UPLOAD_FORMAT"
+msgstr "Ungültiges Dateiformat. Erlaubt sind JPG, PNG, GIF und WEBP."
+
+msgid "ADMIN_UPLOAD_FOLDER"
+msgstr "Upload-Ordner konnte nicht angelegt werden."
+
+msgid "ADMIN_UPLOAD_SAVE"
+msgstr "Fehler beim Speichern der Datei."
+
+msgid "ADMIN_UPLOAD_NONE"
+msgstr "Keine Datei hochgeladen"
+
+msgid "ADMIN_UPLOAD_NO_GD"
+msgstr "Die PHP-Erweiterung GD ist auf diesem Server nicht aktiv"
+
+msgid "ADMIN_UPLOAD_ERROR"
+msgstr "Upload-Fehler, Code {0}"
+
+msgid "ADMIN_UPLOAD_ONLY_IMAGES"
+msgstr "Erlaubt sind nur JPEG-, PNG- und WebP-Bilder"
+
+msgid "ADMIN_UPLOAD_UNREADABLE"
+msgstr "Das Bild konnte nicht verarbeitet werden (beschädigt oder nicht unterstützt)"
+
+msgid "ADMIN_UPLOAD_TOO_LARGE_SERVER"
+msgstr "Die Datei ist für die Servereinstellung zu groß (post_max_size)"
+
+msgid "ADMIN_UPLOAD_UNKNOWN_THEME"
+msgstr "Unbekanntes Theme"
+
+msgid "ADMIN_UPLOAD_TOO_LARGE"
+msgstr "Datei zu groß (höchstens 10 MB)"
+
+msgid "ADMIN_UPLOAD_NOT_WRITABLE"
+msgstr "Der Upload-Ordner ist nicht beschreibbar: {0}"
+
+msgid "ADMIN_UPLOAD_ONLY_ICONS"
+msgstr "Erlaubt sind nur JPEG, PNG, WebP und ICO (gefunden: {0})"
+
+msgid "ADMIN_MSG_NO_TS"
+msgstr "Keine Verbindung zu TeamSpeak."
+
+msgid "ADMIN_MSG_NO_UPLOADS"
+msgstr "Der Upload-Ordner existiert nicht."
+
+msgid "ADMIN_MSG_IMAGES_DELETED"
+msgstr "Gelöschte Bilder: {0}"
+
+msgid "ADMIN_BTN_MANAGE"
+msgstr "Verwalten"
+
+msgid "ADMIN_BTN_EDIT_SECTION"
+msgstr "Bearbeiten"
+
+msgid "ADMIN_FAQ_SETTINGS"
+msgstr "FAQ-Einstellungen"
+
+msgid "ADMIN_THEMES_CUSTOM"
+msgstr "Eigenes Bild"
+
+msgid "ADMIN_THEMES_PICSUM"
+msgstr "Picsum-Ersatzbild"
+
+msgid "ADMIN_THEMES_CUSTOM_ONLY"
+msgstr "Nur eigenes Bild"
+
+msgid "ADMIN_THEMES_NONE_PICSUM"
+msgstr "Kein eigenes Bild, es wird Picsum genutzt"
+
+msgid "ADMIN_THEMES_NONE_SOLID"
+msgstr "Kein eigenes Bild, einfarbiger Hintergrund"
+
+msgid "ADMIN_THEMES_CHOOSE"
+msgstr "Bild wählen …"
+
+msgid "ADMIN_THEMES_HINT"
+msgstr "JPEG, PNG oder WebP · höchstens 8 MB · wird auf 1920 px Breite skaliert"
+
+msgid "ADMIN_BTN_UPLOAD"
+msgstr "Hochladen"
+
+msgid "ADMIN_THEMES_CONFIRM"
+msgstr "Eigenes Hintergrundbild für „{0}“ entfernen?"
+
+msgid "ADMIN_IMPRINT_ENABLED"
+msgstr "Impressum aktiv"
+
+msgid "ADMIN_IMPRINT_ENABLED_HINT"
+msgstr "Zeigt den Link zum Impressum in der Fußzeile."
+
+msgid "ADMIN_IMPRINT_URL_HINT"
+msgstr "öffnet die eingebaute Seite; du kannst auch eine externe Adresse eintragen."
+
+msgid "ADMIN_JS_ERROR"
+msgstr "Fehler:"
+
+msgid "ADMIN_JS_UPLOAD_FAILED"
+msgstr "Upload fehlgeschlagen:"
+
+msgid "ADMIN_JS_DELETE_FAILED"
+msgstr "Löschen fehlgeschlagen:"
+
+msgid "ADMIN_STATUS"
+msgstr "Status"
+
+msgid "ADMIN_ICON_GLOBE"
+msgstr "Globus"
+
+msgid "ADMIN_ICON_CONTROLLER"
+msgstr "Controller"
+
+msgid "ADMIN_ICON_FLAG"
+msgstr "Flagge"
+
+msgid "ADMIN_ICON_STAR"
+msgstr "Stern"
+
+msgid "ADMIN_ICON_MUSIC"
+msgstr "Musik"
+
+msgid "ADMIN_ICON_TROPHY"
+msgstr "Pokal"
+
+msgid "ADMIN_ICON_SHIELD"
+msgstr "Schild"
+
+msgid "ADMIN_ICON_CROWN"
+msgstr "Krone"
+
+msgid "ADMIN_ICON_HEART"
+msgstr "Herz"
+
+msgid "ADMIN_ICON_LIGHTNING"
+msgstr "Blitz"
+
+msgid "ADMIN_ICON_FIRE"
+msgstr "Feuer"
+
+msgid "ADMIN_ICON_GROUP"
+msgstr "Gruppe"
+
+msgid "ADMIN_ICON_PERSON"
+msgstr "Person"
+
+msgid "ADMIN_ICON_LANGUAGE"
+msgstr "Sprache"
+
+msgid "ADMIN_ICON_MICROPHONE"
+msgstr "Mikrofon"
+
+msgid "ADMIN_ICON_HEADPHONES"
+msgstr "Kopfhörer"
+
+msgid "ADMIN_ICON_BRUSH"
+msgstr "Pinsel"
+
+msgid "ADMIN_ICON_CODE"
+msgstr "Code"
+
+msgid "ADMIN_ICON_TOOL"
+msgstr "Werkzeug"
+
+msgid "ADMIN_ICON_GRADUATION"
+msgstr "Abschluss"
+
+msgid "ADMIN_ICON_DUMBBELL"
+msgstr "Hantel"
+
+msgid "ADMIN_ICON_DRAGON"
+msgstr "Drache"
+
+msgid "ADMIN_ICON_ROBOT"
+msgstr "Roboter"
+
+msgid "ADMIN_ICON_CAT"
+msgstr "Katze"
+
+msgid "ADMIN_ICON_DOG"
+msgstr "Hund"
+
+msgid "ADMIN_ICON_CROSS"
+msgstr "Kreuz"
+
+msgid "ADMIN_EDITOR_CLEAR_CONFIRM"
+msgstr "Möchtest du wirklich alle hochgeladenen Bilder vom Server löschen? Das kann nicht rückgängig gemacht werden."
+
+msgid "ADMIN_EDITOR_CLEAR_DONE"
+msgstr "Die Bilder wurden gelöscht."
+
+msgid "ADMIN_EDITOR_CLEAR_FAILED"
+msgstr "Fehler beim Löschen:"
+
+msgid "ADMIN_CONFIG_JSON_HINT"
+msgstr "Dieser Wert wird als JSON gespeichert. Klammern und Anführungszeichen beibehalten."

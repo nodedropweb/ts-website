@@ -91,6 +91,28 @@
 
     <!-- Klaro consent manager -->
     {$tplutils::includeStylesheet("lib/klaro/0.7/klaro.min.css", true)}
+    {var $consentTexts = [
+        'consentNotice' => ['title' => __get('KLARO_NOTICE_TITLE'), 'description' => __get('KLARO_NOTICE'), 'changeDescription' => __get('KLARO_NOTICE_CHANGED'), 'learnMore' => __get('KLARO_LEARN_MORE')],
+        'consentModal' => ['title' => __get('KLARO_MODAL_TITLE'), 'description' => __get('KLARO_MODAL_TEXT')],
+        'decline' => __get('KLARO_DECLINE'), 'acceptAll' => __get('KLARO_ACCEPT_ALL'), 'acceptSelected' => __get('KLARO_ACCEPT_SELECTED'),
+        'close' => __get('KLARO_CLOSE'), 'save' => __get('KLARO_SAVE'), 'purposes' => ['media' => __get('KLARO_PURPOSE_MEDIA')],
+        'ok' => __get('KLARO_OK'), 'poweredBy' => __get('KLARO_POWERED_BY'),
+        'privacyPolicy' => ['name' => __get('KLARO_PRIVACY_NAME'), 'text' => __get('KLARO_PRIVACY_TEXT')],
+        'purposeItem' => ['service' => __get('KLARO_SERVICE'), 'services' => __get('KLARO_SERVICES')],
+        'service' => [
+            'purpose' => __get('KLARO_PURPOSE'), 'purposes' => __get('KLARO_PURPOSES'),
+            'disableAll' => ['title' => __get('KLARO_TOGGLE_ALL'), 'description' => __get('KLARO_TOGGLE_ALL_TEXT')],
+            'required' => ['title' => __get('KLARO_REQUIRED'), 'description' => __get('KLARO_REQUIRED_TEXT')],
+            'optOut' => ['title' => __get('KLARO_OPTOUT'), 'description' => __get('KLARO_OPTOUT_TEXT')],
+        ],
+        'contextualConsent' => [
+            'description' => __get('KLARO_EMBED_TEXT'), 'acceptOnce' => __get('KLARO_EMBED_ONCE'), 'acceptAlways' => __get('KLARO_EMBED_ALWAYS'),
+            'descriptionEmptyStore' => __get('KLARO_EMBED_NO_STORE'), 'modalLinkText' => __get('KLARO_EMBED_LINK'),
+        ],
+        'youtube' => ['title' => 'YouTube', 'description' => __get('KLARO_YOUTUBE')],
+        'vimeo' => ['title' => 'Vimeo', 'description' => __get('KLARO_VIMEO')],
+    ]}
+    <script>window.tswConsentTexts = {$consentTexts};</script>
     {$tplutils::includeScript("js/klaro-config.js", true)}
 
     {if __DEV_MODE}

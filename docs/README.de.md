@@ -3,7 +3,7 @@
 ![Startseite von ts-website](screenshots/home.png)
 
 **Version:** 3.0 · **Sprache:** Deutsch  
-*🇬🇧 [English version](../README.md)*
+*🇬🇧 [English version](../README.md) · 🎮 [Installation für Gamer erklärt](../README.de.md)*
 
 ---
 
@@ -23,6 +23,7 @@
 
 1. [Was ist ts-website?](#1-was-ist-ts-website)
    - 1.1 [Warum dieser Fork existiert](#11-warum-dieser-fork-existiert)
+   - 1.2 [Vergleich mit dem Original](#12-vergleich-mit-dem-original)
 2. [Was du vor dem Start brauchst](#2-was-du-vor-dem-start-brauchst)
 3. [Installation](#3-installation)
    - 3.1 [Dateien holen](#31-dateien-holen)
@@ -104,6 +105,54 @@ Die originale `planetteamspeak/ts3-php-framework`-Bibliothek hatte sich im Laufe
 | **PHP-8.4-Deprecation-Fehler — implizit nullable Parameter** — Dutzende Methoden in `Uri.php`, `Server.php`, `Host.php` u. a. deklarierten `Type $param = null` ohne die erforderliche `?Type`-Syntax | Alle betroffenen Signaturen auf explizite Nullable-Typen (`?Type`) oder Union-Typen (`Type\|null`) aktualisiert |
 | **`TCP.php`-Absturz bei offline TeamSpeak-Server** — `stream_socket_client()` gibt `false` zurück, wenn der Server nicht erreichbar ist; der Code ließ `$this->stream` als `false` statt `null` stehen, was `fwrite(false, ...)` im Destruktor zum Absturz brachte | Behoben: `$this->stream = null` bei Verbindungsfehler setzen und `send()` gegen Nicht-Ressource-Streams absichern |
 | **Namespace-Migration** — die Originalbibliothek verwendete die alte `TeamSpeak3_*`-Klassenbenennungskonvention, inkompatibel mit PHP-8-Autoloading-Standards | Alle Klassen in den Namespace `PlanetTeamSpeak\TeamSpeak3Framework\*` migriert; abwärtskompatible Aliase vorhanden |
+
+### 1.2 Vergleich mit dem Original
+
+Verglichen mit dem Branch `2.0` von [Wruczek/ts-website](https://github.com/Wruczek/ts-website), zuletzt geändert im Januar 2025 (Stand Dezember 2026).
+
+**Server und Technik**
+
+| Funktion | Original | Dieser Fork |
+|---|:---:|:---:|
+| Benötigte PHP-Version | 7.2 bis 7.4 | ab 8.4 |
+| Läuft auf PHP 8 | ❌ | ✅ |
+| Läuft auf PHP 7 | ✅ | ❌ |
+| TeamSpeak-PHP-Framework | 1.1.35 | eigener Fork mit PHP-8-Fixes |
+| Latte-Templates / Medoo-Datenbankschicht | 2.x / 1.7 | 3.x / 2.x |
+| Datenbank MySQL oder MariaDB | ✅ | ✅ |
+| SQLite | ❌ | ❌ |
+| JavaScript und CSS vom eigenen Server (kein CDN) | ❌ | ✅ |
+
+**Für Besucher**
+
+| Funktion | Original | Dieser Fork |
+|---|:---:|:---:|
+| News, Serverstatus, Adminstatus | ✅ | ✅ |
+| Server-Viewer, Banliste | ✅ | ✅ |
+| Regeln, FAQ, Impressum | ✅ | ✅ |
+| Anmeldung über TeamSpeak, Gruppen-Assigner | ✅ | ✅ |
+| Mehrere Sprachen mit automatischer Erkennung | ✅ | ✅ |
+| Spieleseiten mit „Wird gerade gespielt“ | ❌ | ✅ |
+| Wählbare Themes | 1 | 8 |
+| Als App auf Handy oder Computer installieren | ❌ | ✅ |
+| Saubere Adressen wie /spiele oder /faq | ❌ | ✅ |
+| Seite für die Datenschutzerklärung | ❌ | ✅ |
+| Cookie-Banner | nur Hinweis | Einwilligung mit Klaro, Videos bis dahin gesperrt |
+
+**Für Betreiber**
+
+| Funktion | Original | Dieser Fork |
+|---|:---:|:---:|
+| Admin-Panel | ❌ | ✅ |
+| Editor mit Bild-Upload für News, FAQ und Regeln | ❌ | ✅ |
+| Rollen Admin und Redakteur, auch per Servergruppe | ❌ | ✅ |
+| Impressum im Browser bearbeiten | ❌ | ✅ |
+| SEO-Einstellungen, Favicon, eigene Hintergründe | ❌ | ✅ |
+| Installer | 7 Seiten | 5 Schritte mit Anleitung am Ende |
+| Kommandozeilenwerkzeug mit Sicherung und Wiederherstellung | ❌ | ✅ |
+| Übersetzungsdateien für den Texteditor | ❌ | ✅ |
+
+**Was für das Original spricht:** Es läuft auf älteren Servern mit PHP 7 und hat ein eigenes [Wiki](https://github.com/Wruczek/ts-website/wiki), eine Demo und eine Telegram-Gruppe. In diesem Fork enthalten nur Englisch und Deutsch alle neuen Texte; die anderen Sprachen zeigen diese auf Englisch.
 
 ---
 
@@ -200,6 +249,7 @@ php tsw.phar list
 | `admin:add <id> --role=admin\|editor` / `admin:remove <id>` | Persönlichen Zugriff geben oder entziehen |
 | `admin:group <admin\|editor> [sgid...]` | Servergruppen einer Rolle setzen (keine: leeren) |
 | `setup:token` | Einmal-Code für den ersten Admin |
+| `lang:add <code> <name> [englischer Name]` | Neue Sprache anlegen (siehe [TRANSLATING.md](TRANSLATING.md)) |
 | `backup [--without-media]` | Datenbank, Einstellungen und Uploads nach `backups/` sichern |
 | `restore <datei>` | Eine solche Sicherung zurückspielen |
 | `save` / `install` | Verbindungsdaten als Profil speichern, daraus ohne Browser installieren |
@@ -307,7 +357,7 @@ Die Website unterstützt **24 Sprachen**, darunter Deutsch, Englisch, Französis
 
 ### 4.8 Theme wechseln
 
-ts-website enthält **sechs visuelle Themes**, zwischen denen jeder Besucher jederzeit wechseln kann. Das gewählte Theme wird in einem Cookie gespeichert und bleibt über Seitenreloads und Browser-Neustarts hinweg erhalten.
+ts-website enthält **acht visuelle Themes**, zwischen denen jeder Besucher jederzeit wechseln kann. Das gewählte Theme wird in einem Cookie gespeichert und bleibt über Seitenreloads und Browser-Neustarts hinweg erhalten.
 
 **So wechselst du das Theme:**
 
@@ -319,7 +369,9 @@ ts-website enthält **sechs visuelle Themes**, zwischen denen jeder Besucher jed
 
 | Theme | Beschreibung |
 |---|---|
-| **Dark** | Das klassische dunkle Lila/Pink-Design — die Standardeinstellung |
+| **Neon** | Dunkler Gaming-Look mit violettem Akzent — die Standardeinstellung |
+| **Glass** | Das Neon-Design vor einem blaugrünen Hintergrund |
+| **Dark** | Das klassische dunkle Lila/Pink-Design |
 | **Light** | Aufgeräumtes helles Layout mit Indigo-Akzenten |
 | **Acrylic** | Mattglas-Panels über einem Picsum-Hintergrundbild — Violett/Lila-Tönung |
 | **Acrylic Midnight** | Gleicher Mattglas-Effekt — tiefblau/Cyan-Tönung |

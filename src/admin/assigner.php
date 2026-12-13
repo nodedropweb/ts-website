@@ -38,19 +38,19 @@ if ($rawReq) {
 
 // FA icons
 $faIcons = [
-    'fas fa-globe'        => 'Globus',       'fas fa-gamepad'      => 'Controller',
-    'fas fa-flag'         => 'Flagge',        'fas fa-star'         => 'Stern',
-    'fas fa-music'        => 'Musik',         'fas fa-trophy'       => 'Pokal',
-    'fas fa-shield-alt'   => 'Schild',        'fas fa-crown'        => 'Krone',
-    'fas fa-heart'        => 'Herz',          'fas fa-bolt'         => 'Blitz',
-    'fas fa-fire'         => 'Feuer',         'fas fa-users'        => 'Gruppe',
-    'fas fa-user'         => 'Person',        'fas fa-language'     => 'Sprache',
-    'fas fa-microphone'   => 'Mikrofon',      'fas fa-headphones'   => 'Kopfhörer',
-    'fas fa-paint-brush'  => 'Pinsel',        'fas fa-code'         => 'Code',
-    'fas fa-wrench'       => 'Werkzeug',      'fas fa-graduation-cap' => 'Abschluss',
-    'fas fa-dumbbell'     => 'Hantel',        'fas fa-dragon'       => 'Drache',
-    'fas fa-robot'        => 'Roboter',       'fas fa-cat'          => 'Katze',
-    'fas fa-dog'          => 'Hund',          'fas fa-cross'        => 'Kreuz',
+    'fas fa-globe'        => __a('ADMIN_ICON_GLOBE'),       'fas fa-gamepad'      => __a('ADMIN_ICON_CONTROLLER'),
+    'fas fa-flag'         => __a('ADMIN_ICON_FLAG'),        'fas fa-star'         => __a('ADMIN_ICON_STAR'),
+    'fas fa-music'        => __a('ADMIN_ICON_MUSIC'),         'fas fa-trophy'       => __a('ADMIN_ICON_TROPHY'),
+    'fas fa-shield-alt'   => __a('ADMIN_ICON_SHIELD'),        'fas fa-crown'        => __a('ADMIN_ICON_CROWN'),
+    'fas fa-heart'        => __a('ADMIN_ICON_HEART'),          'fas fa-bolt'         => __a('ADMIN_ICON_LIGHTNING'),
+    'fas fa-fire'         => __a('ADMIN_ICON_FIRE'),         'fas fa-users'        => __a('ADMIN_ICON_GROUP'),
+    'fas fa-user'         => __a('ADMIN_ICON_PERSON'),        'fas fa-language'     => __a('ADMIN_ICON_LANGUAGE'),
+    'fas fa-microphone'   => __a('ADMIN_ICON_MICROPHONE'),      'fas fa-headphones'   => __a('ADMIN_ICON_HEADPHONES'),
+    'fas fa-paint-brush'  => __a('ADMIN_ICON_BRUSH'),        'fas fa-code'         => __a('ADMIN_ICON_CODE'),
+    'fas fa-wrench'       => __a('ADMIN_ICON_TOOL'),      'fas fa-graduation-cap' => __a('ADMIN_ICON_GRADUATION'),
+    'fas fa-dumbbell'     => __a('ADMIN_ICON_DUMBBELL'),        'fas fa-dragon'       => __a('ADMIN_ICON_DRAGON'),
+    'fas fa-robot'        => __a('ADMIN_ICON_ROBOT'),       'fas fa-cat'          => __a('ADMIN_ICON_CAT'),
+    'fas fa-dog'          => __a('ADMIN_ICON_DOG'),          'fas fa-cross'        => __a('ADMIN_ICON_CROSS'),
 ];
 
 adminHeader(__a('ADMIN_ASSIGNER_TITLE'), 'assigner');

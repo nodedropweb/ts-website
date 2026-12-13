@@ -339,41 +339,11 @@ msgstr "Aktivera om webbplatsen är bakom Cloudflare"
 msgid "ADMIN_GENERAL_SAVED"
 msgstr "Inställningar sparade."
 
-msgid "ADMIN_ADMINS_TITLE"
-msgstr "Administratörsåtkomst"
-
-msgid "ADMIN_ADMINS_CURRENT"
-msgstr "Nuvarande administratörer"
-
-msgid "ADMIN_ADMINS_TABLE_CLDBID"
-msgstr "Klientdatabas-ID"
-
-msgid "ADMIN_ADMINS_TABLE_ACTION"
-msgstr "Åtgärd"
-
-msgid "ADMIN_ADMINS_YOU_BADGE"
-msgstr "Du"
-
-msgid "ADMIN_ADMINS_CONFIRM_REMOVE"
-msgstr "Ta bort administratören?"
-
-msgid "ADMIN_ADMINS_CANNOT_REMOVE_SELF"
-msgstr "Du kan inte ta bort dig själv."
-
-msgid "ADMIN_ADMINS_ADD_TITLE"
-msgstr "Lägg till administratör"
-
 msgid "ADMIN_ADMINS_CLDBID_LABEL"
 msgstr "Klientdatabas-ID"
 
 msgid "ADMIN_ADMINS_ONLINE_LABEL"
 msgstr "Just nu online (välj från listan)"
-
-msgid "ADMIN_ADMINS_ADDED"
-msgstr "Administratör tillagd."
-
-msgid "ADMIN_ADMINS_REMOVED"
-msgstr "Administratör borttagen."
 
 msgid "ADMIN_ADMINSTATUS_TITLE"
 msgstr "Admin-statuswidget"

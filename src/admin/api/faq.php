@@ -18,7 +18,7 @@ switch ($action) {
         $question = trim($_POST['question'] ?? '');
         $answer   = trim($_POST['answer']   ?? '');
         if (!$question || !$answer) {
-            redirect('Frage und Antwort dürfen nicht leer sein.', 'danger');
+            redirect(__a('ADMIN_MSG_FAQ_EMPTY'), 'danger');
         }
         $db->insert('faq', [
             'langid'     => 1,
@@ -26,7 +26,7 @@ switch ($action) {
             'answer'     => $answer,
             'lastmodify' => date('Y-m-d H:i:s'),
         ]);
-        redirect('FAQ-Eintrag erstellt.');
+        redirect(__a('ADMIN_MSG_FAQ_CREATED'));
         break;
 
     case 'edit':
@@ -34,23 +34,23 @@ switch ($action) {
         $question = trim($_POST['question'] ?? '');
         $answer   = trim($_POST['answer']   ?? '');
         if (!$id || !$question || !$answer) {
-            redirect('Ungültige Eingabe.', 'danger');
+            redirect(__a('ADMIN_MSG_BAD_INPUT'), 'danger');
         }
         $db->update('faq', [
             'question'   => $question,
             'answer'     => $answer,
             'lastmodify' => date('Y-m-d H:i:s'),
         ], ['faqid' => $id]);
-        redirect('FAQ-Eintrag gespeichert.');
+        redirect(__a('ADMIN_MSG_FAQ_SAVED'));
         break;
 
     case 'delete':
         $id = (int)($_POST['id'] ?? 0);
-        if (!$id) redirect('Ungültige ID.', 'danger');
+        if (!$id) redirect(__a('ADMIN_MSG_BAD_ID'), 'danger');
         $db->delete('faq', ['faqid' => $id]);
-        redirect('FAQ-Eintrag gelöscht.');
+        redirect(__a('ADMIN_MSG_FAQ_DELETED'));
         break;
 
     default:
-        redirect('Unbekannte Aktion.', 'danger');
+        redirect(__a('ADMIN_MSG_UNKNOWN_ACTION'), 'danger');
 }

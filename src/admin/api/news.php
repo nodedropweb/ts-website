@@ -18,10 +18,10 @@ switch ($action) {
         $title   = trim($_POST['title'] ?? '');
         $content = trim($_POST['content'] ?? '');
         if (!$title || !$content) {
-            redirect('Titel und Inhalt dürfen nicht leer sein.', 'danger');
+            redirect(__a('ADMIN_MSG_NEWS_EMPTY'), 'danger');
         }
         $store->addNews($title, $content);
-        redirect('News erfolgreich erstellt.');
+        redirect(__a('ADMIN_MSG_NEWS_CREATED'));
         break;
 
     case 'edit':
@@ -29,22 +29,22 @@ switch ($action) {
         $title   = trim($_POST['title'] ?? '');
         $content = trim($_POST['content'] ?? '');
         if (!$id || !$title || !$content) {
-            redirect('Ungültige Eingabe.', 'danger');
+            redirect(__a('ADMIN_MSG_BAD_INPUT'), 'danger');
         }
         // Update "added" to now so the frontend shows the correct "last updated" time.
         // We don't use the "edited" column — the pencil icon is removed from the template.
         $store->editNews($id, $title, $content, time(), null);
-        redirect('News erfolgreich gespeichert.');
+        redirect(__a('ADMIN_MSG_NEWS_SAVED'));
         break;
 
     case 'delete':
         $id = (int)($_POST['id'] ?? 0);
-        if (!$id) redirect('Ungültige ID.', 'danger');
+        if (!$id) redirect(__a('ADMIN_MSG_BAD_ID'), 'danger');
         // Medoo delete
         \Wruczek\TSWebsite\Utils\DatabaseUtils::i()->getDb()->delete('news', ['newsid' => $id]);
-        redirect('News gelöscht.');
+        redirect(__a('ADMIN_MSG_NEWS_DELETED'));
         break;
 
     default:
-        redirect('Unbekannte Aktion.', 'danger');
+        redirect(__a('ADMIN_MSG_UNKNOWN_ACTION'), 'danger');
 }
