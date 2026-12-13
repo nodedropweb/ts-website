@@ -1,6 +1,6 @@
 # ts-website — User & Administrator Documentation
 
-![ts-website home page](docs/screenshots/home.png)
+![ts-website home page](docs/screenshots/home-en.jpg)
 
 **Version:** 3.0 · **Language:** English  
 *🇩🇪 [Installation auf Deutsch, für Gamer erklärt](README.de.md) · [Deutsche Dokumentation](docs/README.de.md)*
@@ -11,11 +11,11 @@
 
 | Games | Server viewer |
 |---|---|
-| ![Games](docs/screenshots/games-wide.jpg) | ![Server viewer](docs/screenshots/viewer-wide.jpg) |
+| ![Games](docs/screenshots/games-wide-en.jpg) | ![Server viewer](docs/screenshots/viewer-wide-en.jpg) |
 
 **On a phone**
 
-<img src="docs/screenshots/games-narrow.jpg" alt="Games, On a phone" width="270"> <img src="docs/screenshots/viewer-narrow.jpg" alt="Server viewer, On a phone" width="270">
+<img src="docs/screenshots/games-narrow-en.jpg" alt="Games, On a phone" width="270"> <img src="docs/screenshots/viewer-narrow-en.jpg" alt="Server viewer, On a phone" width="270">
 
 ---
 

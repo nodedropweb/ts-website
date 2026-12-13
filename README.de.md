@@ -6,7 +6,7 @@ Wir gehen den Weg zusammen, Schritt für Schritt. Du kopierst Befehle, drückst 
 
 Die ausführliche Beschreibung aller Funktionen steht in der [Dokumentation](docs/README.de.md). *English: [README.md](README.md)*
 
-![Startseite von ts-website](docs/screenshots/home.png)
+![Startseite von ts-website](docs/screenshots/home-de.jpg)
 
 ## Level 0: Dein Inventar
 
