@@ -638,3 +638,12 @@ msgid "KLARO_POWERED_BY"
 msgstr "Realisiert mit Klaro!"
 msgid "HOME_NEWS_EDITED"
 msgstr "Zuletzt bearbeitet: {0}"
+
+msgid "VIEWER_CHANNEL_INFO"
+msgstr "Kanalinfo"
+
+msgid "VIEWER_CHANNEL_NO_INFO"
+msgstr "Zu diesem Kanal gibt es noch keine Infos."
+
+msgid "VIEWER_CHANNEL_CONNECT"
+msgstr "Kanal betreten"

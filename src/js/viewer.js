@@ -60,6 +60,14 @@ function updateHooks() {
         applyEmptyChannelsState()
     })
 
+    // Banner and description of a channel; must not reach the connect handler of the channel
+    container.find(".channel-info-btn").off("click keypress").on("click keypress", function (e) {
+        e.stopPropagation()
+        if (e.type === "click") {
+            showChannelInfo($(this).data("cid"), String($(this).data("name")))
+        }
+    })
+
     // ENTER key on focused channel
     container.find("[data-channelid]").off("keypress").on("keypress", function (e) {
         if (e.which === 13) {
@@ -117,6 +125,31 @@ if (!Cookies.get("tswebsite_viewertip_hide")) {
         Cookies.set("tswebsite_viewertip_hide", true, {expires: 365});
     })
 }
+
+function showChannelInfo(cid, name) {
+    var modal = $("#channel-info-modal")
+    var body = modal.find(".modal-body")
+
+    modal.find(".modal-title").text(name)
+    modal.find("[data-connect]").data("cid", cid)
+    body.html('<div class="status-loader position-relative p-3"><div class="loader"></div></div>')
+    modal.modal("show")
+
+    $.ajax({
+        url: "api/getchannelinfo.php",
+        data: { cid: cid },
+        success: function (result) {
+            body.html(result)
+        },
+        error: function () {
+            body.text(VIEWER_LANG.viewer_error)
+        }
+    })
+}
+
+$("#channel-info-modal [data-connect]").on("click", function () {
+    window.location = "ts3server://" + TS3_DISPLAY_IP + "/?cid=" + $(this).data("cid")
+})
 
 // Popover helper
 function showPopover(el) {

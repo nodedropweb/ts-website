@@ -150,6 +150,7 @@ EOD;
         $channelClasses = $hasParent ? "has-parent" : "no-parent";
         $channelIcon = "";
         $suffixIcons = "";
+        $strip = "";
 
         // If this channel is occupied
         if (!$isHidden && $channel->isOccupied(false, $this->renderQueryClients)) {
@@ -181,6 +182,15 @@ EOD;
         } else {
             $channelIcon = $this->getChannelIcon($channel, $isHidden);
             $suffixIcons = $this->getChannelSuffixIcons($channel);
+
+            if (!$isHidden && !$channel->hasPassword()) {
+                $suffixIcons .= $this->getChannelInfoButton($channel);
+                $strip = ChannelDetails::stripUrl($channel->getId());
+
+                if ($strip !== "") {
+                    $channelClasses .= " has-strip";
+                }
+            }
         }
 
         $html = <<<EOD
@@ -196,7 +206,8 @@ EOD;
             $html,
             $channelClasses,
             $channel->getId(),
-            $channel->isSpacer() ? "" : ' tabindex="0"',
+            ($channel->isSpacer() ? "" : ' tabindex="0"')
+                . ($strip === "" ? "" : ' style="background-image: url(' . Utils::escape($strip) . ')"'),
             $channelIcon,
             Utils::escape($channelDisplayName),
             $suffixIcons
@@ -287,6 +298,14 @@ EOD;
         }
 
         return $this->getIcon("channel_green{$subscribed}.svg", $isHidden ? __get("VIEWER_CHANNEL_UNSUB2") : null);
+    }
+
+    private function getChannelInfoButton(TeamSpeakChannel $channel): string {
+        return '<button type="button" class="channel-info-btn" data-cid="' . $channel->getId() . '"'
+            . ' data-name="' . Utils::escape($channel->getDisplayName()) . '"'
+            . ' title="' . Utils::escape(__get("VIEWER_CHANNEL_INFO")) . '"'
+            . ' aria-label="' . Utils::escape(__get("VIEWER_CHANNEL_INFO")) . '">'
+            . '<i class="fas fa-info-circle" aria-hidden="true"></i></button>';
     }
 
     private function getChannelSuffixIcons(TeamSpeakChannel $channel): string {

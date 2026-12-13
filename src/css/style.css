@@ -324,6 +324,68 @@ table.dataTable > tbody > tr.child td.child {
     white-space: nowrap;
 }
 
+.viewer-container .channel-info-btn {
+    margin-left: 0.5em;
+    padding: 0 2px;
+    border: 0;
+    background: none;
+    color: inherit;
+    opacity: .55;
+    cursor: pointer;
+}
+
+.viewer-container .channel-info-btn:hover,
+.viewer-container .channel-info-btn:focus {
+    opacity: 1;
+}
+
+.viewer-container .channel-container.has-strip > .channel {
+    margin: 0 0 6px;
+    padding: 4px 10px;
+    min-height: 34px;
+    border-radius: 6px;
+    background-position: right center;
+    background-size: cover;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .9);
+}
+
+.viewer-container .channel-container.has-strip > .channel .channel-name {
+    color: #fff;
+}
+
+.viewer-container .channel-container.has-strip > .channel::after {
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.viewer-container .channel-container.has-strip > .channel .channel-info-btn {
+    opacity: .95;
+}
+
+#channel-info-modal .channel-banner {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+#channel-info-modal .channel-description {
+    overflow-wrap: anywhere;
+}
+
+#channel-info-modal .channel-banner + .channel-description {
+    margin-top: 1rem;
+}
+
+#channel-info-modal .channel-description img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
 /* Admin status sidebar */
 
 .admin-status.admin-status-grouped .group-name {

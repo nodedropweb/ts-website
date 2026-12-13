@@ -770,3 +770,12 @@ msgstr "Show problems"
 
 msgid "PROBLEMS_DESCRIPTION"
 msgstr "Problems encountered while connecting to the TeamSpeak server"
+
+msgid "VIEWER_CHANNEL_INFO"
+msgstr "Channel info"
+
+msgid "VIEWER_CHANNEL_NO_INFO"
+msgstr "There is no information about this channel yet."
+
+msgid "VIEWER_CHANNEL_CONNECT"
+msgstr "Join channel"
