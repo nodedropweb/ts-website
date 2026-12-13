@@ -24,7 +24,7 @@
 1. [What is ts-website?](#1-what-is-ts-website)
    - 1.1 [Why this fork exists](#11-why-this-fork-exists)
    - 1.2 [Compared with the original](#12-compared-with-the-original)
-2. [What You Need Before You Start](#2-what-you-need-before-you-start)
+2. [System Requirements](#2-system-requirements)
 3. [Installation](#3-installation)
    - 3.1 [Getting the files](#31-getting-the-files)
    - 3.2 [Running the Web Installer](#32-running-the-web-installer)
@@ -160,23 +160,59 @@ Compared with the `2.0` branch of [Wruczek/ts-website](https://github.com/Wrucze
 
 ---
 
-## 2. What You Need Before You Start
+## 2. System Requirements
 
-Before installing ts-website, make sure the following are in place. If you are not managing the server yourself, ask your hosting provider or server administrator.
+Check these before you install. If you do not manage the server yourself, ask your hosting provider.
 
-| Requirement | Details |
+### Server
+
+| Component | Required | Tested with |
+|---|---|---|
+| **Operating system** | Linux with shell access (SSH) | |
+| **Web server** | Apache 2.4 or newer with `mod_rewrite`; the `.htaccess` files must be allowed (`AllowOverride All`) | Apache 2.4 |
+| **PHP** | 8.4 or newer | PHP 8.4 |
+| **Database** | MariaDB 10.5+ or MySQL 8.0+ | MariaDB 10.11 |
+| **Tools** | Git and Composer | |
+| **Disk space** | About 30 MB for the software, plus your pictures. With 84 games and their pictures this installation needs about 370 MB. | |
+
+### PHP extensions
+
+| Extension | Needed for |
 |---|---|
-| **Web server** | Apache 2.4 or newer, with `mod_rewrite` enabled |
-| **PHP** | Version 8.4 or newer |
-| **PHP extensions** | `pdo_mysql`, `mysqli`, `mbstring`, `json`, `ctype`, `tokenizer`, `curl` |
-| **Database** | MariaDB 10.5+ or MySQL 8.0+ |
-| **Composer** | PHP package manager (for installing dependencies) |
-| **TeamSpeak 3 server** | Version 3.10.0 or newer, with ServerQuery access |
-| **TeamSpeak ServerQuery login** | A query username and password with at least read permissions |
-| **SSH or terminal access** | Required for Composer and the `tsw.phar` tool |
+| `pdo_mysql`, `mysqli` | Database and installer |
+| `mbstring`, `json`, `ctype`, `tokenizer` | Basic functions and templates |
+| `curl` | Checked by the installer |
+| `gd` with JPEG, PNG, WebP and FreeType | Picture uploads, channel banners, avatars |
+| `fileinfo` | Checking uploaded files |
+| `phar` (command line) | The `tsw.phar` tool |
 
-**What is ServerQuery?**  
-TeamSpeak 3 has a built-in remote administration interface called "ServerQuery". It lets external programs (like ts-website) read information from and send commands to the server. You configure the ServerQuery credentials in your TeamSpeak server configuration or via the TS3 server admin tools.
+> The installer does not check `gd` and `fileinfo`. Without them the installation succeeds, but uploading pictures fails.
+
+On Debian or Ubuntu (if your release provides PHP 8.4):
+
+```bash
+sudo apt install apache2 mariadb-server php libapache2-mod-php php-mysql php-mbstring php-curl php-gd git composer
+```
+
+Check what your PHP has:
+
+```bash
+php -v && php -m
+```
+
+### TeamSpeak
+
+| Component | Required |
+|---|---|
+| **TeamSpeak 3 server** | 3.10.0 or newer (tested with 3.13.9) |
+| **ServerQuery** | Reachable from the web server, usually port 10011 |
+| **Query login** | A login of its own for the website, not `serveradmin`. Creating channels and banners needs the permission to create and edit channels. |
+
+**What is ServerQuery?** It is TeamSpeak's remote administration interface. The website uses it to read from and send commands to the server.
+
+### For visitors
+
+A current web browser; phones work too. Logging in and joining need a TeamSpeak client.
 
 ---
 
@@ -453,187 +489,259 @@ The menu entry appears as soon as one of them is there. The folder is not part o
 
 ## 5. The Admin Panel
 
+Everything on your website is set up in the browser: content, games, groups, design and the TeamSpeak connection.
+
+| You want to … | Go to |
+|---|---|
+| write news, FAQ or rules | [5.2](#52-news), [5.3](#53-faq-management), [5.4](#54-rules-editor) |
+| show your games | [5.12](#512-managing-games) |
+| let members pick their groups | [5.5](#55-group-assigner-settings) |
+| change settings | [5.7](#57-website-configuration) |
+| change the look | [5.8](#58-theme-background-images), [5.10](#510-favicon--site-icon-management), [5.11](#511-seo--social-media-settings) |
+| give others access | [5.13](#513-roles-and-access) |
+
 ### 5.1 Accessing the Admin Panel
 
 Log in on the website and click **Admin**, or open `http://your-domain.com/admin/`. You need a role (see [Section 5.13](#513-roles-and-access)). A "403 Forbidden" page means that you are not logged in, or that your TeamSpeak account has no role or not the one needed for this page.
+
+The dashboard shows how many games, news and FAQ entries there are, with a button to manage each; admins also get the configuration.
+
+![Admin dashboard](docs/screenshots/admin-dashboard-en.jpg)
+
+The bar at the top leads to every section. It also has the **language** menu of the admin area, the **Tour** button (see [Section 5.14](#514-guided-tour-and-help-texts)) and **Go to Website**.
 
 ---
 
 ### 5.2 News
 
-The **News** section lets you post announcements and updates for your community.
+Announcements for the front page. The list shows ID, title, creation and edit date; the pencil edits an article, the red bin deletes it after a confirmation.
 
-**To create a new news post:**
+![List of news articles](docs/screenshots/admin-news-en.jpg)
 
-1. In the admin panel, click **News**
-2. Click **New Post** (or the equivalent button)
-3. Enter a **title** and the **content** of your post
-4. Click **Save**
+**New article:** click **New Article**, enter **Title** and **Content** (both required) and click **Save**. It appears on the front page at once.
 
-The post will immediately appear on the website's front page.
+![Form for a new article](docs/screenshots/admin-news-edit-en.jpg)
 
-**To edit or delete a post:**
+#### The text editor
 
-Click the edit icon (pencil) or delete icon (trash can) next to any existing post in the list.
+News, FAQ, rules, imprint and game descriptions share one editor:
 
-News posts use a modern Rich Text Editor (Lexical) that supports text formatting, image uploads, YouTube/Vimeo video embeds (with automatic privacy thumbnails), and a CodeMirror-powered HTML source code editor.
+| Buttons | Do |
+|---|---|
+| Arrows | Undo and redo |
+| **B** *I* U S `</>` | Bold, italic, underline, strikethrough, code |
+| H1 H2 H3 | Headings |
+| Lists | Bulleted or numbered list |
+| Chain | Turn the selection into a link; an empty address removes it |
+| Picture | Upload and insert an image |
+| Video | Embed a YouTube or Vimeo video, with a preview image for privacy |
+| `</>` (right) | Edit the HTML source |
+| Red bin | **Careful:** deletes *all* uploaded images on the server, including title pictures of games. Admins only. |
 
 ---
 
 ### 5.3 FAQ Management
 
-The **FAQ** section lets you manage a list of frequently asked questions that appear on the public FAQ page.
-It also contains the general FAQ settings (e.g., the Contact URL).
+Questions and answers for the public FAQ page, listed in the order in which they were created.
 
-**To add a new FAQ entry:**
+![List of FAQ entries with the contact link](docs/screenshots/admin-faq-en.jpg)
 
-1. Click **FAQ** in the admin navigation
-2. Click **Add Question**
-3. Enter the **question** and the **answer**
-4. Click **Save**
+- **New FAQ Entry:** enter **Question** and **Answer**, then **Save**
+- **Pencil / red bin:** edit or delete an entry
+- **FAQ settings:** `faq_contact_url` is the target of the "contact us" link on the FAQ page, a web address or `mailto:`
 
-**To reorder questions:** Drag and drop the entries in the list (if supported), or edit their order numbers.
-
-**To edit or delete:** Click the corresponding icons next to each entry.
+![Form for a new FAQ entry](docs/screenshots/admin-faq-edit-en.jpg)
 
 ---
 
 ### 5.4 Rules Editor
 
-The **Rules** editor lets you write and update your community's rules. The rules are displayed publicly on the Rules page.
+One text for the public Rules page. Write it in the [editor](#the-text-editor) and click **Save**; the change takes effect immediately.
 
-The editor supports basic text formatting. Write your rules in the text area and click **Save**. The change takes effect immediately.
+![Rules editor](docs/screenshots/admin-rules-en.jpg)
 
 ---
 
 ### 5.5 Group Assigner Settings
 
-The **Group Assigner** admin section lets you control which TeamSpeak server groups community members can assign themselves to.
+Members give themselves server groups on the Assigner page. You decide which ones, sorted into categories such as "Country" or "Game".
 
-**To enable a group for self-assignment:**
+![Assigner configuration](docs/screenshots/admin-assigner-en.jpg)
 
-1. Click **Assigner** in the admin navigation
-2. You will see a list of all server groups from your TeamSpeak server
-3. Toggle the switch next to a group to make it available (or unavailable) in the public Group Assigner
+**General settings**
 
-Only groups you explicitly enable will be visible to users on the Assigner page. Groups that you do not enable (including admin groups) will never appear there.
+| Setting | Meaning |
+|---|---|
+| **Cooldown (seconds)** | Waiting time before a member may change their groups again; 0 = none |
+| **Required server groups** | Only members of these groups may use the assigner; nothing ticked = everybody |
 
-**Use case examples:**
+**Categories:** click **Add Category** and set
 
-- A "Game: Minecraft" group that players can add themselves to
-- A "Notifications: Events" opt-in group for event announcements
-- A "Language: English" self-sorting group
+- **Name** of the category
+- **Max. selection**: how many of its groups one member may have (1 to 50)
+- **Icon**, picked from a list
+- **Server groups in this category**: only ticked groups are offered
+
+The arrows move a category up or down, the bin removes it. Nothing is stored until you click **Save**.
+
+> Never put admin or moderator groups into a category.
 
 ---
 
 ### 5.6 Imprint / Legal Notice
 
-In many countries (especially in the EU), websites are legally required to display an "imprint" or legal notice with contact information. The **Imprint** section lets you manage this.
+Many countries require a legal notice. Open **Configuration → Edit Imprint**.
 
-**To configure the imprint:**
+![Imprint settings (sample data)](docs/screenshots/admin-imprint-en.jpg)
 
-1. Click the appropriate link in the admin panel (may be listed under configuration or as a separate menu item)
-2. Navigate to **Imprint Edit**
-3. **Enable imprint:** Toggle this on if you need to display a legal notice
-4. **Imprint URL:** Enter the web address of your full legal notice page (this can be an external page, e.g. on your personal website)
-5. **Imprint content:** Enter the text that should be shown (if the imprint is displayed inline rather than via a link)
-6. Click **Save**
+| Setting | Meaning |
+|---|---|
+| **Imprint enabled** | Shows the imprint link in the footer |
+| **URL** | `imprint.php` opens the built-in page; an external address works too |
+| **Content** | Text of the built-in page |
 
-When the imprint is enabled, a link labeled **"Imprint"** (or the translated equivalent in the visitor's language) will appear in the website footer.
+The address in the picture is sample data.
 
 ---
 
 ### 5.7 Website Configuration
 
-The **Config** section contains general settings for your website.
+**Configuration** leads to all settings pages. Settings without a page of their own are listed there with their raw value; **Save All Settings** stores them.
 
-Common settings include:
+![Configuration overview](docs/screenshots/admin-config-en.jpg)
 
-| Setting | Description |
+#### General settings
+
+![General settings](docs/screenshots/admin-general-en.jpg)
+
+| Setting | Meaning |
 |---|---|
-| **Website Title** | The name shown in the browser tab and page title |
-| **Navigation Brand** | The name shown in the top-left corner of the navigation bar |
-| **TeamSpeak Server Address** | The address players use to connect (shown on the viewer page) |
-| **News enabled** | Show or hide the news section |
-| **Bans enabled** | Show or hide the public ban list |
-| **Assigner enabled** | Show or hide the group assigner feature |
+| **TS Server Name (Display)** | Shown instead of the IP address in the sidebar and login dialog, also in browser tab and footer |
+| **Website Title (Navbar)** | Text at the top left of the navigation |
+| **Base URL** | Full address of the website, e.g. `https://example.com` |
+| **Login: Poke client** | Pokes the TeamSpeak client during a login attempt |
+| **Timezone** | PHP time zone, e.g. `Europe/Berlin` |
+| **Cloudflare active** | Only if the website runs behind Cloudflare |
+| **FAQ Contact Link** | Same value as in the FAQ settings |
 
-After changing any setting, click **Save**. Most changes take effect immediately; if something does not update, try clearing the cache with `php tsw.phar cache:clear`.
+The page also holds the [icon synchronisation](#59-manual-teamspeak-icon-synchronization) and the [favicon and site icon](#510-favicon--site-icon-management).
+
+#### Admin status widget
+
+A box on the website which shows who of your team is online.
+
+![Admin status widget settings](docs/screenshots/admin-adminstatus-en.jpg)
+
+| Setting | Meaning |
+|---|---|
+| **Widget enabled** | Shows the box |
+| **Hide offline users** | Lists only people who are online |
+| **Offline collapsed by default** | Offline entries appear after a click |
+| **Display mode** | Grouped, grouped without empty groups, list, or list with online people first |
+| **Server Groups to Display** | Whose members appear |
+| **Ignored Users** | Ticked people stay out of the box. Save the groups first, then this list fills. |
+
+#### Cache times
+
+How long data from the TeamSpeak server is reused, in seconds. Smaller values are fresher but put more load on the server.
+
+![Cache times](docs/screenshots/admin-cache-en.jpg)
+
+There is one value each for server info, client list, channel list, server groups, channel groups, ban list, admin status, server icons, languages and login codes.
+
+#### Online record
+
+The highest number of players online so far, with date and time. It is updated automatically; here you can correct or reset it.
+
+![Online record](docs/screenshots/admin-onlinerecord-en.jpg)
+
+#### Channel viewer
+
+Ticked channels are hidden in the public channel tree. The box in the table head ticks all at once. Channels with a password are hidden anyway.
+
+![Hidden channels of the viewer](docs/screenshots/admin-viewer-en.jpg)
+
+#### TeamSpeak connection
+
+A warning has to be confirmed first: wrong values cut the website off the server.
+
+![TeamSpeak connection settings (sample data)](docs/screenshots/admin-query-en.jpg)
+
+| Setting | Meaning |
+|---|---|
+| **Server Address** | IP or host name of the TeamSpeak server |
+| **ServerQuery Port** | Usually 10011 |
+| **ServerQuery Username / Password** | Query account of the website |
+| **Display Name in Query** | Name under which the website connects |
+| **Public Server IP** | Address used by the connect links |
+| **TeamSpeak Voice Port** | Usually 9987 |
 
 ---
 
 ### 5.8 Theme Background Images
 
-The four **Acrylic** themes each support a custom background image that replaces the default Picsum photo. This is managed in the **Themes** section of the admin panel.
+Under **Themes** every design can get its own background picture: Neon, Glass, Dark, Light and the four Acrylic variants.
 
-**To upload a custom background:**
+![Theme backgrounds](docs/screenshots/admin-themes-en.jpg)
 
-1. Open the admin panel and click **Themes** in the navigation bar
-2. You will see four cards — one for each Acrylic theme variant
-3. Each card shows the current background (or a placeholder if none has been uploaded yet)
-4. Click **Browse** (or **Choose image…**) on the card for the theme you want to update
-5. Select a JPEG, PNG, or WebP image from your computer (maximum 8 MB)
-6. Click **Upload**
-7. The image is automatically scaled to a maximum width of 1920 pixels and saved as JPEG on the server
-8. The page reloads and shows a preview of the uploaded image
+1. Choose a JPEG, PNG or WebP file (8 MB at most) on the card of the theme
+2. Click **Upload**. The picture is scaled to a width of 1920 px.
 
-**Badge indicators:**
-
-- **Custom image** (green) — a custom image has been uploaded for this theme
-- **Picsum fallback** (grey) — no custom image exists; the theme uses a random Picsum photo
-
-**To remove a custom image:**
-
-Click the **Remove** button (red, trash icon) on the theme card. The theme will revert to the Picsum fallback immediately.
-
-> **Note:** Changes to background images take effect for all visitors as soon as the upload or removal is confirmed — there is no cache to clear.
+The label on each card shows the state: **Own image**, **Picsum fallback** (a random Picsum photo is used) or **Own image only** (Neon and Dark have a solid background without your picture). **Remove** returns to the default. Changes apply at once.
 
 ---
 
 ### 5.9 Manual TeamSpeak Icon Synchronization
 
-If you add or change icons on your TeamSpeak server (e.g., for new server groups or client icons), the website may still show the old ones or none at all due to caching. You can manually force a synchronization to update the local icon cache:
-
-1. In the admin panel, navigate to **Config -> General Settings**
-2. Scroll down to the **TeamSpeak Channel & Group Icons** section
-3. Click the **Synchronize icons from server** button
-
-The website will immediately download all missing or updated icons from the TeamSpeak server. A success message will appear once the process is complete.
+New icons on the TeamSpeak server can take a while to show up. To load them at once, open **Configuration → Edit General Settings**, go to **TeamSpeak Channel & Group Icons** and click **Synchronize icons from server**.
 
 ---
 
 ### 5.10 Favicon & Site-Icon Management
 
-You can customize the icons that appear in the browser tab and on mobile home screens:
+On the same page, under **Favicon & Site-Icon**:
 
-1. In the admin panel, navigate to **Config -> General Settings**
-2. Scroll to the **Favicon & Site-Icon** section
-3. **Favicon**: Upload an image (PNG, JPEG, WebP, or ICO). The system will automatically generate the required 16x16 and 32x32 sizes.
-4. **Site-Icon**: Upload a larger logo (Apple Touch Icon). This icon will also be used as the **main logo in the navigation bar**.
-5. Use the **Delete** button next to each icon to revert to the default TeamSpeak icons at any time.
+- **Favicon:** PNG, JPEG, WebP or ICO; the sizes 16×16 and 32×32 are generated
+- **Site-Icon:** a larger logo for home screens (Apple Touch Icon), also used as the logo in the navigation bar
+- **Delete** returns to the default icon
 
 ---
 
 ### 5.11 SEO & Social Media Settings
 
-To improve how your website appears in search engines and when shared on platforms like Discord or Facebook:
+**Configuration → Manage SEO Settings** controls how the website looks in search engines and when shared.
 
-1. In the admin panel, navigate to **Config -> SEO & Social Media**
-2. **Meta Description**: Enter a concise summary of your community (recommended: 150-160 characters). This text is used by search engines.
-3. **Social Media Title (OG:Title)**: Set a specific title for social media shares. If left empty, the default Website Title will be used.
-4. **Sharing Image (OG:Image)**: Upload a high-quality preview image. The system will **automatically resize and crop** it to the optimal 1200x630 pixel format for social media platforms.
+![SEO and social media settings](docs/screenshots/admin-seo-en.jpg)
 
-Changes take effect immediately. You can verify the appearance using tools like the Facebook Sharing Debugger.
+| Setting | Meaning |
+|---|---|
+| **Sharing Image (OG:Image)** | Preview picture, cropped to 1200×630 px; **Delete** removes it |
+| **Social Media Title (OG:Title)** | Title when shared; empty = website title |
+| **Meta Description** | Short text for search engines, about 150–160 characters |
 
 ---
 
 ### 5.12 Managing Games
 
-Click **Games** in the admin panel. A game has a name, genre, group size, short text, description, cover image, colour, icon, website and order. **Show on website** hides a game without deleting it. The order applies to the Games page.
+Click **Games**. The list shows order, name and genre; hidden games are marked. The pencil edits a game, the red bin deletes it with its screenshots. Its TeamSpeak channel stays.
 
-**Texts in several languages:** open a saved game and pick a language under **Translations**. You can translate genre, group size, short text and description; the name stays. Speakers of the original language see your original, everybody else sees their language, then English, then the original. The original language is German by default; change it with `php tsw.phar config:set content_language en`.
+![List of games](docs/screenshots/admin-games-en.jpg)
 
-Under **TeamSpeak channels** you choose when the cover shows "Now Playing". Sub channels count too, and channels named like the game count automatically. One entry, for example "Just Chatting", can count all channels without a game of their own; exceptions such as AFK channels can be excluded there.
+A game has a name (required), genre, group size, short text, description, cover image, colour, icon (Font Awesome 5), website and order. Smaller order numbers come first. Without the tick at **Show on website** the game is hidden but not deleted.
+
+![Form for a new game with a help text](docs/screenshots/admin-game-form-en.jpg)
+
+**TeamSpeak channels:** choose when the cover shows "Now Playing". Sub channels count too, and channels named like the game count automatically. One entry, for example "Just Chatting", can count all channels without a game of their own; exceptions such as AFK channels can be excluded there.
+
+With **Create a TeamSpeak channel** ticked (default for new games), saving a game without a channel also creates one with its banner (see [Section 4.11](#411-banners-in-the-teamspeak-client)).
+
+**Screenshots:** a saved game takes several pictures at once; each one has its own delete button.
+
+![Screenshots of a game](docs/screenshots/admin-game-media-en.jpg)
+
+**Texts in several languages:** open a saved game and pick a language under **Translations**; green marks existing ones. You can translate genre, group size, short text and description; the name stays. The original is shown below each field. Speakers of the original language see your original, everybody else sees their language, then English, then the original. The original language is German by default; change it with `php tsw.phar config:set content_language en`.
+
+![Translation of a game](docs/screenshots/admin-game-translate-en.jpg)
 
 ---
 
@@ -644,17 +752,26 @@ Under **TeamSpeak channels** you choose when the cover shows "Now Playing". Sub 
 | **Admin** | Everything, including settings and roles |
 | **Editor** | News, FAQ and Games |
 
-Give a role under **Config → Manage roles and access**, to single people or to a TeamSpeak server group. The default guest group cannot be chosen, and you cannot remove your own admin access.
+Give a role under **Configuration → Manage roles and access**:
+
+- **To a person:** enter the client database ID or pick somebody who is online, choose the role, click **Add**. The bin takes the access away again.
+- **To a TeamSpeak server group:** tick the group under Admin or Editor.
+
+The default guest group cannot be chosen, and you cannot remove your own admin access.
+
+![Roles and access (sample names)](docs/screenshots/admin-roles-en.jpg)
 
 > **Give the editor role only to people you trust.** Texts in news, FAQ and games are shown with unfiltered HTML, so an editor could place a script that runs in an admin's session.
+
+---
 
 ### 5.14 Guided Tour and Help Texts
 
 The admin dashboard starts a short tour on the first visit; the **Tour** button repeats it. The game list and the game form have tours of their own. Every button and option also shows a help text on mouse over or keyboard focus. Both exist in English and German.
 
-When adding a control, give it a rule in `src/admin/_help.php` and a text `ADMIN_HELP_…` in both `admin.po` files. Tour steps are listed in `adminTour()` in `src/admin/_layout.php`.
+![Guided tour on the dashboard](docs/screenshots/admin-tour-en.jpg)
 
-**Careful:** the red bin in the text editor's toolbar deletes *all* uploaded pictures, including title pictures of games.
+When adding a control, give it a rule in `src/admin/_help.php` and a text `ADMIN_HELP_…` in both `admin.po` files. Tour steps are listed in `adminTour()` in `src/admin/_layout.php`.
 
 ---
 

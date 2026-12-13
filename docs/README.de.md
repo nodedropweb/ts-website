@@ -24,7 +24,7 @@
 1. [Was ist ts-website?](#1-was-ist-ts-website)
    - 1.1 [Warum dieser Fork existiert](#11-warum-dieser-fork-existiert)
    - 1.2 [Vergleich mit dem Original](#12-vergleich-mit-dem-original)
-2. [Was du vor dem Start brauchst](#2-was-du-vor-dem-start-brauchst)
+2. [Systemvoraussetzungen](#2-systemvoraussetzungen)
 3. [Installation](#3-installation)
    - 3.1 [Dateien holen](#31-dateien-holen)
    - 3.2 [Den Web-Installer ausführen](#32-den-web-installer-ausführen)
@@ -160,23 +160,59 @@ Verglichen mit dem Branch `2.0` von [Wruczek/ts-website](https://github.com/Wruc
 
 ---
 
-## 2. Was du vor dem Start brauchst
+## 2. Systemvoraussetzungen
 
-Bevor du ts-website installierst, stelle sicher, dass Folgendes vorhanden ist. Falls du den Server nicht selbst verwaltest, frag deinen Hosting-Anbieter oder Server-Administrator.
+Prüfe das vor der Installation. Falls du den Server nicht selbst verwaltest, frag deinen Hosting-Anbieter.
 
-| Anforderung | Details |
+### Server
+
+| Komponente | Voraussetzung | Getestet mit |
+|---|---|---|
+| **Betriebssystem** | Linux mit Shell-Zugang (SSH) | |
+| **Webserver** | Apache 2.4 oder neuer mit `mod_rewrite`; die `.htaccess`-Dateien müssen erlaubt sein (`AllowOverride All`) | Apache 2.4 |
+| **PHP** | 8.4 oder neuer | PHP 8.4 |
+| **Datenbank** | MariaDB 10.5+ oder MySQL 8.0+ | MariaDB 10.11 |
+| **Werkzeuge** | Git und Composer | |
+| **Speicherplatz** | Etwa 30 MB für die Software, dazu deine Bilder. Mit 84 Spielen samt Bildern braucht diese Installation etwa 370 MB. | |
+
+### PHP-Erweiterungen
+
+| Erweiterung | Wofür |
 |---|---|
-| **Webserver** | Apache 2.4 oder neuer, mit aktiviertem `mod_rewrite` |
-| **PHP** | Version 8.4 oder neuer |
-| **PHP-Erweiterungen** | `pdo_mysql`, `mysqli`, `mbstring`, `json`, `ctype`, `tokenizer`, `curl` |
-| **Datenbank** | MariaDB 10.5+ oder MySQL 8.0+ |
-| **Composer** | PHP-Paketverwaltung (zum Installieren der Abhängigkeiten) |
-| **TeamSpeak-3-Server** | Version 3.10.0 oder neuer, mit ServerQuery-Zugang |
-| **TeamSpeak-ServerQuery-Login** | Einen Query-Benutzernamen und ein Passwort mit mindestens Leserechten |
-| **SSH- oder Terminalzugang** | Wird für Composer und das Werkzeug `tsw.phar` benötigt |
+| `pdo_mysql`, `mysqli` | Datenbank und Installer |
+| `mbstring`, `json`, `ctype`, `tokenizer` | Grundfunktionen und Vorlagen |
+| `curl` | Wird vom Installer geprüft |
+| `gd` mit JPEG, PNG, WebP und FreeType | Bild-Uploads, Kanal-Banner, Avatare |
+| `fileinfo` | Prüfung hochgeladener Dateien |
+| `phar` (Kommandozeile) | Das Werkzeug `tsw.phar` |
 
-**Was ist ServerQuery?**  
-TeamSpeak 3 verfügt über eine eingebaute Fernverwaltungsschnittstelle namens „ServerQuery". Sie erlaubt externen Programmen (wie ts-website), Informationen vom Server abzufragen und Befehle zu senden. Die ServerQuery-Zugangsdaten werden in der TeamSpeak-Server-Konfiguration oder über die TS3-Verwaltungswerkzeuge festgelegt.
+> Der Installer prüft `gd` und `fileinfo` nicht. Ohne sie läuft die Installation durch, aber das Hochladen von Bildern schlägt fehl.
+
+Unter Debian oder Ubuntu (wenn deine Version PHP 8.4 mitbringt):
+
+```bash
+sudo apt install apache2 mariadb-server php libapache2-mod-php php-mysql php-mbstring php-curl php-gd git composer
+```
+
+So siehst du, was dein PHP kann:
+
+```bash
+php -v && php -m
+```
+
+### TeamSpeak
+
+| Komponente | Voraussetzung |
+|---|---|
+| **TeamSpeak-3-Server** | 3.10.0 oder neuer (getestet mit 3.13.9) |
+| **ServerQuery** | Vom Webserver aus erreichbar, meist Port 10011 |
+| **Query-Login** | Ein eigener Zugang für die Website, nicht `serveradmin`. Kanäle und Banner anlegen braucht das Recht, Kanäle zu erstellen und zu ändern. |
+
+**Was ist ServerQuery?** Die Fernverwaltungsschnittstelle von TeamSpeak. Darüber liest die Website Daten vom Server und sendet Befehle.
+
+### Für Besucher
+
+Ein aktueller Webbrowser; auch auf dem Handy. Zum Anmelden und Mitreden braucht es einen TeamSpeak-Client.
 
 ---
 
@@ -453,187 +489,259 @@ Der Menüpunkt erscheint, sobald eine davon dort liegt. Der Ordner gehört nicht
 
 ## 5. Das Admin-Panel
 
+Alles auf deiner Website stellst du im Browser ein: Inhalte, Spiele, Gruppen, Design und die TeamSpeak-Verbindung.
+
+| Du willst … | Siehe |
+|---|---|
+| News, FAQ oder Regeln schreiben | [5.2](#52-news), [5.3](#53-faq-verwalten), [5.4](#54-regeleditor) |
+| deine Spiele zeigen | [5.12](#512-spiele-verwalten) |
+| Mitglieder ihre Gruppen wählen lassen | [5.5](#55-gruppen-assigner-konfigurieren) |
+| Einstellungen ändern | [5.7](#57-website-konfiguration) |
+| das Aussehen ändern | [5.8](#58-theme-hintergrundbilder), [5.10](#510-favicon--site-icon-verwaltung), [5.11](#511-seo--social-media-einstellungen) |
+| anderen Zugriff geben | [5.13](#513-rollen-und-zugriff) |
+
 ### 5.1 Zugang zum Admin-Panel
 
 Melde dich auf der Website an und klicke auf **Admin**, oder öffne `http://deine-domain.de/admin/`. Du brauchst eine Rolle (siehe [Abschnitt 5.13](#513-rollen-und-zugriff)). Eine „403 Forbidden“-Seite heißt: Du bist nicht angemeldet, oder dein TeamSpeak-Account hat keine Rolle oder nicht die für diese Seite nötige.
+
+Die Übersicht zeigt, wie viele Spiele, News und FAQ-Einträge es gibt, jeweils mit Knopf zum Verwalten; Admins sehen dort auch die Konfiguration.
+
+![Admin-Übersicht](screenshots/admin-dashboard-de.jpg)
+
+Die Leiste oben führt in jeden Bereich. Dort sind auch die **Sprachwahl** des Admin-Bereichs, der Knopf **Tour** (siehe [Abschnitt 5.14](#514-geführte-tour-und-hilfetexte)) und **Zur Website**.
 
 ---
 
 ### 5.2 News
 
-Der Bereich **News** ermöglicht es dir, Ankündigungen und Updates für deine Community zu veröffentlichen.
+Ankündigungen für die Startseite. Die Liste zeigt ID, Titel, Erstellungs- und Änderungsdatum; der Stift bearbeitet einen Artikel, der rote Papierkorb löscht ihn nach einer Rückfrage.
 
-**Einen neuen News-Beitrag erstellen:**
+![Liste der News](screenshots/admin-news-de.jpg)
 
-1. Klicke im Admin-Panel auf **News**
-2. Klicke auf **Neuer Beitrag** (oder die entsprechende Schaltfläche)
-3. Gib einen **Titel** und den **Inhalt** deines Beitrags ein
-4. Klicke auf **Speichern**
+**Neuer Artikel:** auf **Neuer Artikel** klicken, **Titel** und **Inhalt** ausfüllen (beides Pflicht) und **Speichern**. Er steht sofort auf der Startseite.
 
-Der Beitrag erscheint sofort auf der Startseite der Website.
+![Formular für einen neuen Artikel](screenshots/admin-news-edit-de.jpg)
 
-**Einen Beitrag bearbeiten oder löschen:**
+#### Der Texteditor
 
-Klicke auf das Bearbeitungs-Symbol (Stift) oder das Lösch-Symbol (Mülleimer) neben einem vorhandenen Beitrag in der Liste.
+News, FAQ, Regeln, Impressum und Spielbeschreibungen nutzen denselben Editor:
 
-News-Beiträge nutzen einen modernen Rich-Text-Editor (Lexical) mit Textformatierung, Bild-Uploads, YouTube/Vimeo-Einbettungen (inkl. privatsphäre-freundlichen Thumbnails) sowie einem HTML-Quellcode-Modus (CodeMirror).
+| Knöpfe | Wirkung |
+|---|---|
+| Pfeile | Rückgängig und wiederholen |
+| **F** *K* U S `</>` | Fett, kursiv, unterstrichen, durchgestrichen, Code |
+| H1 H2 H3 | Überschriften |
+| Listen | Aufzählung oder nummerierte Liste |
+| Kette | Markierung zum Link machen; leere Adresse entfernt ihn |
+| Bild | Bild hochladen und einfügen |
+| Video | YouTube- oder Vimeo-Video einbetten, mit datenschutzfreundlichem Vorschaubild |
+| `</>` (rechts) | HTML-Quelltext bearbeiten |
+| Roter Papierkorb | **Vorsicht:** löscht *alle* hochgeladenen Bilder auf dem Server, auch Titelbilder von Spielen. Nur für Admins. |
 
 ---
 
 ### 5.3 FAQ verwalten
 
-Der Bereich **FAQ** ermöglicht die Verwaltung einer Liste häufig gestellter Fragen, die auf der öffentlichen FAQ-Seite erscheinen.
-Dort findest du auch allgemeine FAQ-Einstellungen wie die Kontakt-URL.
+Fragen und Antworten für die öffentliche FAQ-Seite, sortiert in der Reihenfolge, in der sie angelegt wurden.
 
-**Einen neuen FAQ-Eintrag hinzufügen:**
+![Liste der FAQ-Einträge mit Kontakt-Link](screenshots/admin-faq-de.jpg)
 
-1. Klicke in der Admin-Navigation auf **FAQ**
-2. Klicke auf **Frage hinzufügen**
-3. Gib die **Frage** und die **Antwort** ein
-4. Klicke auf **Speichern**
+- **Neuer FAQ-Eintrag:** **Frage** und **Antwort** ausfüllen, dann **Speichern**
+- **Stift / roter Papierkorb:** Eintrag bearbeiten oder löschen
+- **FAQ-Einstellungen:** `faq_contact_url` ist das Ziel des Kontakt-Links auf der FAQ-Seite, eine Webadresse oder `mailto:`
 
-**Fragen neu anordnen:** Ziehe die Einträge per Drag-and-Drop in der Liste (falls unterstützt), oder bearbeite deren Reihenfolgennummern.
-
-**Bearbeiten oder löschen:** Klicke auf die entsprechenden Symbole neben jedem Eintrag.
+![Formular für einen neuen FAQ-Eintrag](screenshots/admin-faq-edit-de.jpg)
 
 ---
 
 ### 5.4 Regeleditor
 
-Der **Regeleditor** ermöglicht es dir, die Regeln deiner Community zu schreiben und zu aktualisieren. Die Regeln werden öffentlich auf der Regelseite angezeigt.
+Ein Text für die öffentliche Regelseite. Im [Editor](#der-texteditor) schreiben und auf **Speichern** klicken; die Änderung gilt sofort.
 
-Der Editor unterstützt grundlegende Textformatierung. Schreibe deine Regeln in das Textfeld und klicke auf **Speichern**. Die Änderung tritt sofort in Kraft.
+![Regeleditor](screenshots/admin-rules-de.jpg)
 
 ---
 
 ### 5.5 Gruppen-Assigner konfigurieren
 
-Der Admin-Bereich **Gruppen-Assigner** ermöglicht es dir zu steuern, welche TeamSpeak-Servergruppen sich Community-Mitglieder selbst zuweisen können.
+Auf der Assigner-Seite geben sich Mitglieder selbst Servergruppen. Du bestimmst, welche, sortiert in Kategorien wie „Land“ oder „Spiel“.
 
-**Eine Gruppe für die Selbstzuweisung aktivieren:**
+![Assigner-Konfiguration](screenshots/admin-assigner-de.jpg)
 
-1. Klicke in der Admin-Navigation auf **Assigner**
-2. Du siehst eine Liste aller Servergruppen von deinem TeamSpeak-Server
-3. Aktiviere oder deaktiviere den Schalter neben einer Gruppe, um sie im öffentlichen Gruppen-Assigner verfügbar zu machen (oder nicht)
+**Allgemeine Einstellungen**
 
-Nur Gruppen, die du ausdrücklich aktivierst, sind für Nutzer auf der Assigner-Seite sichtbar. Gruppen, die du nicht aktivierst (einschließlich Admin-Gruppen), werden dort niemals angezeigt.
+| Einstellung | Bedeutung |
+|---|---|
+| **Cooldown (Sekunden)** | Wartezeit, bis ein Mitglied seine Gruppen wieder ändern darf; 0 = keine |
+| **Erforderliche Servergruppen** | Nur Mitglieder dieser Gruppen dürfen den Assigner nutzen; nichts angehakt = alle |
 
-**Anwendungsbeispiele:**
+**Kategorien:** auf **Kategorie hinzufügen** klicken und festlegen:
 
-- Eine Gruppe „Spiel: Minecraft", der Spieler sich selbst hinzufügen können
-- Eine Gruppe „Benachrichtigungen: Events" als Opt-in für Veranstaltungsankündigungen
-- Eine Gruppe „Sprache: Deutsch" zur Selbstsortierung
+- **Name** der Kategorie
+- **Maximale Auswahl**: wie viele ihrer Gruppen ein Mitglied haben darf (1 bis 50)
+- **Icon** aus einer Liste
+- **Servergruppen der Kategorie**: nur angehakte Gruppen werden angeboten
+
+Die Pfeile verschieben eine Kategorie, der Papierkorb entfernt sie. Gespeichert wird erst mit **Speichern**.
+
+> Nimm niemals Admin- oder Moderatorgruppen in eine Kategorie auf.
 
 ---
 
 ### 5.6 Impressum / Rechtliche Hinweise
 
-In vielen Ländern (insbesondere in der EU) sind Websites gesetzlich dazu verpflichtet, ein Impressum mit Kontaktinformationen anzuzeigen. Der Bereich **Impressum** ermöglicht die Verwaltung dieser Informationen.
+Viele Länder verlangen ein Impressum. Öffne **Konfiguration → Impressum bearbeiten**.
 
-**Das Impressum konfigurieren:**
+![Impressum-Einstellungen (Beispieldaten)](screenshots/admin-imprint-de.jpg)
 
-1. Klicke auf den entsprechenden Link im Admin-Panel
-2. Navigiere zu **Impressum bearbeiten**
-3. **Impressum aktivieren:** Schalte dies ein, wenn du ein rechtliches Impressum anzeigen musst
-4. **Impressum-URL:** Gib die Webadresse deiner vollständigen Impressumsseite ein (das kann eine externe Seite sein, z. B. auf deiner persönlichen Website)
-5. **Impressum-Inhalt:** Gib den Text ein, der angezeigt werden soll (wenn das Impressum direkt eingebettet statt als Link angezeigt wird)
-6. Klicke auf **Speichern**
+| Einstellung | Bedeutung |
+|---|---|
+| **Impressum aktiv** | Zeigt den Link zum Impressum in der Fußzeile |
+| **URL** | `imprint.php` öffnet die eingebaute Seite; eine externe Adresse geht auch |
+| **Inhalt** | Text der eingebauten Seite |
 
-Wenn das Impressum aktiviert ist, erscheint im Footer der Website ein Link mit der Bezeichnung **„Impressum"** (oder die übersetzte Entsprechung in der Sprache des Besuchers).
+Die Adresse im Bild ist ein Beispiel.
 
 ---
 
 ### 5.7 Website-Konfiguration
 
-Der Bereich **Konfiguration** enthält allgemeine Einstellungen für deine Website.
+**Konfiguration** führt zu allen Einstellungsseiten. Einstellungen ohne eigene Seite stehen dort mit ihrem Rohwert; **Alle Einstellungen speichern** übernimmt sie.
 
-Häufige Einstellungen:
+![Übersicht der Konfiguration](screenshots/admin-config-de.jpg)
 
-| Einstellung | Beschreibung |
+#### Allgemeine Einstellungen
+
+![Allgemeine Einstellungen](screenshots/admin-general-de.jpg)
+
+| Einstellung | Bedeutung |
 |---|---|
-| **Website-Titel** | Der Name, der im Browser-Tab und im Seitentitel angezeigt wird |
-| **Navigations-Markenname** | Der Name oben links in der Navigationsleiste |
-| **TeamSpeak-Server-Adresse** | Die Adresse, die Spieler zum Verbinden nutzen (wird auf der Viewer-Seite angezeigt) |
-| **News aktiviert** | News-Bereich ein- oder ausblenden |
-| **Bans aktiviert** | Öffentliche Banliste ein- oder ausblenden |
-| **Assigner aktiviert** | Gruppen-Assigner ein- oder ausblenden |
+| **TS-Servername (Anzeige)** | Erscheint statt der IP-Adresse in Seitenleiste und Login-Dialog, auch in Browser-Tab und Fußzeile |
+| **Website-Titel (Navbar)** | Schriftzug oben links in der Navigation |
+| **Basis-URL** | Vollständige Adresse der Website, z. B. `https://example.com` |
+| **Login: Client anstupsen** | Stupst den TeamSpeak-Client beim Login-Versuch an |
+| **Zeitzone** | PHP-Zeitzone, z. B. `Europe/Berlin` |
+| **Cloudflare aktiv** | Nur, wenn die Website hinter Cloudflare läuft |
+| **FAQ-Kontaktlink** | Derselbe Wert wie in den FAQ-Einstellungen |
 
-Nach dem Ändern einer Einstellung auf **Speichern** klicken. Die meisten Änderungen wirken sofort; falls sich etwas nicht aktualisiert, versuche den Cache zu leeren mit `php tsw.phar cache:clear`.
+Auf der Seite liegen außerdem die [Icon-Synchronisation](#59-manuelle-teamspeak-icon-synchronisation) sowie [Favicon und Site-Icon](#510-favicon--site-icon-verwaltung).
+
+#### Admin-Status-Widget
+
+Ein Kasten auf der Website, der zeigt, wer aus deinem Team online ist.
+
+![Einstellungen des Admin-Status-Widgets](screenshots/admin-adminstatus-de.jpg)
+
+| Einstellung | Bedeutung |
+|---|---|
+| **Widget aktiviert** | Zeigt den Kasten |
+| **Offline-Nutzer ausblenden** | Listet nur, wer online ist |
+| **Offline standardmäßig eingeklappt** | Offline-Einträge erscheinen erst nach einem Klick |
+| **Anzeigemodus** | Gruppiert, gruppiert ohne leere Gruppen, Liste, oder Liste mit Online-Nutzern zuerst |
+| **Anzuzeigende Servergruppen** | Wessen Mitglieder erscheinen |
+| **Ignorierte Nutzer** | Angehakte Personen fehlen im Kasten. Erst die Gruppen speichern, dann füllt sich die Liste. |
+
+#### Cache-Zeiten
+
+Wie lange Daten vom TeamSpeak-Server wiederverwendet werden, in Sekunden. Kleine Werte sind aktueller, belasten den Server aber stärker.
+
+![Cache-Zeiten](screenshots/admin-cache-de.jpg)
+
+Je einen Wert gibt es für Server-Info, Client-Liste, Channel-Liste, Servergruppen, Channel-Gruppen, Ban-Liste, Admin-Status, Server-Icons, Sprachen und Login-Codes.
+
+#### Online-Rekord
+
+Die höchste Zahl gleichzeitig verbundener Spieler mit Datum und Uhrzeit. Er wird automatisch fortgeschrieben; hier kannst du ihn korrigieren oder zurücksetzen.
+
+![Online-Rekord](screenshots/admin-onlinerecord-de.jpg)
+
+#### Channel-Viewer
+
+Angehakte Channels fehlen im öffentlichen Channel-Baum. Der Haken im Tabellenkopf wählt alle auf einmal. Channels mit Passwort sind ohnehin ausgeblendet.
+
+![Versteckte Channels des Viewers](screenshots/admin-viewer-de.jpg)
+
+#### TeamSpeak-Verbindung
+
+Vorher ist eine Warnung zu bestätigen: Falsche Werte trennen die Website vom Server.
+
+![Einstellungen der TeamSpeak-Verbindung (Beispieldaten)](screenshots/admin-query-de.jpg)
+
+| Einstellung | Bedeutung |
+|---|---|
+| **Serveradresse** | IP oder Hostname des TeamSpeak-Servers |
+| **ServerQuery-Port** | Meist 10011 |
+| **ServerQuery-Benutzername / -Passwort** | Query-Konto der Website |
+| **Anzeigename im Query** | Name, unter dem sich die Website verbindet |
+| **Öffentliche Server-IP** | Adresse für die Verbinden-Links |
+| **TeamSpeak-Voice-Port** | Meist 9987 |
 
 ---
 
 ### 5.8 Theme-Hintergrundbilder
 
-Die vier **Acrylic**-Themes unterstützen jeweils ein eigenes Hintergrundbild, das das Standard-Picsum-Foto ersetzt. Die Verwaltung erfolgt im Bereich **Themes** des Admin-Panels.
+Unter **Themes** bekommt jedes Design ein eigenes Hintergrundbild: Neon, Glass, Dark, Light und die vier Acrylic-Varianten.
 
-**So lädst du ein eigenes Hintergrundbild hoch:**
+![Theme-Hintergründe](screenshots/admin-themes-de.jpg)
 
-1. Öffne das Admin-Panel und klicke auf **Themes** in der Navigationsleiste
-2. Du siehst vier Karten — eine für jede Acrylic-Theme-Variante
-3. Jede Karte zeigt das aktuelle Hintergrundbild (oder einen Platzhalter, wenn noch keines hochgeladen wurde)
-4. Klicke auf **Durchsuchen** (bzw. **Choose image…**) auf der Karte des gewünschten Themes
-5. Wähle eine JPEG-, PNG- oder WebP-Datei von deinem Computer aus (maximal 8 MB)
-6. Klicke auf **Upload**
-7. Das Bild wird automatisch auf maximal 1920 Pixel Breite skaliert und als JPEG auf dem Server gespeichert
-8. Die Seite lädt neu und zeigt eine Vorschau des hochgeladenen Bildes
+1. Auf der Karte des Themes eine JPEG-, PNG- oder WebP-Datei wählen (höchstens 8 MB)
+2. Auf **Hochladen** klicken. Das Bild wird auf 1920 px Breite skaliert.
 
-**Badge-Anzeigen:**
-
-- **Custom image** (grün) — für dieses Theme wurde ein eigenes Bild hochgeladen
-- **Picsum fallback** (grau) — kein eigenes Bild vorhanden; das Theme verwendet ein zufälliges Picsum-Foto
-
-**So entfernst du ein eigenes Bild:**
-
-Klicke auf den **Remove**-Button (rot, Papierkorb-Symbol) auf der Theme-Karte. Das Theme kehrt sofort zum Picsum-Fallback zurück.
-
-> **Hinweis:** Änderungen an Hintergrundbildern wirken sofort für alle Besucher — es muss kein Cache geleert werden.
+Das Etikett auf jeder Karte zeigt den Stand: eigenes Bild, Picsum-Ersatz (ein zufälliges Picsum-Foto) oder nur eigenes Bild (Neon und Dark haben ohne dein Bild einen einfarbigen Hintergrund). **Entfernen** stellt den Standard wieder her. Änderungen gelten sofort.
 
 ---
 
 ### 5.9 Manuelle TeamSpeak-Icon-Synchronisation
 
-Wenn du Icons auf deinem TeamSpeak-Server hinzufügst oder änderst (z. B. für neue Servergruppen), zeigt die Website aufgrund des Cachings unter Umständen noch die alten oder gar keine Icons an. Du kannst eine Synchronisation manuell erzwingen, um den lokalen Icon-Cache zu aktualisieren:
-
-1. Navigiere im Admin-Bereich zu **Konfiguration -> Allgemeine Einstellungen**
-2. Scrolle nach unten zum Bereich **TeamSpeak Channel- & Gruppen-Icons**
-3. Klicke auf die Schaltfläche **Icons vom Server synchronisieren**
-
-Die Website lädt sofort alle fehlenden oder aktualisierten Icons vom TeamSpeak-Server herunter. Nach Abschluss des Vorgangs erscheint eine Erfolgsmeldung.
+Neue Icons auf dem TeamSpeak-Server erscheinen manchmal verzögert. Sofort laden: **Konfiguration → Allgemeine Einstellungen**, Bereich **TeamSpeak Channel- & Gruppen-Icons**, Knopf **Icons vom Server synchronisieren**.
 
 ---
 
 ### 5.10 Favicon & Site-Icon Verwaltung
 
-Du kannst die Icons anpassen, die im Browser-Tab und auf mobilen Startbildschirmen angezeigt werden:
+Auf derselben Seite unter **Favicon & Site-Icon**:
 
-1. Navigiere im Admin-Bereich zu **Konfiguration -> Allgemeine Einstellungen**
-2. Scrolle zum Bereich **Favicon & Site-Icon**
-3. **Favicon**: Lade ein Bild hoch (PNG, JPEG, WebP oder ICO). Das System generiert automatisch die erforderlichen Größen 16x16 und 32x32.
-4. **Site-Icon**: Lade ein größeres Logo hoch (Apple Touch Icon). Dieses Icon wird auch als **Hauptlogo in der Navigationsleiste** verwendet.
-5. Nutze die Schaltfläche **Löschen** neben jedem Icon, um jederzeit zu den Standard-TeamSpeak-Icons zurückzukehren.
+- **Favicon:** PNG, JPEG, WebP oder ICO; die Größen 16×16 und 32×32 werden erzeugt
+- **Site-Icon:** größeres Logo für den Startbildschirm (Apple Touch Icon), zugleich Logo in der Navigationsleiste
+- **Löschen** stellt das Standard-Icon wieder her
 
 ---
 
 ### 5.11 SEO & Social Media Einstellungen
 
-Um zu verbessern, wie deine Website in Suchmaschinen und beim Teilen auf Plattformen wie Discord oder Facebook erscheint:
+**Konfiguration → SEO & Social Media** legt fest, wie die Website in Suchmaschinen und beim Teilen aussieht.
 
-1. Navigiere im Admin-Bereich zu **Konfiguration -> SEO & Social Media**
-2. **Meta-Beschreibung**: Gib eine prägnante Zusammenfassung deiner Community ein (empfohlen: 150-160 Zeichen). Dieser Text wird von Suchmaschinen verwendet.
-3. **Social-Media-Titel (OG:Title)**: Lege einen speziellen Titel für Social-Media-Freigaben fest. Wenn das Feld leer bleibt, wird der Standard-Websitename verwendet.
-4. **Vorschaubild (OG:Image)**: Lade ein hochwertiges Vorschaubild hoch. Das System wird es **automatisch auf das optimale Format von 1200x630 Pixeln zuschneiden und skalieren**.
+![SEO- und Social-Media-Einstellungen](screenshots/admin-seo-de.jpg)
 
-Die Änderungen treten sofort in Kraft. Du kannst das Erscheinungsbild mit Tools wie dem Facebook Sharing Debugger überprüfen.
+| Einstellung | Bedeutung |
+|---|---|
+| **Vorschaubild (OG:Image)** | Bild beim Teilen, auf 1200×630 px zugeschnitten; **Löschen** entfernt es |
+| **Social-Media Titel (OG:Title)** | Titel beim Teilen; leer = Website-Titel |
+| **Meta-Beschreibung** | Kurzer Text für Suchmaschinen, etwa 150–160 Zeichen |
 
 ---
 
 ### 5.12 Spiele verwalten
 
-Klicke im Admin-Panel auf **Spiele**. Ein Spiel hat Name, Genre, Gruppengröße, Kurztext, Beschreibung, Titelbild, Farbe, Icon, Website und Reihenfolge. **Auf der Website anzeigen** blendet ein Spiel aus, ohne es zu löschen. Die Reihenfolge gilt für die Seite „Spiele“.
+Klicke auf **Spiele**. Die Liste zeigt Reihenfolge, Name und Genre; ausgeblendete Spiele sind markiert. Der Stift bearbeitet ein Spiel, der rote Papierkorb löscht es samt Screenshots. Sein TeamSpeak-Kanal bleibt.
 
-**Texte in mehreren Sprachen:** Öffne ein gespeichertes Spiel und wähle unter **Übersetzungen** eine Sprache. Übersetzen kannst du Genre, Gruppengröße, Kurztext und Beschreibung; der Name bleibt. Wer die Originalsprache nutzt, sieht dein Original, alle anderen ihre Sprache, sonst Englisch, sonst das Original. Die Originalsprache ist standardmäßig Deutsch; ändern kannst du das mit `php tsw.phar config:set content_language en`.
+![Spieleliste](screenshots/admin-games-de.jpg)
 
-Unter **TeamSpeak-Kanäle** legst du fest, wann das Cover „Wird gerade gespielt“ zeigt. Unterkanäle zählen mit, und Kanäle, die wie das Spiel heißen, zählen automatisch. Ein Eintrag, etwa „Just Chatting“, kann alle Kanäle ohne eigenes Spiel auffangen; Ausnahmen wie AFK-Kanäle lassen sich dort ausnehmen.
+Ein Spiel hat Name (Pflicht), Genre, Gruppengröße, Kurztext, Beschreibung, Titelbild, Farbe, Symbol (Font Awesome 5), Website und Reihenfolge. Kleinere Zahlen stehen weiter vorn. Ohne den Haken **Auf der Website anzeigen** ist das Spiel ausgeblendet, aber nicht gelöscht.
+
+![Formular für ein neues Spiel mit Hilfetext](screenshots/admin-game-form-de.jpg)
+
+**TeamSpeak-Kanäle:** Hier legst du fest, wann das Cover „Wird gerade gespielt“ zeigt. Unterkanäle zählen mit, und Kanäle, die wie das Spiel heißen, zählen automatisch. Ein Eintrag, etwa „Just Chatting“, kann alle Kanäle ohne eigenes Spiel auffangen; Ausnahmen wie AFK-Kanäle lassen sich dort ausnehmen.
+
+Mit dem Haken **TeamSpeak-Kanal mit Banner anlegen** (bei neuen Spielen gesetzt) entsteht beim Speichern eines Spiels ohne Kanal auch ein Kanal samt Banner (siehe [Abschnitt 4.11](#411-banner-im-teamspeak-client)).
+
+**Screenshots:** Ein gespeichertes Spiel nimmt mehrere Bilder auf einmal an; jedes hat einen eigenen Löschknopf.
+
+![Screenshots eines Spiels](screenshots/admin-game-media-de.jpg)
+
+**Texte in mehreren Sprachen:** Öffne ein gespeichertes Spiel und wähle unter **Übersetzungen** eine Sprache; grün heißt: schon vorhanden. Übersetzen kannst du Genre, Gruppengröße, Kurztext und Beschreibung; der Name bleibt. Unter jedem Feld steht das Original. Wer die Originalsprache nutzt, sieht dein Original, alle anderen ihre Sprache, sonst Englisch, sonst das Original. Die Originalsprache ist standardmäßig Deutsch; ändern kannst du das mit `php tsw.phar config:set content_language en`.
+
+![Übersetzung eines Spiels ins Englische](screenshots/admin-game-translate-de.jpg)
 
 ---
 
@@ -644,17 +752,26 @@ Unter **TeamSpeak-Kanäle** legst du fest, wann das Cover „Wird gerade gespiel
 | **Admin** | Alles, auch Einstellungen und Rollen |
 | **Redakteur** | News, FAQ und Spiele |
 
-Vergeben wird eine Rolle unter **Konfiguration → Rollen und Zugriff verwalten**, an einzelne Personen oder an eine TeamSpeak-Servergruppe. Die Standard-Gastgruppe steht nicht zur Wahl, und den eigenen Admin-Zugriff kannst du dir nicht entziehen.
+Vergeben wird eine Rolle unter **Konfiguration → Rollen und Zugriff verwalten**:
+
+- **An eine Person:** Client-Datenbank-ID eintragen oder jemanden wählen, der online ist, Rolle wählen, **Hinzufügen**. Der Papierkorb nimmt den Zugriff wieder weg.
+- **An eine TeamSpeak-Servergruppe:** die Gruppe unter Admin oder Redakteur anhaken.
+
+Die Standard-Gastgruppe steht nicht zur Wahl, und den eigenen Admin-Zugriff kannst du dir nicht entziehen.
+
+![Rollen und Zugriff (Beispielnamen)](screenshots/admin-roles-de.jpg)
 
 > **Gib die Redakteur-Rolle nur an Vertrauenspersonen.** Texte in News, FAQ und Spielen werden mit HTML ungefiltert ausgegeben; ein Redakteur könnte also ein Skript einbauen, das in der Sitzung eines Admins läuft.
+
+---
 
 ### 5.14 Geführte Tour und Hilfetexte
 
 Die Admin-Übersicht startet beim ersten Besuch eine kurze Tour; der Knopf **Tour** wiederholt sie. Spieleliste und Spieleformular haben eigene Touren. Außerdem zeigt jeder Knopf und jede Option beim Überfahren oder bei Tastaturfokus einen Hilfetext. Beides gibt es auf Deutsch und Englisch.
 
-Ein neues Bedienelement braucht eine Regel in `src/admin/_help.php` und einen Text `ADMIN_HELP_…` in beiden `admin.po`-Dateien. Die Schritte der Tour stehen in `adminTour()` in `src/admin/_layout.php`.
+![Geführte Tour auf der Übersicht](screenshots/admin-tour-de.jpg)
 
-**Vorsicht:** Der rote Papierkorb in der Werkzeugleiste des Texteditors löscht *alle* hochgeladenen Bilder, auch Titelbilder von Spielen.
+Ein neues Bedienelement braucht eine Regel in `src/admin/_help.php` und einen Text `ADMIN_HELP_…` in beiden `admin.po`-Dateien. Die Schritte der Tour stehen in `adminTour()` in `src/admin/_layout.php`.
 
 ---
 
