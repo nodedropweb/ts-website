@@ -25,9 +25,11 @@
    - 1.1 [Why this fork exists](#11-why-this-fork-exists)
 2. [What You Need Before You Start](#2-what-you-need-before-you-start)
 3. [Installation](#3-installation)
-   - 3.1 [The tsw.phar Command-Line Tool](#31-the-tswphar-command-line-tool)
+   - 3.1 [Getting the files](#31-getting-the-files)
    - 3.2 [Running the Web Installer](#32-running-the-web-installer)
    - 3.3 [Setting Up Your First Admin Account](#33-setting-up-your-first-admin-account)
+   - 3.4 [The tsw.phar Command-Line Tool](#34-the-tswphar-command-line-tool)
+   - 3.5 [Updating](#35-updating)
 4. [The Website — What Visitors See](#4-the-website--what-visitors-see)
    - 4.1 [Server Viewer](#41-server-viewer)
    - 4.2 [Ban List](#42-ban-list)
@@ -38,6 +40,7 @@
    - 4.7 [Changing the Language](#47-changing-the-language)
    - 4.8 [Switching the Theme](#48-switching-the-theme)
    - 4.9 [Embedded Media & Privacy](#49-embedded-media--privacy)
+   - 4.10 [Games and "Now Playing"](#410-games-and-now-playing)
 5. [The Admin Panel](#5-the-admin-panel)
    - 5.1 [Accessing the Admin Panel](#51-accessing-the-admin-panel)
    - 5.2 [News](#52-news)
@@ -47,6 +50,11 @@
    - 5.6 [Imprint / Legal Notice](#56-imprint--legal-notice)
    - 5.7 [Website Configuration](#57-website-configuration)
    - 5.8 [Theme Background Images](#58-theme-background-images)
+   - 5.9 [Icon Synchronization](#59-manual-teamspeak-icon-synchronization)
+   - 5.10 [Favicon & Site Icon](#510-favicon--site-icon-management)
+   - 5.11 [SEO & Social Media](#511-seo--social-media-settings)
+   - 5.12 [Managing Games](#512-managing-games)
+   - 5.13 [Roles and Access](#513-roles-and-access)
 6. [Troubleshooting](#6-troubleshooting)
 7. [Security Notes](#7-security-notes)
 
@@ -73,7 +81,9 @@ The original ts-website by [Wruczek](https://github.com/Wruczek/ts-website) is a
 
 This fork ([nodedropweb/ts-website](https://github.com/nodedropweb)) changes that. It adds everything that was missing:
 
-- A **full admin panel** — manage News, FAQ, Rules, Imprint, Group Assigner, and website settings entirely through a web interface, with no database knowledge required
+- A **full admin panel** — manage News, FAQ, Games, Rules, Imprint, Group Assigner, and website settings entirely through a web interface, with no database knowledge required
+- **Roles** — admins and editors, for single people or TeamSpeak server groups
+- **Games pages** with a "Now Playing" badge taken from the TeamSpeak channels
 - A **command-line setup tool** (`tsw.phar`) — simplifies installation and maintenance without manual file editing
 - **PHP 8.4 compatibility** — the original codebase had accumulated PHP deprecations that caused errors on modern servers
 - **GDPR-compliant asset hosting** — all JavaScript and CSS libraries are served locally; no external CDN requests are made to third-party servers
@@ -104,13 +114,13 @@ Before installing ts-website, make sure the following are in place. If you are n
 | Requirement | Details |
 |---|---|
 | **Web server** | Apache 2.4 or newer, with `mod_rewrite` enabled |
-| **PHP** | Version 8.1 or newer (8.4 recommended) |
-| **PHP extensions** | `pdo`, `pdo_mysql`, `mbstring`, `json`, `curl`, `fileinfo` |
+| **PHP** | Version 8.4 or newer |
+| **PHP extensions** | `pdo_mysql`, `mysqli`, `mbstring`, `json`, `ctype`, `tokenizer`, `curl` |
 | **Database** | MariaDB 10.5+ or MySQL 8.0+ |
 | **Composer** | PHP package manager (for installing dependencies) |
 | **TeamSpeak 3 server** | Version 3.10.0 or newer, with ServerQuery access |
 | **TeamSpeak ServerQuery login** | A query username and password with at least read permissions |
-| **SSH or terminal access** | Required to run the `tsw.phar` setup tool |
+| **SSH or terminal access** | Required for Composer and the `tsw.phar` tool |
 
 **What is ServerQuery?**  
 TeamSpeak 3 has a built-in remote administration interface called "ServerQuery". It lets external programs (like ts-website) read information from and send commands to the server. You configure the ServerQuery credentials in your TeamSpeak server configuration or via the TS3 server admin tools.
@@ -119,139 +129,109 @@ TeamSpeak 3 has a built-in remote administration interface called "ServerQuery".
 
 ## 3. Installation
 
-### 3.1 The tsw.phar Command-Line Tool
+### 3.1 Getting the files
 
-`tsw.phar` is a small helper program that runs in your terminal (command line). It handles the technical steps of installation so you do not have to do them manually.
-
-**Basic usage:**
+The web root is the `src/` folder. Point your web server (the Apache `DocumentRoot`) there, never at the project folder: the project folder holds backups and the command-line tool.
 
 ```bash
-php tsw.phar <command>
+git clone https://github.com/nodedropweb/ts-website.git
 ```
-
-To see all available commands:
 
 ```bash
-php tsw.phar help
+cd ts-website/src && composer install --no-dev
 ```
 
-**Language options:**
+Composer downloads the libraries into `src/private/vendor`. If GitHub refuses the download because of its rate limit, give Composer a GitHub token once (`composer config -g github-oauth.github.com <token>`).
 
-By default, `tsw.phar` uses English. To switch to German for a single command:
+The web server user needs write access to `src/private`, `src/private/cache`, `src/uploads` and `src/img`.
 
-```bash
-php tsw.phar help --lang=de
-```
-
-To make German permanent for your terminal session:
-
-```bash
-export TSW_LANG=de
-```
-
-To make it permanent across all future sessions, add that line to your `~/.bashrc` file.
-
-**Available commands:**
-
-| Command | What it does |
-|---|---|
-| `help` | Shows the list of all commands with a short description |
-| `install` | Runs the full installation: downloads Composer packages and sets up required folders and permissions |
-| `update` | Updates the software to the latest version after you download a new release archive |
-| `clear-cache` | Clears all cached pages and data — use this whenever something looks outdated or after a config change |
-| `check` | Checks whether your server meets all software requirements (PHP version, extensions, etc.) |
-| `version` | Shows the currently installed version number |
-
-**Getting help for a specific command:**
-
-Every command accepts `--help` to show detailed usage:
-
-```bash
-php tsw.phar install --help
-```
-
-**Example — full installation:**
-
-```bash
-cd /var/www/ts-website
-php tsw.phar install
-```
-
-Follow the prompts. The tool will guide you through each step.
-
-**When to use which command:**
-
-- **First-time setup:** run `check` first, then `install`
-- **After pulling a software update:** run `update` to apply database migrations and refresh dependencies
-- **Something looks wrong on the website:** try `clear-cache` — this fixes most display issues without restarting anything
-- **Not sure what version you have:** run `version`
+Then create an **empty database** with its own database user.
 
 ---
 
 ### 3.2 Running the Web Installer
 
-After running `php tsw.phar install`, open your browser and go to:
+Open `http://your-domain.com/installer/` in your browser. The installer has five steps:
 
-```
-http://your-domain.com/installer/
-```
+1. **Check** — PHP 8.4 or newer, the needed extensions and write access
+2. **Database** — server, port, database name, user, password and table prefix. Existing tables are never overwritten: choose another prefix or tick "Keep and reuse existing tables".
+3. **TeamSpeak** — address, query port, query login, voice port, public address and the nickname of the website. The connection is tested. Use a query login of its own, not `serveradmin`.
+4. **Website** — name, address, time zone and whether to add the example games
+5. **Done** — shows your one-time code and explains the next steps: admin login, roles, games, news, FAQ and legal pages
 
-(Replace `your-domain.com` with the actual address of your server.)
+When it has finished, the installer locks itself with `private/INSTALLER_LOCK`.
 
-The installer walks you through **7 steps**:
-
-1. **Welcome** — Introduction and language selection. You can change the installer language using the dropdown in the top-right corner.
-
-2. **Requirements** — The installer checks whether your server has everything it needs (PHP version, extensions, database access). Green checkmarks mean everything is fine. Red errors must be fixed before continuing.
-
-3. **Database** — Enter your database connection details:
-   - **Host**: Usually `127.0.0.1` or `localhost`
-   - **Database name**: The name of the database you created for ts-website
-   - **Username** and **Password**: The database user credentials
-   
-   The installer will create all the necessary tables automatically.
-
-4. **TeamSpeak** — Enter your TeamSpeak server connection details:
-   - **Host**: The IP address or domain of your TeamSpeak server
-   - **ServerQuery port**: Usually `10011`
-   - **ServerQuery username and password**: The query login credentials
-   - **Virtual server port**: Usually `9987` (the port players connect to)
-   
-5. **Security** — Choose a secure admin password for the web interface (if applicable) and configure any security-related settings.
-
-6. **Configuration** — Set basic site options like the website title and the brand name shown in the navigation bar.
-
-7. **Done** — Installation is complete. The installer locks itself so it cannot be run again. Your website is now live.
-
-> **Important:** Once the installer is done, it creates a file called `private/INSTALLER_LOCK`. This prevents anyone from running the installer again. Do not delete this file. If you ever need to reinstall, you will need to delete it manually — but be aware that reinstalling will overwrite your existing configuration.
+> **Note:** TeamSpeak bans an address for a few minutes after failed query logins. If the test fails repeatedly, check the password before trying again.
 
 ---
 
 ### 3.3 Setting Up Your First Admin Account
 
-After the installer finishes, you need to tell the website who the administrator is. This is done through a one-time setup page:
+1. Connect to your TeamSpeak server, so you show up in the list of people online.
+2. Open `http://your-domain.com/admin/setup.php`, enter the one-time code from the end of the installer and pick yourself.
+3. Click **Login** on the website. The confirmation code arrives in TeamSpeak. The **Admin** button then leads to the admin panel.
 
+Without the code nobody can register as the first admin. If you lost it, create a new one:
+
+```bash
+php tsw.phar setup:token
 ```
-http://your-domain.com/admin/setup.php
+
+After the first admin exists, `setup.php` stays locked. Further people get access in the admin panel (see [Section 5.13](#513-roles-and-access)) or with `php tsw.phar admin:add`.
+
+---
+
+### 3.4 The tsw.phar Command-Line Tool
+
+Run it in the project folder, as a user who may write the files of the website.
+
+```bash
+php tsw.phar list
 ```
 
-**What you need: your Client Database ID**
+`php tsw.phar help <command>` shows the arguments. Add `--lang=de` for German output, or set `export TSW_LANG=de`.
 
-TeamSpeak identifies every user with an internal number called the "Client Database ID" (sometimes shown as "cldbid"). This is *not* your TeamSpeak nickname — it is a permanent number assigned to your account on that specific server.
+| Command | What it does |
+|---|---|
+| `status` | Shows the state of the installation |
+| `cache:clear` | Clears all caches |
+| `config:list` / `config:get` / `config:set` | Read and change settings (passwords stay hidden) |
+| `admin:list` / `admin:online` | Who has access; who is online, with ID |
+| `admin:add <id> --role=admin\|editor` / `admin:remove <id>` | Give or remove personal access |
+| `admin:group <admin\|editor> [sgid...]` | Set the server groups of a role (none: clear) |
+| `setup:token` | One-time code for the first admin |
+| `backup [--without-media]` | Saves database, settings and uploads to `backups/` |
+| `restore <file>` | Restores such a backup |
+| `save` / `install` | Save the connection data as a profile, install from it without a browser |
+| `reset [--clean]` | Empties the database; `--clean` goes back to the installer |
 
-**How to find your Client Database ID in TeamSpeak:**
+Commands which delete data ask first (`--yes` skips the question). `install` and `reset` back up the database and settings before, without uploads and images.
 
-1. Open TeamSpeak 3
-2. Connect to your server
-3. Click **Extras** in the top menu
-4. Click **My TeamSpeak**
-5. Look for the field **"Client Database ID"** — write this number down
+```bash
+php tsw.phar config:set website_title "My Community"
+```
 
-On the setup page, you will also see a list of users currently connected to the TeamSpeak server. You can click your own name in that list, and your ID will be filled in automatically.
+```bash
+php tsw.phar backup
+```
 
-Enter the number and click **Register as Admin**. The page will then lock itself (it creates a file called `private/SETUP_LOCK`). After this, `setup.php` will show a "403 Forbidden" error to everyone — this is correct and expected behavior.
+Backups and the profile file `.reset-profile.json` contain passwords. Keep them private and copy backups to another machine.
 
-> **If you need to change the admin later:** Connect to your server via SSH, navigate to `src/private/`, and delete the file named `SETUP_LOCK`. Then visit `setup.php` again to enter a new admin ID. Delete the lock file only when you actually need to make a change.
+---
+
+### 3.5 Updating
+
+```bash
+php tsw.phar backup
+```
+
+```bash
+git pull
+```
+
+```bash
+cd src && composer install --no-dev && cd .. && php tsw.phar cache:clear
+```
 
 ---
 
@@ -382,23 +362,21 @@ All Klaro files (`klaro.js`, `klaro.min.css`) are served locally from `lib/klaro
 
 ---
 
+### 4.10 Games and "Now Playing"
+
+The **Games** page shows the games of your community, each with its own page. The home page shows five of them: the ones being played first, the others at random.
+
+A cover shows **Now Playing** with the number of people, as long as somebody sits in a TeamSpeak channel of that game.
+
+The website also has an **imprint** and a **privacy policy** page, linked in the footer together with the consent settings. The privacy policy starts as a template: create `src/private/sql/datenschutz.html` with your own text.
+
+---
+
 ## 5. The Admin Panel
 
 ### 5.1 Accessing the Admin Panel
 
-The admin panel is available at:
-
-```
-http://your-domain.com/admin/
-```
-
-To access it, you must be logged in to the website **with the TeamSpeak account that was registered as admin** during setup. If you see a "403 Forbidden" page, either:
-
-- You are not logged in — click Login in the navigation bar first
-- You are logged in with the wrong TeamSpeak account — log out and log in with your admin account
-- Your Client Database ID is not listed as an admin in the configuration
-
-The admin panel has a navigation bar at the top with links to all management sections.
+Log in on the website and click **Admin**, or open `http://your-domain.com/admin/`. You need a role (see [Section 5.13](#513-roles-and-access)). A "403 Forbidden" page means that you are not logged in, or that your TeamSpeak account has no role or not the one needed for this page.
 
 ---
 
@@ -502,7 +480,7 @@ Common settings include:
 | **Assigner enabled** | Show or hide the group assigner feature |
 | **Cookie notice** | Enable or disable the GDPR cookie consent banner |
 
-After changing any setting, click **Save**. Most changes take effect immediately; if something does not update, try clearing the cache with `php tsw.phar clear-cache`.
+After changing any setting, click **Save**. Most changes take effect immediately; if something does not update, try clearing the cache with `php tsw.phar cache:clear`.
 
 ---
 
@@ -531,78 +509,6 @@ The four **Acrylic** themes each support a custom background image that replaces
 Click the **Remove** button (red, trash icon) on the theme card. The theme will revert to the Picsum fallback immediately.
 
 > **Note:** Changes to background images take effect for all visitors as soon as the upload or removal is confirmed — there is no cache to clear.
-
----
-
-## 6. Troubleshooting
-
-### "I see raw text like LOGIN_CONFIRMATION_CODE instead of a real message"
-
-This means a translation key is missing for your chosen language. The website could not find the translated text and showed the internal key name instead.
-
-**Solution:** This is a software issue. Check whether your language's translation file is complete. If you are using a language that was recently added or if you customized the language files, compare with the English (`en/frontend.po`) file and add the missing entries.
-
-### "The login poke never arrives"
-
-- Make sure you are **connected to the TeamSpeak server** while trying to log in
-- Check your TeamSpeak nickname is entered exactly correctly (including capital letters)
-- Wait at least **2 minutes** between attempts — there is a built-in cooldown to prevent spam
-- Check that TeamSpeak **poke notifications** are enabled in your client (right-click your server name → Edit → Notifications)
-
-### "The imprint / rules / news I saved is not showing up"
-
-- Clear the website cache: `php tsw.phar clear-cache`
-- Wait a few seconds and reload the page
-- If the problem persists, check that your database connection is working correctly
-
-### "The admin panel says 403 Forbidden"
-
-- You are either not logged in, or logged in with the wrong TeamSpeak account
-- Log in with the TeamSpeak account whose Client Database ID was entered during setup
-- If you need to change the admin ID, delete `src/private/SETUP_LOCK` and visit `/admin/setup.php` again
-
-### "setup.php shows Forbidden even though I am the admin"
-
-- This is correct. After the first admin is registered, `setup.php` locks itself permanently
-- To re-enable it, connect via SSH and delete the file `src/private/SETUP_LOCK`
-- Only do this if you genuinely need to re-register the admin — the file exists to protect you
-
-### "The website shows outdated data / cached content"
-
-Run the following in your terminal:
-
-```bash
-php tsw.phar clear-cache
-```
-
-This removes all cached pages and data. The next page load will fetch fresh data from the TeamSpeak server and database.
-
-### "The server viewer shows nothing / all channels are empty"
-
-- Your TeamSpeak server may be offline or unreachable from the web server
-- Check that the ServerQuery credentials in your configuration are correct
-- Verify that the TeamSpeak server's ServerQuery port (default: `10011`) is reachable from your web server
-- Check your web server's error log for connection errors
-
-### "I get a 500 Internal Server Error"
-
-- Enable PHP error display temporarily and reload the page to see the actual error message
-- Check the Apache error log: usually found at `/var/log/apache2/error.log`
-- Common causes: missing Composer packages (run `php tsw.phar install` again), incorrect file permissions, or a database connection failure
-
----
-
-## 7. Security Notes
-
-- **Never share your ServerQuery credentials.** Anyone with ServerQuery access can control your TeamSpeak server.
-- **The `src/private/` directory must not be web-accessible.** It contains your configuration, database credentials, and lock files. If your web server is configured correctly (using the provided `.htaccess` rules), this directory is already protected.
-- **Keep the `INSTALLER_LOCK` and `SETUP_LOCK` files in place.** These prevent the installer and setup pages from being run again. Only delete them when you specifically need to re-run those steps.
-- **Keep your software up to date.** Run `php tsw.phar update` periodically to apply security fixes.
-- **All assets (JavaScript, CSS) are served locally** — no data is sent to external CDNs. This is in compliance with GDPR.
-
----
-
-*Documentation for ts-website v3.0. Original software by [Wruczek](https://github.com/Wruczek/ts-website), fork and extensions by [nodedropweb](https://github.com/nodedropweb).*
 
 ---
 
@@ -640,3 +546,97 @@ To improve how your website appears in search engines and when shared on platfor
 4. **Sharing Image (OG:Image)**: Upload a high-quality preview image. The system will **automatically resize and crop** it to the optimal 1200x630 pixel format for social media platforms.
 
 Changes take effect immediately. You can verify the appearance using tools like the Facebook Sharing Debugger.
+
+---
+
+### 5.12 Managing Games
+
+Click **Games** in the admin panel. A game has a name, genre, group size, short text, description, cover image, colour, icon, website and order. **Show on website** hides a game without deleting it. The order applies to the Games page.
+
+Under **TeamSpeak channels** you choose when the cover shows "Now Playing". Sub channels count too, and channels named like the game count automatically. One entry, for example "Just Chatting", can count all channels without a game of their own; exceptions such as AFK channels can be excluded there.
+
+---
+
+### 5.13 Roles and Access
+
+| Role | May do |
+|---|---|
+| **Admin** | Everything, including settings and roles |
+| **Editor** | News, FAQ and Games |
+
+Give a role under **Config → Manage roles and access**, to single people or to a TeamSpeak server group. The default guest group cannot be chosen, and you cannot remove your own admin access.
+
+> **Give the editor role only to people you trust.** Texts in news, FAQ and games are shown with unfiltered HTML, so an editor could place a script that runs in an admin's session.
+
+---
+
+## 6. Troubleshooting
+
+### "I see raw text like LOGIN_CONFIRMATION_CODE instead of a real message"
+
+This means a translation key is missing for your chosen language. The website could not find the translated text and showed the internal key name instead.
+
+**Solution:** This is a software issue. Check whether your language's translation file is complete. If you are using a language that was recently added or if you customized the language files, compare with the English (`en/frontend.po`) file and add the missing entries.
+
+### "The login poke never arrives"
+
+- Make sure you are **connected to the TeamSpeak server** while trying to log in
+- Check your TeamSpeak nickname is entered exactly correctly (including capital letters)
+- Wait at least **2 minutes** between attempts — there is a built-in cooldown to prevent spam
+- Check that TeamSpeak **poke notifications** are enabled in your client (right-click your server name → Edit → Notifications)
+
+### "The imprint / rules / news I saved is not showing up"
+
+- Clear the website cache: `php tsw.phar cache:clear`
+- Wait a few seconds and reload the page
+- If the problem persists, check that your database connection is working correctly
+
+### "The admin panel says 403 Forbidden"
+
+- Log in with your TeamSpeak account first
+- Check which role the account has: `php tsw.phar admin:list` and `php tsw.phar admin:online`
+- Editors only reach News, FAQ and Games
+- Give yourself access again: `php tsw.phar admin:add <id> --role=admin`
+
+### "The server status cannot be loaded: you are banned"
+
+TeamSpeak bans an address for a few minutes after failed query logins. Wait until the time in the message has passed, then check the query login with `php tsw.phar config:get query_username` and set the password again with `php tsw.phar config:set query_password`.
+
+### "The website shows outdated data / cached content"
+
+Run the following in your terminal:
+
+```bash
+php tsw.phar cache:clear
+```
+
+This removes all cached pages and data. The next page load will fetch fresh data from the TeamSpeak server and database.
+
+### "The server viewer shows nothing / all channels are empty"
+
+- Your TeamSpeak server may be offline or unreachable from the web server
+- Check that the ServerQuery credentials in your configuration are correct
+- Verify that the TeamSpeak server's ServerQuery port (default: `10011`) is reachable from your web server
+- Check your web server's error log for connection errors
+
+### "I get a 500 Internal Server Error"
+
+- Enable PHP error display temporarily and reload the page to see the actual error message
+- Check the Apache error log: usually found at `/var/log/apache2/error.log`
+- Common causes: missing Composer packages (run `composer install` in `src/` again), incorrect file permissions, or a database connection failure
+
+---
+
+## 7. Security Notes
+
+- **Never share your ServerQuery credentials.** Anyone with ServerQuery access can control your TeamSpeak server. Do not use `serveradmin` for the website.
+- **Serve only `src/`.** `src/private/` is protected by the shipped `.htaccess` rules; check that your web server honours them.
+- **Keep `INSTALLER_LOCK` and `SETUP_LOCK` in place.**
+- **Protect your backups.** They and `.reset-profile.json` contain passwords.
+- **Trust your editors** (see [Section 5.13](#513-roles-and-access)).
+- **Keep your software up to date** (see [Section 3.5](#35-updating)).
+- **All assets (JavaScript, CSS) are served locally** — no data is sent to external CDNs.
+
+---
+
+*Documentation for ts-website v3.0. Original software by [Wruczek](https://github.com/Wruczek/ts-website), fork and extensions by [nodedropweb](https://github.com/nodedropweb).*
