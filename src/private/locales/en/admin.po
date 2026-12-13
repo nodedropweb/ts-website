@@ -384,6 +384,18 @@ msgstr "Exceptions from counting all"
 msgid "ADMIN_GAMES_EXCLUDED_HINT"
 msgstr "People in these channels or their sub channels are not counted (e.g. AFK). Only applies together with “Count all channels without a game of their own”."
 
+msgid "ADMIN_GAMES_TRANSLATIONS"
+msgstr "Translations"
+
+msgid "ADMIN_GAMES_TRANSLATIONS_HINT"
+msgstr "The texts above are in the original language ({0}). Choose a language to translate genre, group size, short text and description. Where a translation is missing, visitors see English, otherwise the original."
+
+msgid "ADMIN_GAMES_TRANSLATE_HINT"
+msgstr "The original text is shown below each field. Empty fields are not translated. The name of the game stays as it is."
+
+msgid "ADMIN_GAMES_ORIGINAL"
+msgstr "Show the original description"
+
 
 # ── Text editor: tooltips of the buttons and its dialogs ──────────────────────
 

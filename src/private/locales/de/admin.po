@@ -745,6 +745,18 @@ msgstr "Ausnahmen vom Auffangen"
 msgid "ADMIN_GAMES_EXCLUDED_HINT"
 msgstr "Wer in diesen Kanälen oder deren Unterkanälen sitzt, wird nicht mitgezählt (z. B. AFK). Gilt nur zusammen mit „Alle Kanäle ohne eigenes Spiel zählen hierzu“."
 
+msgid "ADMIN_GAMES_TRANSLATIONS"
+msgstr "Übersetzungen"
+
+msgid "ADMIN_GAMES_TRANSLATIONS_HINT"
+msgstr "Die Texte oben sind in der Originalsprache ({0}). Wähle eine Sprache, um Genre, Gruppengröße, Kurztext und Beschreibung zu übersetzen. Fehlt eine Übersetzung, sehen Besucher Englisch, sonst das Original."
+
+msgid "ADMIN_GAMES_TRANSLATE_HINT"
+msgstr "Unter jedem Feld steht der Originaltext. Leere Felder gelten als nicht übersetzt. Der Name des Spiels bleibt, wie er ist."
+
+msgid "ADMIN_GAMES_ORIGINAL"
+msgstr "Originalbeschreibung anzeigen"
+
 msgid "ADMIN_ROLE_ADMIN"
 msgstr "Admin"
 

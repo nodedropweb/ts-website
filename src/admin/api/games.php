@@ -43,6 +43,15 @@ switch ($_POST['action'] ?? '') {
         GameStore::i()->save($id, $input);
         redirect('games.php', 'ADMIN_GAMES_SAVED');
 
+    case 'translate':
+        $locale = (string) ($_POST['lang'] ?? '');
+        try {
+            GameStore::i()->saveTranslation((int) $id, $locale, $_POST);
+        } catch (\InvalidArgumentException $e) {
+            redirect('games.php', 'ADMIN_MSG_BAD_INPUT', 'danger');
+        }
+        redirect('games-translate.php', 'ADMIN_GAMES_SAVED', 'success', $idParam + ['lang' => $locale]);
+
     case 'shots_add':
         $game = $id ? GameStore::i()->get($id) : null;
         if (!$game) redirect('games.php', 'ADMIN_GAMES_ERR_TITLE', 'danger');

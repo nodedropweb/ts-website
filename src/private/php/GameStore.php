@@ -17,6 +17,9 @@ class GameStore {
     private const DEFAULT_ACCENT = '#3fb8af';
     private const DEFAULT_ICON = 'fa-gamepad';
 
+    /** Texts which can be translated. The title is a name and stays as it is. */
+    public const TRANSLATABLE = ['genre' => 80, 'groupsize' => 80, 'tagline' => 255, 'description' => 0];
+
     private Medoo $db;
 
     private function __construct() {
@@ -26,10 +29,12 @@ class GameStore {
     /**
      * Returns all games visible on the website. Returns an empty list when the
      * table does not exist yet (website updated from a version without games).
+     * The texts are in the language of the visitor, as far as translated.
      */
     public function getVisible(): array {
         try {
-            return $this->db->select('games', '*', ['visible' => 1, 'ORDER' => ['sort' => 'ASC', 'title' => 'ASC']]) ?? [];
+            $games = $this->db->select('games', '*', ['visible' => 1, 'ORDER' => ['sort' => 'ASC', 'title' => 'ASC']]) ?? [];
+            return array_map(fn(array $game) => $this->localize($game, I18n::getLocale()), $games);
         } catch (\PDOException $e) {
             if ($e->getCode() === '42S02') return [];
             throw $e;
@@ -84,6 +89,67 @@ class GameStore {
             $data['slug'] = $this->createSlug($data['title']);
             $this->db->insert('games', $data);
         }
+    }
+
+    /** Language the game texts are written in, without translation */
+    public function contentLanguage(): string {
+        return strtolower((string) Config::get('content_language', 'de'));
+    }
+
+    /** @return array [locale => [field => text]] */
+    public function getTranslations(array $game): array {
+        return json_decode((string) ($game['translations'] ?? ''), true) ?: [];
+    }
+
+    /**
+     * Replaces the texts of a game by those of a language. Every field falls back on its
+     * own: language (pt-br, then pt) → English → original. Speakers of the language the
+     * game is written in always get the original.
+     */
+    public function localize(array $game, string $locale): array {
+        $locale = strtolower($locale);
+        $short = explode('-', $locale)[0];
+
+        if ($locale === $this->contentLanguage() || $short === $this->contentLanguage()) {
+            return $game;
+        }
+
+        $translations = $this->getTranslations($game);
+
+        foreach (array_keys(self::TRANSLATABLE) as $field) {
+            foreach ([$locale, $short, 'en'] as $candidate) {
+                if (($translations[$candidate][$field] ?? '') !== '') {
+                    $game[$field] = $translations[$candidate][$field];
+                    break;
+                }
+            }
+        }
+
+        return $game;
+    }
+
+    /** Saves the texts of one language. All fields empty removes the translation. */
+    public function saveTranslation(int $id, string $locale, array $input): void {
+        $game = $this->get($id);
+        $locale = strtolower($locale);
+
+        if ($game === null || $locale === $this->contentLanguage() || !in_array($locale, I18n::availableLocales(), true)) {
+            throw new \InvalidArgumentException('Unknown game or language');
+        }
+
+        $texts = [];
+        foreach (self::TRANSLATABLE as $field => $length) {
+            $text = trim((string) ($input[$field] ?? ''));
+            // the editor leaves empty paragraphs behind
+            if ($field === 'description' && trim(str_replace('&nbsp;', '', strip_tags($text, '<img><iframe>'))) === '') $text = '';
+            if ($text !== '') $texts[$field] = $length ? mb_substr($text, 0, $length) : $text;
+        }
+
+        $translations = $this->getTranslations($game);
+        unset($translations[$locale]);
+        if ($texts) $translations[$locale] = $texts;
+
+        $this->db->update('games', ['translations' => $translations ? json_encode($translations, JSON_UNESCAPED_UNICODE) : null], ['gameid' => $id]);
     }
 
     public function delete(int $id): void {
@@ -271,6 +337,10 @@ class GameStore {
 
         if ($this->db->query("SHOW COLUMNS FROM `$table` LIKE 'excluded_channels'")->fetchColumn() === false) {
             $this->db->pdo->exec("ALTER TABLE `$table` ADD COLUMN `excluded_channels` VARCHAR(1000) NOT NULL DEFAULT ''");
+        }
+
+        if ($this->db->query("SHOW COLUMNS FROM `$table` LIKE 'translations'")->fetchColumn() === false) {
+            $this->db->pdo->exec("ALTER TABLE `$table` ADD COLUMN `translations` MEDIUMTEXT DEFAULT NULL");
         }
     }
 

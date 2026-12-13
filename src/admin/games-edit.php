@@ -7,6 +7,8 @@ requireEditor();
 
 use Wruczek\TSWebsite\CacheManager;
 use Wruczek\TSWebsite\GameStore;
+use Wruczek\TSWebsite\I18n;
+use Wruczek\TSWebsite\Utils\Language\LanguageUtils;
 use Wruczek\TSWebsite\Utils\CsrfUtils;
 
 GameStore::i()->ensureTable();
@@ -151,6 +153,19 @@ if (isset($_GET['flash'])) {
 </form>
 
 <?php if ($game): ?>
+<div class="card mb-3">
+    <div class="card-header"><i class="fas fa-language"></i> <?= htmlspecialchars(__a('ADMIN_GAMES_TRANSLATIONS')) ?></div>
+    <div class="card-body">
+        <p class="text-muted small"><?= htmlspecialchars(__a('ADMIN_GAMES_TRANSLATIONS_HINT', [GameStore::i()->contentLanguage()])) ?></p>
+        <?php $done = GameStore::i()->getTranslations($game);
+        foreach (LanguageUtils::i()->getLanguages() as $language):
+            $code = strtolower($language->getLanguageCode());
+            if ($code === GameStore::i()->contentLanguage() || !in_array($code, I18n::availableLocales(), true)) continue; ?>
+            <a class="btn btn-sm mb-1 <?= isset($done[$code]) ? 'btn-success' : 'btn-outline-secondary' ?>" href="games-translate.php?id=<?= (int) $game['gameid'] ?>&amp;lang=<?= htmlspecialchars($code) ?>"><?= htmlspecialchars($language->getLanguageNameNative()) ?><?= isset($done[$code]) ? ' ✓' : '' ?></a>
+        <?php endforeach; ?>
+    </div>
+</div>
+
 <div class="card mb-3">
     <div class="card-header"><?= htmlspecialchars(__a('ADMIN_GAMES_SHOTS')) ?></div>
     <div class="card-body">

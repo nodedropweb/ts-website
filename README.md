@@ -133,6 +133,7 @@ Compared with the `2.0` branch of [Wruczek/ts-website](https://github.com/Wrucze
 | Login with TeamSpeak, group assigner | ✅ | ✅ |
 | Several languages, detected automatically | ✅ | ✅ |
 | Games pages with "Now Playing" | ❌ | ✅ |
+| Game descriptions in several languages | ❌ | ✅ |
 | Selectable themes | 1 | 8 |
 | Install as app on phone or computer | ❌ | ✅ |
 | Clean addresses such as /spiele or /faq | ❌ | ✅ |
@@ -603,6 +604,8 @@ Changes take effect immediately. You can verify the appearance using tools like 
 ### 5.12 Managing Games
 
 Click **Games** in the admin panel. A game has a name, genre, group size, short text, description, cover image, colour, icon, website and order. **Show on website** hides a game without deleting it. The order applies to the Games page.
+
+**Texts in several languages:** open a saved game and pick a language under **Translations**. You can translate genre, group size, short text and description; the name stays. Speakers of the original language see your original, everybody else sees their language, then English, then the original. The original language is German by default; change it with `php tsw.phar config:set content_language en`.
 
 Under **TeamSpeak channels** you choose when the cover shows "Now Playing". Sub channels count too, and channels named like the game count automatically. One entry, for example "Just Chatting", can count all channels without a game of their own; exceptions such as AFK channels can be excluded there.
 

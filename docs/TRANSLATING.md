@@ -60,4 +60,4 @@ Many of the older languages do not have all texts yet. Compare the file with the
 
 ## Texts which are not in these files
 
-News, FAQ, rules, imprint and games are content of your community. You write them in the admin panel, in your own language. The privacy policy is the file `src/private/sql/datenschutz.html`.
+News, FAQ, rules, imprint and games are content of your community. You write them in the admin panel, in your own language. Game texts can additionally be translated there: open a game and pick a language under "Translations". News, FAQ, rules and imprint have one language only. The privacy policy is the file `src/private/sql/datenschutz.html`.

@@ -133,6 +133,7 @@ Verglichen mit dem Branch `2.0` von [Wruczek/ts-website](https://github.com/Wruc
 | Anmeldung über TeamSpeak, Gruppen-Assigner | ✅ | ✅ |
 | Mehrere Sprachen mit automatischer Erkennung | ✅ | ✅ |
 | Spieleseiten mit „Wird gerade gespielt“ | ❌ | ✅ |
+| Spielbeschreibungen in mehreren Sprachen | ❌ | ✅ |
 | Wählbare Themes | 1 | 8 |
 | Als App auf Handy oder Computer installieren | ❌ | ✅ |
 | Saubere Adressen wie /spiele oder /faq | ❌ | ✅ |
@@ -603,6 +604,8 @@ Die Änderungen treten sofort in Kraft. Du kannst das Erscheinungsbild mit Tools
 ### 5.12 Spiele verwalten
 
 Klicke im Admin-Panel auf **Spiele**. Ein Spiel hat Name, Genre, Gruppengröße, Kurztext, Beschreibung, Titelbild, Farbe, Icon, Website und Reihenfolge. **Auf der Website anzeigen** blendet ein Spiel aus, ohne es zu löschen. Die Reihenfolge gilt für die Seite „Spiele“.
+
+**Texte in mehreren Sprachen:** Öffne ein gespeichertes Spiel und wähle unter **Übersetzungen** eine Sprache. Übersetzen kannst du Genre, Gruppengröße, Kurztext und Beschreibung; der Name bleibt. Wer die Originalsprache nutzt, sieht dein Original, alle anderen ihre Sprache, sonst Englisch, sonst das Original. Die Originalsprache ist standardmäßig Deutsch; ändern kannst du das mit `php tsw.phar config:set content_language en`.
 
 Unter **TeamSpeak-Kanäle** legst du fest, wann das Cover „Wird gerade gespielt“ zeigt. Unterkanäle zählen mit, und Kanäle, die wie das Spiel heißen, zählen automatisch. Ein Eintrag, etwa „Just Chatting“, kann alle Kanäle ohne eigenes Spiel auffangen; Ausnahmen wie AFK-Kanäle lassen sich dort ausnehmen.
 
