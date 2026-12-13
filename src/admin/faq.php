@@ -2,7 +2,7 @@
 require_once __DIR__ . '/_auth.php';
 require_once __DIR__ . '/_layout.php';
 
-requireAdmin();
+requireEditor();
 
 use Wruczek\TSWebsite\Utils\CsrfUtils;
 use Wruczek\TSWebsite\Utils\DatabaseUtils;
@@ -26,6 +26,7 @@ if ($flash): ?>
     </a>
 </div>
 
+<?php if (isAdmin()): ?>
 <form method="post" action="api/config.php" class="card mb-4">
     <input type="hidden" name="csrf-token" value="<?= htmlspecialchars(CsrfUtils::getToken()) ?>">
     <input type="hidden" name="return_to" value="../faq.php">
@@ -48,6 +49,7 @@ if ($flash): ?>
         </div>
     </div>
 </form>
+<?php endif; ?>
 
 <div class="card">
     <div class="card-body p-0">

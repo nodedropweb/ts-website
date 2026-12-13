@@ -116,3 +116,7 @@ src/uploads/
 src/img/games/
 src/private/sql/datenschutz.html
 src/private/dbconfig.php*
+
+# Backups made by tsw.phar (contain passwords)
+backups/
+src/private/SETUP_TOKEN

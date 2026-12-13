@@ -329,3 +329,185 @@ msgstr "Lass andere von diesem Projekt wissen"
 
 msgid "INSTALLER_DONE_METRICS_ERROR"
 msgstr "Fehler beim Senden der Metriken :("
+msgid "SETUP_LOCKED"
+msgstr "Die Website ist bereits installiert. Zum Ändern nutze das Admin-Interface oder \"php tsw.phar\"."
+
+msgid "SETUP_STEP_REQUIREMENTS"
+msgstr "Prüfung"
+
+msgid "SETUP_STEP_DATABASE"
+msgstr "Datenbank"
+
+msgid "SETUP_STEP_TEAMSPEAK"
+msgstr "TeamSpeak"
+
+msgid "SETUP_STEP_WEBSITE"
+msgstr "Website"
+
+msgid "SETUP_STEP_DONE"
+msgstr "Fertig"
+
+msgid "SETUP_REQ_PHP"
+msgstr "PHP 8.4 oder neuer"
+
+msgid "SETUP_REQ_WRITABLE"
+msgstr "Ordner {0} beschreibbar"
+
+msgid "SETUP_OK"
+msgstr "OK"
+
+msgid "SETUP_MISSING"
+msgstr "fehlt"
+
+msgid "SETUP_NEXT"
+msgstr "Weiter"
+
+msgid "SETUP_AGAIN"
+msgstr "Erneut prüfen"
+
+msgid "SETUP_DB_INTRO"
+msgstr "Lege vorher eine leere MySQL- oder MariaDB-Datenbank mit einem eigenen Benutzer an."
+
+msgid "SETUP_DB_HOST"
+msgstr "Datenbank-Server"
+
+msgid "SETUP_DB_PORT"
+msgstr "Port"
+
+msgid "SETUP_DB_NAME"
+msgstr "Name der Datenbank"
+
+msgid "SETUP_DB_USER"
+msgstr "Benutzer"
+
+msgid "SETUP_DB_PASSWORD"
+msgstr "Passwort"
+
+msgid "SETUP_DB_PREFIX"
+msgstr "Tabellen-Präfix"
+
+msgid "SETUP_DB_KEEP"
+msgstr "Vorhandene Tabellen behalten und weiterverwenden"
+
+msgid "SETUP_ERR_SESSION"
+msgstr "Die Sitzung ist abgelaufen, bitte sende das Formular erneut."
+
+msgid "SETUP_ERR_PREFIX"
+msgstr "Das Präfix darf nur Buchstaben, Ziffern und Unterstriche enthalten."
+
+msgid "SETUP_ERR_TABLES_EXIST"
+msgstr "Es gibt schon Tabellen mit diesem Präfix. Wähle ein anderes, behalte sie (Haken unten) oder setze sie mit \"php tsw.phar reset\" zurück."
+
+msgid "SETUP_ERR_WRITE"
+msgstr "Kann {0} nicht schreiben. Prüfe die Dateirechte."
+
+msgid "SETUP_ERR_DB"
+msgstr "Datenbankfehler:"
+
+msgid "SETUP_ERR_TS"
+msgstr "TeamSpeak ist so nicht erreichbar:"
+
+msgid "SETUP_ERR_SITE"
+msgstr "Bitte Titel, eine Adresse mit http(s):// und eine gültige Zeitzone angeben."
+
+msgid "SETUP_TS_INTRO"
+msgstr "Zugang zur ServerQuery-Schnittstelle deines TeamSpeak-Servers."
+
+msgid "SETUP_TS_HOST"
+msgstr "Adresse des TeamSpeak-Servers"
+
+msgid "SETUP_TS_QUERYPORT"
+msgstr "Query-Port"
+
+msgid "SETUP_TS_USER"
+msgstr "Query-Benutzer"
+
+msgid "SETUP_TS_USER_HINT"
+msgstr "Nimm einen eigenen Query-Zugang, nicht serveradmin."
+
+msgid "SETUP_TS_PASSWORD"
+msgstr "Query-Passwort"
+
+msgid "SETUP_TS_VOICEPORT"
+msgstr "Voice-Port"
+
+msgid "SETUP_TS_ADDRESS"
+msgstr "Öffentliche Adresse"
+
+msgid "SETUP_TS_ADDRESS_HINT"
+msgstr "Unter dieser Adresse verbinden sich deine Besucher."
+
+msgid "SETUP_TS_NICKNAME"
+msgstr "Nickname der Website auf dem Server"
+
+msgid "SETUP_TS_SKIP"
+msgstr "Ohne Verbindungstest speichern"
+
+msgid "SETUP_SITE_TITLE"
+msgstr "Name der Website"
+
+msgid "SETUP_SITE_URL"
+msgstr "Adresse der Website"
+
+msgid "SETUP_SITE_TIMEZONE"
+msgstr "Zeitzone"
+
+msgid "SETUP_SITE_GAMES"
+msgstr "Beispiel-Spiele übernehmen"
+
+msgid "SETUP_DONE"
+msgstr "Die Installation ist abgeschlossen. Lies die nächsten Schritte, bevor du die Seite schließt."
+
+msgid "SETUP_GUIDE_LOGIN_TITLE"
+msgstr "So kommst du ins Admin-Interface"
+
+msgid "SETUP_GUIDE_CODE"
+msgstr "Dein Einmal-Code für den ersten Admin (nur hier und über \"php tsw.phar setup:token\"):"
+
+msgid "SETUP_GUIDE_LOGIN_1"
+msgstr "Verbinde dich mit dem TeamSpeak-Server, damit du in der Liste der Anwesenden stehst."
+
+msgid "SETUP_GUIDE_LOGIN_2"
+msgstr "Öffne diese Seite, gib den Einmal-Code ein und wähle dich selbst aus:"
+
+msgid "SETUP_GUIDE_LOGIN_3"
+msgstr "Klicke auf der Website auf \"Einloggen\" (der Bestätigungscode kommt als TeamSpeak-Nachricht). Danach führt der Admin-Knopf ins Admin-Interface unter"
+
+msgid "SETUP_GUIDE_ROLES_TITLE"
+msgstr "Wer darf was (Rollen)"
+
+msgid "SETUP_GUIDE_ROLES"
+msgstr "Admin, Konfiguration, \"Rollen und Zugriff verwalten\": Admins dürfen alles, Redakteure pflegen Neuigkeiten, FAQ und Spiele. Die Rolle vergibst du an einzelne Personen oder an eine TeamSpeak-Servergruppe."
+
+msgid "SETUP_GUIDE_GAMES_TITLE"
+msgstr "Spiele auf der Startseite"
+
+msgid "SETUP_GUIDE_GAMES"
+msgstr "Admin, Spiele: Lege Spiele an, lade Titelbilder hoch und hake \"Auf der Website anzeigen\" an. Die Startseite zeigt fünf sichtbare Spiele, gerade gespielte zuerst, die übrigen zufällig. Die \"Reihenfolge\" gilt für die Seite \"Spiele\". Unter \"TeamSpeak-Kanäle\" legst du fest, wann ein Cover \"Wird gerade gespielt\" zeigt."
+
+msgid "SETUP_GUIDE_NEWS_TITLE"
+msgstr "Neuigkeiten schreiben"
+
+msgid "SETUP_GUIDE_NEWS"
+msgstr "Admin, Neuigkeiten, neuer Eintrag: Titel und Text eingeben, speichern. Die neueste Meldung steht oben auf der Startseite."
+
+msgid "SETUP_GUIDE_FAQ_TITLE"
+msgstr "FAQ pflegen"
+
+msgid "SETUP_GUIDE_FAQ"
+msgstr "Admin, FAQ, neuer Eintrag: Frage und Antwort eingeben und speichern."
+
+msgid "SETUP_GUIDE_LEGAL_TITLE"
+msgstr "Impressum und Datenschutz"
+
+msgid "SETUP_GUIDE_LEGAL"
+msgstr "Fülle das Impressum im Admin aus. Die Datenschutzerklärung ist zunächst eine Vorlage: Lege private/sql/datenschutz.html mit deinem Text an."
+
+msgid "SETUP_GUIDE_CLI_TITLE"
+msgstr "Kommandozeile"
+
+msgid "SETUP_GUIDE_CLI"
+msgstr "Im Projektordner konfigurierst, sicherst und setzt du die Website mit tsw.phar zurück:"
+
+msgid "SETUP_TO_WEBSITE"
+msgstr "Zur Website"

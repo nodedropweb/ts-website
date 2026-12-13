@@ -248,6 +248,13 @@ class GameStore {
         $prefix = substr($this->tableName(), 0, -strlen('games'));
         $this->db->pdo->exec(str_replace('DBPREFIX', $prefix, $sql));
         $this->ensureChannelsColumn();
+
+        // the artwork of the default games is not part of every installation
+        foreach ($this->getAll() as $game) {
+            if ($game['cover'] !== '' && !is_file(__BASE_DIR . '/' . $game['cover'])) {
+                $this->db->update('games', ['cover' => ''], ['gameid' => $game['gameid']]);
+            }
+        }
     }
 
     /** Added after the games feature, so older tables do not have it yet */

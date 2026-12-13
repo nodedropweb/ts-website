@@ -12,6 +12,9 @@ CREATE TABLE IF NOT EXISTS `DBPREFIXgames` (
   `website` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
   `sort` int(11) NOT NULL DEFAULT 0,
   `visible` tinyint(1) NOT NULL DEFAULT 1,
+  `channels` varchar(1000) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
+  `catch_all` tinyint(1) NOT NULL DEFAULT 0,
+  `excluded_channels` varchar(1000) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
   PRIMARY KEY (`gameid`),
   UNIQUE KEY `slug` (`slug`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

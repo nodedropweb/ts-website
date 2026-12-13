@@ -52,6 +52,9 @@ function adminHeader(string $title, string $activeNav = ''): void {
         'config'   => ['href' => 'config.php',    'label' => '<i class="fas fa-cog"></i> '           . htmlspecialchars(__a('ADMIN_NAV_CONFIG'))],
         'themes'   => ['href' => 'themes.php',   'label' => '<i class="fas fa-palette"></i> Themes'],
     ];
+    if (!isAdmin()) {
+        $nav = array_intersect_key($nav, array_flip(['news', 'games', 'faq']));
+    }
     $version = defined('__TSWEBSITE_VERSION') ? __TSWEBSITE_VERSION : '';
     $lang = I18n::getLocale();
     ?>

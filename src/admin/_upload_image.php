@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/_auth.php';
-requireAdmin();
+requireEditor();
 
 use Wruczek\TSWebsite\Utils\ImageUpload;
 

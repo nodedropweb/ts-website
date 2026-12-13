@@ -6,7 +6,7 @@ use Wruczek\TSWebsite\Auth;
 use Wruczek\TSWebsite\Config;
 use Wruczek\TSWebsite\Utils\DatabaseUtils;
 
-requireAdmin();
+requireEditor();
 
 $newsCount = (new \Wruczek\TSWebsite\News\DefaultNewsStore())->getNewsCount();
 $faqCount  = DatabaseUtils::i()->getDb()->count('faq');
@@ -36,6 +36,7 @@ adminHeader('Dashboard', '');
             </div>
         </div>
     </div>
+    <?php if (isAdmin()): ?>
     <div class="col-md-4 mb-3">
         <div class="card h-100">
             <div class="card-body text-center">
@@ -46,6 +47,7 @@ adminHeader('Dashboard', '');
             </div>
         </div>
     </div>
+    <?php endif; ?>
 </div>
 
 <?php adminFooter(); ?>

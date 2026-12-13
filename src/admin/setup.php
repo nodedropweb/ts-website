@@ -6,13 +6,13 @@
  * becomes inaccessible to everyone. Delete src/private/SETUP_LOCK to re-enable.
  */
 
-define('DISABLE_CSRF_CHECK', true);
 require_once __DIR__ . '/../private/php/load.php';
 
 use Wruczek\TSWebsite\Auth;
 use Wruczek\TSWebsite\CacheManager;
 use Wruczek\TSWebsite\Config;
 use Wruczek\TSWebsite\I18n;
+use Wruczek\TSWebsite\Roles;
 use Wruczek\TSWebsite\Utils\CsrfUtils;
 use Wruczek\TSWebsite\Utils\DatabaseUtils;
 
@@ -23,8 +23,9 @@ if (!function_exists('__a')) {
 }
 
 define('SETUP_LOCK_FILE', __DIR__ . '/../private/SETUP_LOCK');
+define('SETUP_TOKEN_FILE', __DIR__ . '/../private/SETUP_TOKEN');
 
-if (file_exists(SETUP_LOCK_FILE)) {
+if (file_exists(SETUP_LOCK_FILE) || Roles::getPeople(Roles::ADMIN)) {
     http_response_code(403);
     ?><!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title><?= htmlspecialchars(__a('ADMIN_SETUP_LOCKED')) ?></title>
@@ -46,16 +47,15 @@ $success = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $cldbid = (int)($_POST['cldbid'] ?? 0);
-    if ($cldbid <= 0) {
+    $known = is_file(SETUP_TOKEN_FILE) ? trim((string) file_get_contents(SETUP_TOKEN_FILE)) : '';
+    if ($known === '' || !hash_equals($known, trim((string) ($_POST['token'] ?? '')))) {
+        $error = __a('ADMIN_SETUP_ERR_TOKEN');
+    } elseif ($cldbid <= 0) {
         $error = __a('ADMIN_SETUP_ERR_INVALID');
     } else {
-        $db = DatabaseUtils::i()->getDb();
-        if ($db->has('config', ['identifier' => 'admin_cldbids'])) {
-            $db->update('config', ['value' => json_encode([$cldbid])], ['identifier' => 'admin_cldbids']);
-        } else {
-            $db->insert('config', ['identifier' => 'admin_cldbids', 'type' => 'JSON', 'value' => json_encode([$cldbid]), 'user_editable' => 0]);
-        }
+        Roles::setPersonRole($cldbid, Roles::ADMIN);
         @file_put_contents(SETUP_LOCK_FILE, 'Locked by setup.php on ' . date('Y-m-d H:i:s'));
+        @unlink(SETUP_TOKEN_FILE);
         $success = __a('ADMIN_SETUP_SUCCESS', [$cldbid]);
     }
 }
@@ -91,6 +91,11 @@ try {
             <?php if ($error): ?><div class="alert alert-danger"><?= htmlspecialchars($error) ?></div><?php endif; ?>
             <form method="post">
                 <input type="hidden" name="csrf-token" value="<?= htmlspecialchars(CsrfUtils::getToken()) ?>">
+                <div class="form-group">
+                    <label for="setup-token"><?= htmlspecialchars(__a('ADMIN_SETUP_TOKEN_LABEL')) ?></label>
+                    <input type="text" class="form-control" id="setup-token" name="token" autocomplete="off" required>
+                    <small class="form-text text-muted"><?= htmlspecialchars(__a('ADMIN_SETUP_TOKEN_HINT')) ?></small>
+                </div>
                 <div class="form-group">
                     <label><?= htmlspecialchars(__a('ADMIN_SETUP_CLDBID_LABEL')) ?></label>
                     <input type="number" class="form-control" name="cldbid" min="1" required autofocus>

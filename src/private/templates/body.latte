@@ -151,7 +151,7 @@
             <ul class="navbar-nav ml-md-auto">
 
                 {if $auth::isLoggedIn()}
-                    {if in_array($auth::getCldbid(), (array) \Wruczek\TSWebsite\Config::get('admin_cldbids', []), true)}
+                    {if \Wruczek\TSWebsite\Roles::of($auth::getCldbid()) !== null}
                         <li class="nav-item d-flex align-items-center">
                             <a class="btn btn-primary btn-sm nav-admin" href="admin/" title="{_"NAV_ADMIN"}"><i class="fas fa-tools"></i> Admin</a>
                         </li>

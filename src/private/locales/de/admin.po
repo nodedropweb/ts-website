@@ -292,7 +292,7 @@ msgid "ADMIN_CONFIG_BTN_QUERY"
 msgstr "TeamSpeak-Verbindung konfigurieren"
 
 msgid "ADMIN_CONFIG_BTN_ADMINS"
-msgstr "Admin-Zugang verwalten"
+msgstr "Rollen und Zugriff verwalten"
 
 msgid "ADMIN_CONFIG_EDIT_IN_ASSIGNER"
 msgstr "Im Assigner-Editor bearbeiten"
@@ -774,3 +774,51 @@ msgstr "Ausnahmen vom Auffangen"
 
 msgid "ADMIN_GAMES_EXCLUDED_HINT"
 msgstr "Wer in diesen Kanälen oder deren Unterkanälen sitzt, wird nicht mitgezählt (z. B. AFK). Gilt nur zusammen mit „Alle Kanäle ohne eigenes Spiel zählen hierzu“."
+
+msgid "ADMIN_ROLE_ADMIN"
+msgstr "Admin"
+
+msgid "ADMIN_ROLE_EDITOR"
+msgstr "Redakteur"
+
+msgid "ADMIN_ROLES_TITLE"
+msgstr "Rollen und Zugriff"
+
+msgid "ADMIN_ROLES_INTRO"
+msgstr "Admins dürfen alles. Redakteure pflegen News, FAQ und Spiele. Vergib auch die Redakteur-Rolle nur an Vertrauenspersonen: Ihre Texte werden mit HTML ungefiltert ausgegeben."
+
+msgid "ADMIN_ROLES_PEOPLE"
+msgstr "Einzelne Personen"
+
+msgid "ADMIN_ROLES_ADD"
+msgstr "Rolle vergeben"
+
+msgid "ADMIN_ROLES_ROLE"
+msgstr "Rolle"
+
+msgid "ADMIN_ROLES_GROUPS"
+msgstr "Rollen über TeamSpeak-Servergruppen"
+
+msgid "ADMIN_ROLES_GROUPS_OFFLINE"
+msgstr "Die Servergruppen sind gerade nicht abrufbar."
+
+msgid "ADMIN_ROLES_SAVED"
+msgstr "Gespeichert."
+
+msgid "ADMIN_ROLES_ERR_SELF"
+msgstr "Nicht gespeichert: Du würdest dir selbst den Admin-Zugriff nehmen."
+
+msgid "ADMIN_ROLES_ERR_INPUT"
+msgstr "Ungültige Eingabe."
+
+msgid "ADMIN_ROLES_CONFIRM_REMOVE"
+msgstr "Dieser Person den Zugriff entziehen?"
+
+msgid "ADMIN_SETUP_TOKEN_LABEL"
+msgstr "Einmal-Code"
+
+msgid "ADMIN_SETUP_TOKEN_HINT"
+msgstr "Vom Ende der Installation oder aus: php tsw.phar setup:token"
+
+msgid "ADMIN_SETUP_ERR_TOKEN"
+msgstr "Der Einmal-Code stimmt nicht."

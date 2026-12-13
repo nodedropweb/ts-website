@@ -5,131 +5,166 @@ require_once __DIR__ . '/_layout.php';
 requireAdmin();
 
 use Wruczek\TSWebsite\Auth;
+use Wruczek\TSWebsite\CacheManager;
 use Wruczek\TSWebsite\Config;
+use Wruczek\TSWebsite\Roles;
 use Wruczek\TSWebsite\Utils\CsrfUtils;
-use Wruczek\TSWebsite\Utils\DatabaseUtils;
 
-$flash     = $_GET['flash'] ?? null;
-$flashType = $_GET['type']  ?? 'success';
+$roleNames = [Roles::ADMIN => __a('ADMIN_ROLE_ADMIN'), Roles::EDITOR => __a('ADMIN_ROLE_EDITOR')];
+
+$redirect = static function (string $msgid, string $type = 'success'): never {
+    header('Location: admins.php?' . http_build_query(['flash' => __a($msgid), 'type' => $type]));
+    exit;
+};
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = $_POST['action'] ?? '';
-    $db = DatabaseUtils::i()->getDb();
-    $current = Config::get('admin_cldbids', []);
+    $cldbid = (int) ($_POST['cldbid'] ?? 0);
+    $role = isset($roleNames[$_POST['role'] ?? '']) ? $_POST['role'] : null;
 
-    if ($action === 'add') {
-        $cldbid = (int)($_POST['cldbid'] ?? 0);
-        if ($cldbid > 0 && !in_array($cldbid, $current, true)) {
-            $current[] = $cldbid;
-            $db->update('config', ['value' => json_encode(array_values($current))], ['identifier' => 'admin_cldbids']);
-        }
-        header('Location: admins.php?flash=' . urlencode(__a('ADMIN_ADMINS_ADDED')));
-        exit;
-    } elseif ($action === 'remove') {
-        $cldbid = (int)($_POST['cldbid'] ?? 0);
-        if ($cldbid !== Auth::getCldbid()) {
-            $current = array_filter($current, fn($c) => $c !== $cldbid);
-            $db = DatabaseUtils::i()->getDb();
-            $db->update('config', ['value' => json_encode(array_values($current))], ['identifier' => 'admin_cldbids']);
-        }
-        header('Location: admins.php?flash=' . urlencode(__a('ADMIN_ADMINS_REMOVED')));
-        exit;
+    if ($action === 'set' && $cldbid > 0 && $role !== null) {
+        // nobody can lock themselves out
+        if ($cldbid === Auth::getCldbid() && $role !== Roles::ADMIN) $redirect('ADMIN_ROLES_ERR_SELF', 'danger');
+        Roles::setPersonRole($cldbid, $role);
+        $redirect('ADMIN_ROLES_SAVED');
     }
+
+    if ($action === 'remove' && $cldbid > 0) {
+        if ($cldbid === Auth::getCldbid()) $redirect('ADMIN_ROLES_ERR_SELF', 'danger');
+        Roles::setPersonRole($cldbid, null);
+        $redirect('ADMIN_ROLES_SAVED');
+    }
+
+    if ($action === 'groups') {
+        $before = array_combine(Roles::ALL, array_map([Roles::class, 'getGroups'], Roles::ALL));
+        foreach (Roles::ALL as $each) Roles::setGroups($each, (array) ($_POST['groups'][$each] ?? []));
+
+        // the own access may have depended on a group
+        if (Roles::of(Auth::getCldbid()) !== Roles::ADMIN) {
+            foreach ($before as $each => $sgids) Roles::setGroups($each, $sgids);
+            $redirect('ADMIN_ROLES_ERR_SELF', 'danger');
+        }
+        $redirect('ADMIN_ROLES_SAVED');
+    }
+
+    $redirect('ADMIN_ROLES_ERR_INPUT', 'danger');
 }
 
-$admins = Config::get('admin_cldbids', []);
+$people = [];
+foreach (Roles::ALL as $each) {
+    foreach (Roles::getPeople($each) as $cldbid) $people[$cldbid] ??= $each;
+}
 
-$onlineClients = [];
-try {
-    $onlineClients = array_filter(
-        \Wruczek\TSWebsite\CacheManager::i()->getClientList() ?? [],
-        fn($c) => ($c['client_type'] ?? 1) === 0 && !in_array((int)$c['client_database_id'], $admins, true)
-    );
-} catch (\Throwable $e) {}
+$nicknames = [];
+$online = [];
+foreach (CacheManager::i()->getClientList() ?? [] as $client) {
+    if ((int) $client['client_type'] !== 0) continue;
+    $id = (int) $client['client_database_id'];
+    $nicknames[$id] = (string) $client['client_nickname'];
+    if (!isset($people[$id])) $online[$id] = $nicknames[$id];
+}
 
-adminHeader(__a('ADMIN_ADMINS_TITLE'), 'config');
+// regular server groups without the default group, which every guest has
+$defaultGroup = (int) (CacheManager::i()->getServerInfo()['virtualserver_default_server_group'] ?? 0);
+$serverGroups = [];
+foreach (CacheManager::i()->getServerGroupList() ?? [] as $sgid => $group) {
+    if ((int) $group['type'] === 1 && (int) $sgid !== $defaultGroup) $serverGroups[(int) $sgid] = (string) $group['name'];
+}
+
+adminHeader(__a('ADMIN_ROLES_TITLE'), 'config');
+
+if (isset($_GET['flash'])) {
+    flashMessage(($_GET['type'] ?? '') === 'danger' ? 'danger' : 'success', (string) $_GET['flash']);
+}
+
+$csrf = '<input type="hidden" name="csrf-token" value="' . htmlspecialchars(CsrfUtils::getToken()) . '">';
 ?>
 
-<?php if ($flash): ?>
-<div class="alert alert-success alert-dismissible fade show">
-    <?= htmlspecialchars($flash) ?>
-    <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
-</div>
-<?php endif; ?>
+<p class="text-muted"><?= htmlspecialchars(__a('ADMIN_ROLES_INTRO')) ?></p>
 
 <div class="row">
-    <div class="col-md-7">
+    <div class="col-lg-7">
         <div class="card mb-4">
-            <div class="card-header"><?= htmlspecialchars(__a('ADMIN_ADMINS_CURRENT')) ?></div>
-            <div class="card-body p-0">
-                <table class="table mb-0">
-                    <thead>
-                        <tr>
-                            <th><?= htmlspecialchars(__a('ADMIN_ADMINS_TABLE_CLDBID')) ?></th>
-                            <th><?= htmlspecialchars(__a('ADMIN_ADMINS_TABLE_ACTION')) ?></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                    <?php foreach ($admins as $cldbid): ?>
-                    <tr>
-                        <td><code><?= (int)$cldbid ?></code>
-                            <?php if ((int)$cldbid === Auth::getCldbid()): ?>
-                                <span class="badge badge-info ml-1"><?= htmlspecialchars(__a('ADMIN_ADMINS_YOU_BADGE')) ?></span>
-                            <?php endif; ?>
-                        </td>
-                        <td>
-                            <?php if ((int)$cldbid !== Auth::getCldbid()): ?>
-                            <form method="post" style="display:inline"
-                                  onsubmit="return confirm(<?= json_encode(__a('ADMIN_ADMINS_CONFIRM_REMOVE')) ?>)">
-                                <input type="hidden" name="csrf-token" value="<?= htmlspecialchars(CsrfUtils::getToken()) ?>">
-                                <input type="hidden" name="action" value="remove">
-                                <input type="hidden" name="cldbid" value="<?= (int)$cldbid ?>">
-                                <button type="submit" class="btn btn-sm btn-outline-danger">
-                                    <i class="fas fa-trash"></i> <?= htmlspecialchars(__a('ADMIN_BTN_REMOVE')) ?>
-                                </button>
-                            </form>
-                            <?php else: ?>
-                                <span class="text-muted small"><?= htmlspecialchars(__a('ADMIN_ADMINS_CANNOT_REMOVE_SELF')) ?></span>
-                            <?php endif; ?>
-                        </td>
-                    </tr>
-                    <?php endforeach; ?>
-                    </tbody>
-                </table>
-            </div>
+            <div class="card-header"><?= htmlspecialchars(__a('ADMIN_ROLES_PEOPLE')) ?></div>
+            <table class="table mb-0">
+                <?php foreach ($people as $cldbid => $role): ?>
+                <tr>
+                    <td><?= htmlspecialchars($nicknames[$cldbid] ?? '') ?> <code>ID <?= (int) $cldbid ?></code></td>
+                    <td><span class="badge badge-<?= $role === Roles::ADMIN ? 'warning' : 'info' ?>"><?= htmlspecialchars($roleNames[$role]) ?></span></td>
+                    <td class="text-right">
+                        <?php if ($cldbid !== Auth::getCldbid()): ?>
+                        <form method="post" style="display:inline" onsubmit="return confirm(<?= htmlspecialchars(json_encode(__a('ADMIN_ROLES_CONFIRM_REMOVE'))) ?>)">
+                            <?= $csrf ?>
+                            <input type="hidden" name="action" value="remove">
+                            <input type="hidden" name="cldbid" value="<?= (int) $cldbid ?>">
+                            <button type="submit" class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>
+                        </form>
+                        <?php endif; ?>
+                    </td>
+                </tr>
+                <?php endforeach; ?>
+            </table>
         </div>
     </div>
 
-    <div class="col-md-5">
-        <div class="card mb-4">
-            <div class="card-header"><?= htmlspecialchars(__a('ADMIN_ADMINS_ADD_TITLE')) ?></div>
+    <div class="col-lg-5">
+        <form method="post" class="card mb-4">
+            <div class="card-header"><?= htmlspecialchars(__a('ADMIN_ROLES_ADD')) ?></div>
             <div class="card-body">
-                <form method="post">
-                    <input type="hidden" name="csrf-token" value="<?= htmlspecialchars(CsrfUtils::getToken()) ?>">
-                    <input type="hidden" name="action" value="add">
-                    <div class="form-group">
-                        <label><?= htmlspecialchars(__a('ADMIN_ADMINS_CLDBID_LABEL')) ?></label>
-                        <input type="number" class="form-control" name="cldbid" min="1" required>
-                    </div>
-                    <?php if (!empty($onlineClients)): ?>
-                    <div class="form-group">
-                        <label><?= htmlspecialchars(__a('ADMIN_ADMINS_ONLINE_LABEL')) ?></label>
-                        <?php foreach ($onlineClients as $c): ?>
-                        <button type="button" class="btn btn-sm btn-outline-secondary btn-block text-left mb-1"
-                                onclick="document.querySelector('[name=cldbid]').value=<?= (int)$c['client_database_id'] ?>">
-                            <?= htmlspecialchars((string)$c['client_nickname']) ?>
-                            <span class="float-right text-muted">ID: <?= (int)$c['client_database_id'] ?></span>
-                        </button>
-                        <?php endforeach; ?>
-                    </div>
-                    <?php endif; ?>
-                    <button type="submit" class="btn btn-primary btn-block">
-                        <i class="fas fa-plus"></i> <?= htmlspecialchars(__a('ADMIN_BTN_ADD')) ?>
+                <?= $csrf ?>
+                <input type="hidden" name="action" value="set">
+                <div class="form-group">
+                    <label for="role-cldbid"><?= htmlspecialchars(__a('ADMIN_ADMINS_CLDBID_LABEL')) ?></label>
+                    <input type="number" class="form-control" id="role-cldbid" name="cldbid" min="1" required>
+                </div>
+                <?php if ($online): ?>
+                <div class="form-group">
+                    <label><?= htmlspecialchars(__a('ADMIN_ADMINS_ONLINE_LABEL')) ?></label>
+                    <?php foreach ($online as $id => $nickname): ?>
+                    <button type="button" class="btn btn-sm btn-outline-secondary btn-block text-left mb-1"
+                            onclick="document.getElementById('role-cldbid').value=<?= (int) $id ?>">
+                        <?= htmlspecialchars($nickname) ?> <span class="float-right text-muted">ID: <?= (int) $id ?></span>
                     </button>
-                </form>
+                    <?php endforeach; ?>
+                </div>
+                <?php endif; ?>
+                <div class="form-group">
+                    <label for="role-name"><?= htmlspecialchars(__a('ADMIN_ROLES_ROLE')) ?></label>
+                    <select class="form-control" id="role-name" name="role">
+                        <option value="editor"><?= htmlspecialchars($roleNames[Roles::EDITOR]) ?></option>
+                        <option value="admin"><?= htmlspecialchars($roleNames[Roles::ADMIN]) ?></option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-plus"></i> <?= htmlspecialchars(__a('ADMIN_BTN_ADD')) ?></button>
             </div>
-        </div>
+        </form>
     </div>
 </div>
+
+<form method="post" class="card mb-4">
+    <div class="card-header"><?= htmlspecialchars(__a('ADMIN_ROLES_GROUPS')) ?></div>
+    <div class="card-body">
+        <?= $csrf ?>
+        <input type="hidden" name="action" value="groups">
+        <?php if (!$serverGroups): ?>
+            <p class="mb-0"><?= htmlspecialchars(__a('ADMIN_ROLES_GROUPS_OFFLINE')) ?></p>
+        <?php else: ?>
+        <div class="row">
+            <?php foreach (Roles::ALL as $role): $selected = Roles::getGroups($role); ?>
+            <div class="col-md-6">
+                <h5><?= htmlspecialchars($roleNames[$role]) ?></h5>
+                <?php foreach ($serverGroups as $sgid => $name): ?>
+                <div class="custom-control custom-checkbox">
+                    <input type="checkbox" class="custom-control-input" id="group-<?= $role ?>-<?= $sgid ?>" name="groups[<?= $role ?>][]" value="<?= $sgid ?>"<?= in_array($sgid, $selected, true) ? ' checked' : '' ?>>
+                    <label class="custom-control-label" for="group-<?= $role ?>-<?= $sgid ?>"><?= htmlspecialchars($name) ?></label>
+                </div>
+                <?php endforeach; ?>
+            </div>
+            <?php endforeach; ?>
+        </div>
+        <button type="submit" class="btn btn-primary mt-3"><i class="fas fa-save"></i> <?= htmlspecialchars(__a('ADMIN_BTN_SAVE')) ?></button>
+        <?php endif; ?>
+    </div>
+</form>
 
 <?php adminFooter(); ?>

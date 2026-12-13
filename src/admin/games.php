@@ -2,7 +2,7 @@
 require_once __DIR__ . '/_auth.php';
 require_once __DIR__ . '/_layout.php';
 
-requireAdmin();
+requireEditor();
 
 use Wruczek\TSWebsite\GameStore;
 use Wruczek\TSWebsite\Utils\CsrfUtils;

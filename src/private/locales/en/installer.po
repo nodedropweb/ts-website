@@ -345,3 +345,186 @@ msgstr "Let others know about this project"
 
 msgid "INSTALLER_DONE_METRICS_ERROR"
 msgstr "Error sending metrics :("
+
+msgid "SETUP_LOCKED"
+msgstr "The website is already installed. Use the admin panel or \"php tsw.phar\" to change it."
+
+msgid "SETUP_STEP_REQUIREMENTS"
+msgstr "Check"
+
+msgid "SETUP_STEP_DATABASE"
+msgstr "Database"
+
+msgid "SETUP_STEP_TEAMSPEAK"
+msgstr "TeamSpeak"
+
+msgid "SETUP_STEP_WEBSITE"
+msgstr "Website"
+
+msgid "SETUP_STEP_DONE"
+msgstr "Done"
+
+msgid "SETUP_REQ_PHP"
+msgstr "PHP 8.4 or newer"
+
+msgid "SETUP_REQ_WRITABLE"
+msgstr "Folder {0} is writable"
+
+msgid "SETUP_OK"
+msgstr "OK"
+
+msgid "SETUP_MISSING"
+msgstr "missing"
+
+msgid "SETUP_NEXT"
+msgstr "Next"
+
+msgid "SETUP_AGAIN"
+msgstr "Check again"
+
+msgid "SETUP_DB_INTRO"
+msgstr "Create an empty MySQL or MariaDB database with its own user first."
+
+msgid "SETUP_DB_HOST"
+msgstr "Database server"
+
+msgid "SETUP_DB_PORT"
+msgstr "Port"
+
+msgid "SETUP_DB_NAME"
+msgstr "Database name"
+
+msgid "SETUP_DB_USER"
+msgstr "User"
+
+msgid "SETUP_DB_PASSWORD"
+msgstr "Password"
+
+msgid "SETUP_DB_PREFIX"
+msgstr "Table prefix"
+
+msgid "SETUP_DB_KEEP"
+msgstr "Keep and reuse existing tables"
+
+msgid "SETUP_ERR_SESSION"
+msgstr "Your session expired, please send the form again."
+
+msgid "SETUP_ERR_PREFIX"
+msgstr "The prefix may only contain letters, digits and underscores."
+
+msgid "SETUP_ERR_TABLES_EXIST"
+msgstr "There are tables with this prefix already. Choose another one, keep them (box below) or reset them with \"php tsw.phar reset\"."
+
+msgid "SETUP_ERR_WRITE"
+msgstr "Cannot write {0}. Check the file permissions."
+
+msgid "SETUP_ERR_DB"
+msgstr "Database error:"
+
+msgid "SETUP_ERR_TS"
+msgstr "TeamSpeak is not reachable like this:"
+
+msgid "SETUP_ERR_SITE"
+msgstr "Please enter a title, an address starting with http(s):// and a valid time zone."
+
+msgid "SETUP_TS_INTRO"
+msgstr "Access to the ServerQuery interface of your TeamSpeak server."
+
+msgid "SETUP_TS_HOST"
+msgstr "TeamSpeak server address"
+
+msgid "SETUP_TS_QUERYPORT"
+msgstr "Query port"
+
+msgid "SETUP_TS_USER"
+msgstr "Query user"
+
+msgid "SETUP_TS_USER_HINT"
+msgstr "Use a query login of its own, not serveradmin."
+
+msgid "SETUP_TS_PASSWORD"
+msgstr "Query password"
+
+msgid "SETUP_TS_VOICEPORT"
+msgstr "Voice port"
+
+msgid "SETUP_TS_ADDRESS"
+msgstr "Public address"
+
+msgid "SETUP_TS_ADDRESS_HINT"
+msgstr "Your visitors connect to this address."
+
+msgid "SETUP_TS_NICKNAME"
+msgstr "Nickname of the website on the server"
+
+msgid "SETUP_TS_SKIP"
+msgstr "Save without testing the connection"
+
+msgid "SETUP_SITE_TITLE"
+msgstr "Website name"
+
+msgid "SETUP_SITE_URL"
+msgstr "Website address"
+
+msgid "SETUP_SITE_TIMEZONE"
+msgstr "Time zone"
+
+msgid "SETUP_SITE_GAMES"
+msgstr "Add the example games"
+
+msgid "SETUP_DONE"
+msgstr "The installation is complete. Read the next steps before closing this page."
+
+msgid "SETUP_GUIDE_LOGIN_TITLE"
+msgstr "How to get into the admin panel"
+
+msgid "SETUP_GUIDE_CODE"
+msgstr "Your one-time code for the first admin (only here and with \"php tsw.phar setup:token\"):"
+
+msgid "SETUP_GUIDE_LOGIN_1"
+msgstr "Connect to the TeamSpeak server, so you show up in the list of people online."
+
+msgid "SETUP_GUIDE_LOGIN_2"
+msgstr "Open this page, enter the one-time code and pick yourself:"
+
+msgid "SETUP_GUIDE_LOGIN_3"
+msgstr "Click \"Login\" on the website (the confirmation code arrives as a TeamSpeak message). The Admin button then leads to the admin panel at"
+
+msgid "SETUP_GUIDE_ROLES_TITLE"
+msgstr "Who may do what (roles)"
+
+msgid "SETUP_GUIDE_ROLES"
+msgstr "Admin, Configuration, \"Manage roles and access\": admins may do everything, editors maintain news, FAQ and games. Give a role to single people or to a TeamSpeak server group."
+
+msgid "SETUP_GUIDE_GAMES_TITLE"
+msgstr "Games on the home page"
+
+msgid "SETUP_GUIDE_GAMES"
+msgstr "Admin, Games: add games, upload covers and tick \"Show on the website\". The home page shows five visible games, the ones being played first, the others at random. \"Order\" applies to the games page. \"TeamSpeak channels\" defines when a cover shows \"Now Playing\"."
+
+msgid "SETUP_GUIDE_NEWS_TITLE"
+msgstr "Writing news"
+
+msgid "SETUP_GUIDE_NEWS"
+msgstr "Admin, News, new entry: enter title and text and save. The newest entry is on top of the home page."
+
+msgid "SETUP_GUIDE_FAQ_TITLE"
+msgstr "FAQ"
+
+msgid "SETUP_GUIDE_FAQ"
+msgstr "Admin, FAQ, new entry: enter question and answer and save."
+
+msgid "SETUP_GUIDE_LEGAL_TITLE"
+msgstr "Imprint and privacy"
+
+msgid "SETUP_GUIDE_LEGAL"
+msgstr "Fill in the imprint in the admin panel. The privacy policy starts as a template: create private/sql/datenschutz.html with your text."
+
+msgid "SETUP_GUIDE_CLI_TITLE"
+msgstr "Command line"
+
+msgid "SETUP_GUIDE_CLI"
+msgstr "Run tsw.phar in the project folder to configure, back up and reset the website:"
+
+msgid "SETUP_TO_WEBSITE"
+msgstr "Go to the website"

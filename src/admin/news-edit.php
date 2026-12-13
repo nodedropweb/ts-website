@@ -3,7 +3,7 @@ require_once __DIR__ . '/_auth.php';
 require_once __DIR__ . '/_layout.php';
 require_once __DIR__ . '/_editor.php';
 
-requireAdmin();
+requireEditor();
 
 use Wruczek\TSWebsite\News\DefaultNewsStore;
 use Wruczek\TSWebsite\Utils\CsrfUtils;

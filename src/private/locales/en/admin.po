@@ -289,7 +289,7 @@ msgid "ADMIN_CONFIG_BTN_QUERY"
 msgstr "Configure TeamSpeak Connection"
 
 msgid "ADMIN_CONFIG_BTN_ADMINS"
-msgstr "Manage Admin Access"
+msgstr "Manage roles and access"
 
 msgid "ADMIN_CONFIG_EDIT_IN_ASSIGNER"
 msgstr "Edit in Assigner Editor"
@@ -771,3 +771,51 @@ msgstr "Exceptions from counting all"
 
 msgid "ADMIN_GAMES_EXCLUDED_HINT"
 msgstr "People in these channels or their sub channels are not counted (e.g. AFK). Only applies together with “Count all channels without a game of their own”."
+
+msgid "ADMIN_ROLE_ADMIN"
+msgstr "Admin"
+
+msgid "ADMIN_ROLE_EDITOR"
+msgstr "Editor"
+
+msgid "ADMIN_ROLES_TITLE"
+msgstr "Roles and access"
+
+msgid "ADMIN_ROLES_INTRO"
+msgstr "Admins may do everything. Editors maintain news, FAQ and games. Only give the editor role to people you trust: their texts are shown with unfiltered HTML."
+
+msgid "ADMIN_ROLES_PEOPLE"
+msgstr "People"
+
+msgid "ADMIN_ROLES_ADD"
+msgstr "Give a role"
+
+msgid "ADMIN_ROLES_ROLE"
+msgstr "Role"
+
+msgid "ADMIN_ROLES_GROUPS"
+msgstr "Roles for TeamSpeak server groups"
+
+msgid "ADMIN_ROLES_GROUPS_OFFLINE"
+msgstr "The server groups are not available right now."
+
+msgid "ADMIN_ROLES_SAVED"
+msgstr "Saved."
+
+msgid "ADMIN_ROLES_ERR_SELF"
+msgstr "Not saved: you would remove your own admin access."
+
+msgid "ADMIN_ROLES_ERR_INPUT"
+msgstr "Invalid input."
+
+msgid "ADMIN_ROLES_CONFIRM_REMOVE"
+msgstr "Remove access for this person?"
+
+msgid "ADMIN_SETUP_TOKEN_LABEL"
+msgstr "One-time code"
+
+msgid "ADMIN_SETUP_TOKEN_HINT"
+msgstr "From the end of the installation or from: php tsw.phar setup:token"
+
+msgid "ADMIN_SETUP_ERR_TOKEN"
+msgstr "The one-time code is wrong."
