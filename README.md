@@ -13,6 +13,10 @@
 |---|---|
 | ![Games](docs/screenshots/games-wide-en.jpg) | ![Server viewer](docs/screenshots/viewer-wide-en.jpg) |
 
+| Online statistics | Who is up for it? |
+|---|---|
+| ![Online statistics](docs/screenshots/stats-en.jpg) | ![Who is up for it](docs/screenshots/bock-en.jpg) |
+
 **On a phone**
 
 <img src="docs/screenshots/games-narrow-en.jpg" alt="Games, On a phone" width="270"> <img src="docs/screenshots/viewer-narrow-en.jpg" alt="Server viewer, On a phone" width="270">
@@ -31,6 +35,7 @@
    - 3.3 [Setting Up Your First Admin Account](#33-setting-up-your-first-admin-account)
    - 3.4 [The tsw.phar Command-Line Tool](#34-the-tswphar-command-line-tool)
    - 3.5 [Updating](#35-updating)
+   - 3.6 [The Cron Job](#36-the-cron-job)
 4. [The Website — What Visitors See](#4-the-website--what-visitors-see)
    - 4.1 [Server Viewer](#41-server-viewer)
    - 4.2 [Ban List](#42-ban-list)
@@ -44,6 +49,10 @@
    - 4.10 [Games and "Now Playing"](#410-games-and-now-playing)
    - 4.11 [Banners in the TeamSpeak Client](#411-banners-in-the-teamspeak-client)
    - 4.12 [TeamSpeak Theme Downloads](#412-teamspeak-theme-downloads)
+   - 4.13 [Online Statistics](#413-online-statistics)
+   - 4.14 [Polls](#414-polls)
+   - 4.15 [Who Is Up for It?](#415-who-is-up-for-it)
+   - 4.16 [Notifications and the App](#416-notifications-and-the-app)
 5. [The Admin Panel](#5-the-admin-panel)
    - 5.1 [Accessing the Admin Panel](#51-accessing-the-admin-panel)
    - 5.2 [News](#52-news)
@@ -59,6 +68,7 @@
    - 5.12 [Managing Games](#512-managing-games)
    - 5.13 [Roles and Access](#513-roles-and-access)
    - 5.14 [Guided Tour and Help Texts](#514-guided-tour-and-help-texts)
+   - 5.15 [Managing Polls](#515-managing-polls)
 6. [Troubleshooting](#6-troubleshooting)
 7. [Security Notes](#7-security-notes)
 
@@ -136,6 +146,10 @@ Compared with the `2.0` branch of [Wruczek/ts-website](https://github.com/Wrucze
 | Login with TeamSpeak, group assigner | ✅ | ✅ |
 | Several languages, detected automatically | ✅ | ✅ |
 | Games pages with "Now Playing" | ❌ | ✅ |
+| Online statistics: busiest times, most played games | ❌ | ✅ |
+| Polls | ❌ | ✅ |
+| "Who is up for it?" on each game | ❌ | ✅ |
+| Push notifications for chosen games | ❌ | ✅ |
 | Game descriptions in several languages | ❌ | ✅ |
 | Selectable themes | 1 | 8 |
 | Install as app on phone or computer | ❌ | ✅ |
@@ -173,6 +187,8 @@ Check these before you install. If you do not manage the server yourself, ask yo
 | **PHP** | 8.4 or newer | PHP 8.4 |
 | **Database** | MariaDB 10.5+ or MySQL 8.0+ | MariaDB 10.11 |
 | **Tools** | Git and Composer | |
+| **Cron** | One job every five minutes, for statistics and notifications ([3.6](#36-the-cron-job)) | |
+| **HTTPS** | Required for notifications and installing as an app | |
 | **Disk space** | About 30 MB for the software, plus your pictures. With 84 games and their pictures this installation needs about 370 MB. | |
 
 ### PHP extensions
@@ -181,7 +197,8 @@ Check these before you install. If you do not manage the server yourself, ask yo
 |---|---|
 | `pdo_mysql`, `mysqli` | Database and installer |
 | `mbstring`, `json`, `ctype`, `tokenizer` | Basic functions and templates |
-| `curl` | Checked by the installer |
+| `curl` | Checked by the installer; sending notifications |
+| `openssl` | Encrypting and signing notifications |
 | `gd` with JPEG, PNG, WebP and FreeType | Picture uploads, channel banners, avatars |
 | `fileinfo` | Checking uploaded files |
 | `phar` (command line) | The `tsw.phar` tool |
@@ -212,7 +229,7 @@ php -v && php -m
 
 ### For visitors
 
-A current web browser; phones work too. Logging in and joining need a TeamSpeak client.
+A current web browser; phones work too. Logging in and joining need a TeamSpeak client. Notifications need a browser with web push, such as Chrome, Edge or Firefox; on an iPhone the website has to be added to the home screen first. Some browsers, for example Ecosia, offer no push service.
 
 ---
 
@@ -323,6 +340,16 @@ git pull
 cd src && composer install --no-dev && cd .. && php tsw.phar cache:clear
 ```
 
+### 3.6 The Cron Job
+
+Statistics and notifications need a job that looks at the TeamSpeak server every five minutes. Run it **as the user of the web server**, because it shares the cache and the notification key with the website. On Debian or Ubuntu, adjust the path and create the file `/etc/cron.d/ts-website` as root:
+
+```bash
+echo '*/5 * * * * www-data php /var/www/ts-website/src/private/cron/stats.php' > /etc/cron.d/ts-website
+```
+
+The job prints nothing when all is well. Without it the statistics stay empty and nobody is notified about games. The database tables of the new features are created automatically.
+
 ---
 
 ## 4. The Website — What Visitors See
@@ -387,6 +414,8 @@ Visitors log in using their **TeamSpeak identity** — no separate password is r
 > - Ensure TeamSpeak poke notifications are not disabled in your client settings
 
 Once logged in, your username appears in the navigation bar. Click it to access the logout option.
+
+> The website recognises you by your address: TeamSpeak and the browser have to use the same internet connection. On a phone, connect to the same Wi-Fi as your TeamSpeak computer.
 
 ### 4.7 Changing the Language
 
@@ -487,6 +516,48 @@ The menu entry appears as soon as one of them is there. The folder is not part o
 
 ---
 
+### 4.13 Online Statistics
+
+The page `/statistik` shows when the server is busiest and what is played. The menu reads **Games, Viewer, Statistics, Polls, More**; the less used pages are under **More**.
+
+- **When most people are around:** the average number online by weekday and hour over the last 8 weeks.
+- **Most played:** player hours per game over the last 4 weeks, counted by the game channels.
+- **Who is around when:** voluntary. Logged-in people click **Join** to be recorded by name, and only logged-in people see the names. **Leave and delete my data** removes everything at once. Named data is kept for 180 days, the anonymous counts for 730 days.
+
+![Online statistics (sample data)](docs/screenshots/stats-en.jpg)
+
+![Who is around when (sample names)](docs/screenshots/stats-members-en.jpg)
+
+Times are shown in the time zone `Europe/Berlin`, unless the configuration value `stats_timezone` names another one.
+
+### 4.14 Polls
+
+The page `/abstimmungen` lists the polls. After logging in, each TeamSpeak identity has one vote, which can be changed while the poll is open. Only the number of votes is shown, not who voted for what. The menu entry appears as soon as there is a poll. Creating polls is described in [5.15](#515-managing-polls).
+
+![Polls (sample data)](docs/screenshots/polls-en.jpg)
+
+### 4.15 Who Is Up for It?
+
+Logged-in people press **I am up for it** on a game page. It counts until midnight. The covers show the number, and the home page sums up what people want to play today. Guests see the numbers, logged-in people also the names.
+
+![What people are up for today (sample names)](docs/screenshots/bock-en.jpg)
+
+### 4.16 Notifications and the App
+
+The **bell** in the menu bar opens `/benachrichtigungen`. After logging in:
+
+1. Click **Turn on for this device** and allow notifications in the browser.
+2. **Send a test** to see that it arrives.
+3. Tick your games and click **Save selection**.
+
+A message arrives when somebody starts playing one of these games (at most once every 6 hours per game), or when at least two people are up for it (once a day). You are not told about games you are already in or signed up for yourself. Each person can register up to 10 devices.
+
+![Notifications (sample data)](docs/screenshots/push-en.jpg)
+
+**As an app:** the button **Install as app** on the home page puts the website on the home screen under the name of the website. Notifications work there as in the browser.
+
+---
+
 ## 5. The Admin Panel
 
 Everything on your website is set up in the browser: content, games, groups, design and the TeamSpeak connection.
@@ -495,6 +566,7 @@ Everything on your website is set up in the browser: content, games, groups, des
 |---|---|
 | write news, FAQ or rules | [5.2](#52-news), [5.3](#53-faq-management), [5.4](#54-rules-editor) |
 | show your games | [5.12](#512-managing-games) |
+| ask your members | [5.15](#515-managing-polls) |
 | let members pick their groups | [5.5](#55-group-assigner-settings) |
 | change settings | [5.7](#57-website-configuration) |
 | change the look | [5.8](#58-theme-background-images), [5.10](#510-favicon--site-icon-management), [5.11](#511-seo--social-media-settings) |
@@ -750,7 +822,7 @@ With **Create a TeamSpeak channel** ticked (default for new games), saving a gam
 | Role | May do |
 |---|---|
 | **Admin** | Everything, including settings and roles |
-| **Editor** | News, FAQ and Games |
+| **Editor** | News, FAQ, Games and Polls |
 
 Give a role under **Configuration → Manage roles and access**:
 
@@ -772,6 +844,21 @@ The admin dashboard starts a short tour on the first visit; the **Tour** button 
 ![Guided tour on the dashboard](docs/screenshots/admin-tour-en.jpg)
 
 When adding a control, give it a rule in `src/admin/_help.php` and a text `ADMIN_HELP_…` in both `admin.po` files. Tour steps are listed in `adminTour()` in `src/admin/_layout.php`.
+
+---
+
+### 5.15 Managing Polls
+
+Admins and editors open **Polls** in the admin menu.
+
+1. Enter the **question**.
+2. Enter the **choices**, one per line, 2 to 12.
+3. Optionally set when it **ends**, and whether more than one choice may be ticked.
+4. Click **Start poll**.
+
+The list below shows the votes. A poll can be closed, reopened and deleted. The choices cannot be edited afterwards; delete the poll and create a new one.
+
+![Managing polls (sample data)](docs/screenshots/admin-polls-en.jpg)
 
 ---
 
@@ -824,6 +911,17 @@ This removes all cached pages and data. The next page load will fetch fresh data
 - Verify that the TeamSpeak server's ServerQuery port (default: `10011`) is reachable from your web server
 - Check your web server's error log for connection errors
 
+### "The statistics stay empty"
+
+The cron job from [3.6](#36-the-cron-job) is missing or cannot reach TeamSpeak. Run `php src/private/cron/stats.php` as the web server user and read what it prints.
+
+### "Notifications do not arrive"
+
+- Press **Send a test** on the notifications page.
+- Check that the browser and the operating system allow notifications for the website.
+- Games must be ticked **and saved**.
+- Messages about games need the cron job ([3.6](#36-the-cron-job)). Errors are written to `src/private/cache/push.log`.
+
 ### "I get a 500 Internal Server Error"
 
 - Enable PHP error display temporarily and reload the page to see the actual error message
@@ -838,6 +936,8 @@ This removes all cached pages and data. The next page load will fetch fresh data
 - **Serve only `src/`.** `src/private/` is protected by the shipped `.htaccess` rules; check that your web server honours them.
 - **Keep `INSTALLER_LOCK` and `SETUP_LOCK` in place.**
 - **Protect your backups.** They and `.reset-profile.json` contain passwords.
+- **Guard `src/private/push-vapid.pem`.** It is the key that signs the notifications. It is created automatically, is part of `tsw.phar backup` and never belongs in a repository. With a new key everybody has to turn notifications on again.
+- **Update your privacy policy.** Statistics, polls, "Who is up for it?" and notifications store personal data; notifications are delivered through the push service of the browser maker (for example Google, Mozilla, Apple or Microsoft).
 - **Trust your editors** (see [Section 5.13](#513-roles-and-access)).
 - **Keep your software up to date** (see [Section 3.5](#35-updating)).
 - **All assets (JavaScript, CSS) are served locally** — no data is sent to external CDNs.

@@ -32,8 +32,8 @@ header("Content-Type: application/manifest+json; charset=utf-8");
 // All paths are relative, so the website also works in a subfolder
 echo json_encode([
     "id" => "viewer.php",
-    "name" => "$name – Viewer",
-    "short_name" => "Viewer",
+    "name" => $name,
+    "short_name" => $name,
     "start_url" => "viewer",
     "scope" => "./",
     "display" => "standalone",

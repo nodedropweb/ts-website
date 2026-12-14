@@ -124,3 +124,6 @@ src/private/SETUP_TOKEN
 
 # Claude Code settings, local to each machine
 .claude/
+
+# key which signs the push notifications
+src/private/push-vapid.pem

@@ -1,0 +1,56 @@
+{extends "body.latte"}
+{var $title = __get("POLLS_TITLE")}
+{var $navActiveIndex = 9}
+{var $hideSidebar = true}
+
+{block content}
+    <header class="page-head">
+        <h1>{_"POLLS_TITLE"}</h1>
+        <p>{_"POLLS_INTRO"}</p>
+    </header>
+
+    <div n:if="!$polls" class="alert alert-info text-center" role="alert">{_"POLLS_EMPTY"}</div>
+
+    <div n:foreach="$polls as $poll" class="card mb-4" id="poll-{$poll['pollid']}">
+        <div class="card-header">
+            <i class="fas fa-poll"></i> {$poll['question']}
+            <span n:if="!$poll['open']" class="badge badge-secondary ml-2">{_"POLLS_CLOSED"}</span>
+        </div>
+        <div class="card-body">
+            {var $canVote = $poll['open'] && $loggedIn}
+            <form method="post" action="abstimmungen">
+                {$csrfField}
+                <input type="hidden" name="poll" value="{$poll['pollid']}">
+
+                <p n:if="$canVote && $poll['multiple']" class="small text-muted">{_"POLLS_MULTIPLE"}</p>
+
+                <ul class="stats-bars poll-options">
+                    <li n:foreach="$poll['options'] as $option">
+                        <label class="stats-bar-name" title="{$option['label']}">
+                            <input n:if="$canVote" type="{$poll['multiple'] ? 'checkbox' : 'radio'}" name="option[]" value="{$option['optionid']}"
+                                   n:attr="checked => in_array((int) $option['optionid'], $poll['mine'], true), required => !$poll['multiple']">
+                            {$option['label']}
+                            <i n:if="!$canVote && in_array((int) $option['optionid'], $poll['mine'], true)" class="fas fa-check" title="{_"POLLS_YOUR_VOTE"}"></i>
+                        </label>
+                        <span class="stats-bar"><span n:if="$option['votes']" style="width: {(int) round(100 * $option['votes'] / $poll['voters'])}%"></span></span>
+                        <span class="stats-bar-value">{$option['votes']}</span>
+                    </li>
+                </ul>
+
+                <div class="d-flex flex-wrap align-items-center mt-3">
+                    {if $canVote}
+                        <button class="btn btn-primary btn-sm mr-3">{$poll['mine'] ? __get("POLLS_CHANGE") : __get("POLLS_VOTE")}</button>
+                    {elseif $poll['open']}
+                        <a href="#" class="btn btn-primary btn-sm mr-3" data-openLoginModal>{_"POLLS_LOGIN"}</a>
+                    {/if}
+                    <span class="small text-muted">
+                        {__get("POLLS_VOTERS", [$poll['voters']])}
+                        {if $poll['closes']}
+                            · {__get($poll['open'] ? "POLLS_ENDS" : "POLLS_ENDED", [\Wruczek\TSWebsite\Polls::formatTime((int) $poll['closes'], __get("POLLS_DATE_FORMAT"))])}
+                        {/if}
+                    </span>
+                </div>
+            </form>
+        </div>
+    </div>
+{/block}

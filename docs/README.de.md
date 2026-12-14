@@ -13,6 +13,10 @@
 |---|---|
 | ![Spiele](screenshots/games-wide-de.jpg) | ![Server-Viewer](screenshots/viewer-wide-de.jpg) |
 
+| Online-Statistik | Wer hat Bock? |
+|---|---|
+| ![Online-Statistik](screenshots/stats-de.jpg) | ![Wer hat Bock](screenshots/bock-de.jpg) |
+
 **Auf dem Handy**
 
 <img src="screenshots/games-narrow-de.jpg" alt="Spiele, Auf dem Handy" width="270"> <img src="screenshots/viewer-narrow-de.jpg" alt="Server-Viewer, Auf dem Handy" width="270">
@@ -31,6 +35,7 @@
    - 3.3 [Erstes Adminprofil einrichten](#33-erstes-adminprofil-einrichten)
    - 3.4 [Das Kommandozeilenwerkzeug tsw.phar](#34-das-kommandozeilenwerkzeug-tswphar)
    - 3.5 [Aktualisieren](#35-aktualisieren)
+   - 3.6 [Der Cronjob](#36-der-cronjob)
 4. [Die Website — Was Besucher sehen](#4-die-website--was-besucher-sehen)
    - 4.1 [Server-Viewer](#41-server-viewer)
    - 4.2 [Banliste](#42-banliste)
@@ -44,6 +49,10 @@
    - 4.10 [Spiele und „Wird gerade gespielt“](#410-spiele-und-wird-gerade-gespielt)
    - 4.11 [Banner im TeamSpeak-Client](#411-banner-im-teamspeak-client)
    - 4.12 [TeamSpeak-Themes zum Herunterladen](#412-teamspeak-themes-zum-herunterladen)
+   - 4.13 [Online-Statistik](#413-online-statistik)
+   - 4.14 [Umfragen](#414-umfragen)
+   - 4.15 [Wer hat Bock?](#415-wer-hat-bock)
+   - 4.16 [Benachrichtigungen und die App](#416-benachrichtigungen-und-die-app)
 5. [Das Admin-Panel](#5-das-admin-panel)
    - 5.1 [Zugang zum Admin-Panel](#51-zugang-zum-admin-panel)
    - 5.2 [News](#52-news)
@@ -59,6 +68,7 @@
    - 5.12 [Spiele verwalten](#512-spiele-verwalten)
    - 5.13 [Rollen und Zugriff](#513-rollen-und-zugriff)
    - 5.14 [Geführte Tour und Hilfetexte](#514-geführte-tour-und-hilfetexte)
+   - 5.15 [Umfragen verwalten](#515-umfragen-verwalten)
 6. [Fehlerbehebung](#6-fehlerbehebung)
 7. [Sicherheitshinweise](#7-sicherheitshinweise)
 
@@ -136,6 +146,10 @@ Verglichen mit dem Branch `2.0` von [Wruczek/ts-website](https://github.com/Wruc
 | Anmeldung über TeamSpeak, Gruppen-Assigner | ✅ | ✅ |
 | Mehrere Sprachen mit automatischer Erkennung | ✅ | ✅ |
 | Spieleseiten mit „Wird gerade gespielt“ | ❌ | ✅ |
+| Online-Statistik: stärkste Zeiten, meistgespielte Spiele | ❌ | ✅ |
+| Umfragen | ❌ | ✅ |
+| „Wer hat Bock?“ bei jedem Spiel | ❌ | ✅ |
+| Push-Benachrichtigungen für gewählte Spiele | ❌ | ✅ |
 | Spielbeschreibungen in mehreren Sprachen | ❌ | ✅ |
 | Wählbare Themes | 1 | 8 |
 | Als App auf Handy oder Computer installieren | ❌ | ✅ |
@@ -173,6 +187,8 @@ Prüfe das vor der Installation. Falls du den Server nicht selbst verwaltest, fr
 | **PHP** | 8.4 oder neuer | PHP 8.4 |
 | **Datenbank** | MariaDB 10.5+ oder MySQL 8.0+ | MariaDB 10.11 |
 | **Werkzeuge** | Git und Composer | |
+| **Cron** | Ein Auftrag alle fünf Minuten, für Statistik und Benachrichtigungen ([3.6](#36-der-cronjob)) | |
+| **HTTPS** | Nötig für Benachrichtigungen und die Installation als App | |
 | **Speicherplatz** | Etwa 30 MB für die Software, dazu deine Bilder. Mit 84 Spielen samt Bildern braucht diese Installation etwa 370 MB. | |
 
 ### PHP-Erweiterungen
@@ -181,7 +197,8 @@ Prüfe das vor der Installation. Falls du den Server nicht selbst verwaltest, fr
 |---|---|
 | `pdo_mysql`, `mysqli` | Datenbank und Installer |
 | `mbstring`, `json`, `ctype`, `tokenizer` | Grundfunktionen und Vorlagen |
-| `curl` | Wird vom Installer geprüft |
+| `curl` | Wird vom Installer geprüft; Versand der Benachrichtigungen |
+| `openssl` | Verschlüsseln und Signieren der Benachrichtigungen |
 | `gd` mit JPEG, PNG, WebP und FreeType | Bild-Uploads, Kanal-Banner, Avatare |
 | `fileinfo` | Prüfung hochgeladener Dateien |
 | `phar` (Kommandozeile) | Das Werkzeug `tsw.phar` |
@@ -212,7 +229,7 @@ php -v && php -m
 
 ### Für Besucher
 
-Ein aktueller Webbrowser; auch auf dem Handy. Zum Anmelden und Mitreden braucht es einen TeamSpeak-Client.
+Ein aktueller Webbrowser; auch auf dem Handy. Zum Anmelden und Mitreden braucht es einen TeamSpeak-Client. Benachrichtigungen brauchen einen Browser mit Web-Push, etwa Chrome, Edge oder Firefox; auf dem iPhone muss die Website zuerst zum Home-Bildschirm hinzugefügt werden. Manche Browser, zum Beispiel Ecosia, haben keinen Push-Dienst.
 
 ---
 
@@ -323,6 +340,16 @@ git pull
 cd src && composer install --no-dev && cd .. && php tsw.phar cache:clear
 ```
 
+### 3.6 Der Cronjob
+
+Statistik und Benachrichtigungen brauchen einen Auftrag, der alle fünf Minuten auf den TeamSpeak-Server schaut. Er läuft **als Benutzer des Webservers**, weil er sich Cache und Benachrichtigungsschlüssel mit der Website teilt. Unter Debian oder Ubuntu passt du den Pfad an und legst als root die Datei `/etc/cron.d/ts-website` an:
+
+```bash
+echo '*/5 * * * * www-data php /var/www/ts-website/src/private/cron/stats.php' > /etc/cron.d/ts-website
+```
+
+Wenn alles klappt, gibt der Auftrag nichts aus. Ohne ihn bleibt die Statistik leer und niemand erfährt von laufenden Spielen. Die Datenbanktabellen der neuen Funktionen entstehen von selbst.
+
 ---
 
 ## 4. Die Website — Was Besucher sehen
@@ -387,6 +414,8 @@ Besucher melden sich mit ihrer **TeamSpeak-Identität** an — kein separates Pa
 > - Stelle sicher, dass TeamSpeak-Poke-Benachrichtigungen in deinen Client-Einstellungen nicht deaktiviert sind
 
 Nach der Anmeldung erscheint dein Benutzername in der Navigationsleiste. Klicke darauf, um die Abmeldeoption aufzurufen.
+
+> Die Website erkennt dich an deiner Adresse: TeamSpeak und Browser müssen denselben Internetanschluss nutzen. Am Handy verbindest du dich mit demselben WLAN wie dein TeamSpeak-Rechner.
 
 ### 4.7 Sprache wechseln
 
@@ -487,6 +516,48 @@ Der Menüpunkt erscheint, sobald eine davon dort liegt. Der Ordner gehört nicht
 
 ---
 
+### 4.13 Online-Statistik
+
+Die Seite `/statistik` zeigt, wann am meisten los ist und was gespielt wird. Das Menü lautet **Spiele, Viewer, Statistik, Umfragen, Mehr**; die seltener genutzten Seiten stehen unter **Mehr**.
+
+- **Wann die meisten da sind:** durchschnittlich online je Wochentag und Stunde, aus den letzten 8 Wochen.
+- **Meistgespielt:** Spielerstunden je Spiel der letzten 4 Wochen, gemessen an den Spiele-Kanälen.
+- **Wer wann da ist:** freiwillig. Eingeloggte klicken auf **Mitmachen**, um mit Namen erfasst zu werden, und nur Eingeloggte sehen die Namen. **Aussteigen und meine Daten löschen** entfernt alles sofort. Daten mit Namen werden 180 Tage gespeichert, die namenlosen Zahlen 730 Tage.
+
+![Online-Statistik (Beispieldaten)](screenshots/stats-de.jpg)
+
+![Wer wann da ist (Beispielnamen)](screenshots/stats-members-de.jpg)
+
+Die Uhrzeiten gelten für die Zeitzone `Europe/Berlin`, sofern der Konfigurationswert `stats_timezone` keine andere nennt.
+
+### 4.14 Umfragen
+
+Die Seite `/abstimmungen` zeigt die Umfragen. Nach dem Einloggen hat jede TeamSpeak-Identität eine Stimme, die sich ändern lässt, solange die Umfrage läuft. Angezeigt wird nur die Zahl der Stimmen, nicht wer wofür gestimmt hat. Der Menüpunkt erscheint, sobald es eine Umfrage gibt. Das Anlegen steht in [5.15](#515-umfragen-verwalten).
+
+![Umfragen (Beispieldaten)](screenshots/polls-de.jpg)
+
+### 4.15 Wer hat Bock?
+
+Eingeloggte drücken auf einer Spieleseite **Ich hab Bock**. Das gilt bis Mitternacht. Die Cover zeigen die Anzahl, und die Startseite fasst zusammen, worauf heute Leute Lust haben. Gäste sehen die Zahlen, Eingeloggte auch die Namen.
+
+![Darauf haben heute Leute Bock (Beispielnamen)](screenshots/bock-de.jpg)
+
+### 4.16 Benachrichtigungen und die App
+
+Die **Glocke** in der Menüleiste führt zu `/benachrichtigungen`. Nach dem Einloggen:
+
+1. **Auf diesem Gerät einschalten** klicken und Benachrichtigungen im Browser erlauben.
+2. Mit **Test senden** prüfen, ob etwas ankommt.
+3. Spiele ankreuzen und **Auswahl speichern** klicken.
+
+Eine Nachricht kommt, wenn jemand eines dieser Spiele zu spielen beginnt (je Spiel höchstens alle 6 Stunden) oder mindestens zwei Leute darauf Bock haben (einmal am Tag). Über Spiele, bei denen du selbst schon dabei oder eingetragen bist, wirst du nicht benachrichtigt. Jede Person kann bis zu 10 Geräte anmelden.
+
+![Benachrichtigungen (Beispieldaten)](screenshots/push-de.jpg)
+
+**Als App:** Der Knopf **Als App installieren** auf der Startseite legt die Website unter ihrem Namen auf den Startbildschirm. Benachrichtigungen funktionieren dort wie im Browser.
+
+---
+
 ## 5. Das Admin-Panel
 
 Alles auf deiner Website stellst du im Browser ein: Inhalte, Spiele, Gruppen, Design und die TeamSpeak-Verbindung.
@@ -495,6 +566,7 @@ Alles auf deiner Website stellst du im Browser ein: Inhalte, Spiele, Gruppen, De
 |---|---|
 | News, FAQ oder Regeln schreiben | [5.2](#52-news), [5.3](#53-faq-verwalten), [5.4](#54-regeleditor) |
 | deine Spiele zeigen | [5.12](#512-spiele-verwalten) |
+| deine Mitglieder fragen | [5.15](#515-umfragen-verwalten) |
 | Mitglieder ihre Gruppen wählen lassen | [5.5](#55-gruppen-assigner-konfigurieren) |
 | Einstellungen ändern | [5.7](#57-website-konfiguration) |
 | das Aussehen ändern | [5.8](#58-theme-hintergrundbilder), [5.10](#510-favicon--site-icon-verwaltung), [5.11](#511-seo--social-media-einstellungen) |
@@ -750,7 +822,7 @@ Mit dem Haken **TeamSpeak-Kanal mit Banner anlegen** (bei neuen Spielen gesetzt)
 | Rolle | Darf |
 |---|---|
 | **Admin** | Alles, auch Einstellungen und Rollen |
-| **Redakteur** | News, FAQ und Spiele |
+| **Redakteur** | News, FAQ, Spiele und Umfragen |
 
 Vergeben wird eine Rolle unter **Konfiguration → Rollen und Zugriff verwalten**:
 
@@ -772,6 +844,21 @@ Die Admin-Übersicht startet beim ersten Besuch eine kurze Tour; der Knopf **Tou
 ![Geführte Tour auf der Übersicht](screenshots/admin-tour-de.jpg)
 
 Ein neues Bedienelement braucht eine Regel in `src/admin/_help.php` und einen Text `ADMIN_HELP_…` in beiden `admin.po`-Dateien. Die Schritte der Tour stehen in `adminTour()` in `src/admin/_layout.php`.
+
+---
+
+### 5.15 Umfragen verwalten
+
+Admins und Redakteure öffnen im Admin-Menü **Umfragen**.
+
+1. Die **Frage** eingeben.
+2. Die **Antworten** eingeben, eine pro Zeile, 2 bis 12.
+3. Wahlweise ein **Ende** festlegen und ob mehrere Antworten angekreuzt werden dürfen.
+4. **Umfrage starten** klicken.
+
+Die Liste darunter zeigt die Stimmen. Eine Umfrage lässt sich beenden, wieder öffnen und löschen. Die Antworten sind nachträglich nicht änderbar; lösche die Umfrage und lege eine neue an.
+
+![Umfragen verwalten (Beispieldaten)](screenshots/admin-polls-de.jpg)
 
 ---
 
@@ -824,6 +911,17 @@ Dadurch werden alle gecachten Seiten und Daten entfernt. Beim nächsten Seitenau
 - Stelle sicher, dass der ServerQuery-Port des TeamSpeak-Servers (Standard: `10011`) vom Webserver aus erreichbar ist
 - Prüfe das Fehlerprotokoll deines Webservers auf Verbindungsfehler
 
+### „Die Statistik bleibt leer“
+
+Der Cronjob aus [3.6](#36-der-cronjob) fehlt oder erreicht TeamSpeak nicht. Starte `php src/private/cron/stats.php` als Webserver-Benutzer und lies die Ausgabe.
+
+### „Benachrichtigungen kommen nicht an“
+
+- Auf der Benachrichtigungsseite **Test senden** drücken.
+- Prüfen, ob Browser und Betriebssystem der Website Benachrichtigungen erlauben.
+- Spiele müssen angekreuzt **und gespeichert** sein.
+- Meldungen zu Spielen brauchen den Cronjob ([3.6](#36-der-cronjob)). Fehler stehen in `src/private/cache/push.log`.
+
 ### „Ich bekomme einen 500 Internal Server Error"
 
 - Aktiviere vorübergehend die PHP-Fehlerausgabe und lade die Seite neu, um die tatsächliche Fehlermeldung zu sehen
@@ -838,6 +936,8 @@ Dadurch werden alle gecachten Seiten und Daten entfernt. Beim nächsten Seitenau
 - **Liefere nur `src/` aus.** `src/private/` schützen die mitgelieferten `.htaccess`-Regeln; prüfe, dass dein Webserver sie beachtet.
 - **Lasse `INSTALLER_LOCK` und `SETUP_LOCK` an ihrem Platz.**
 - **Schütze deine Sicherungen.** Sie und `.reset-profile.json` enthalten Passwörter.
+- **Hüte `src/private/push-vapid.pem`.** Mit diesem Schlüssel werden die Benachrichtigungen signiert. Er entsteht von selbst, steckt in `tsw.phar backup` und gehört nie in ein Repository. Mit einem neuen Schlüssel müssen alle die Benachrichtigungen neu einschalten.
+- **Ergänze deine Datenschutzerklärung.** Statistik, Umfragen, „Wer hat Bock?“ und Benachrichtigungen speichern persönliche Daten; die Nachrichten laufen über den Push-Dienst des Browser-Herstellers (zum Beispiel Google, Mozilla, Apple oder Microsoft).
 - **Vertraue deinen Redakteuren** (siehe [Abschnitt 5.13](#513-rollen-und-zugriff)).
 - **Halte deine Software aktuell** (siehe [Abschnitt 3.5](#35-aktualisieren)).
 - **Alle Assets (JavaScript, CSS) werden lokal bereitgestellt** — es werden keine Daten an externe CDNs gesendet.

@@ -1,0 +1,78 @@
+{extends "body.latte"}
+{var $title = __get("STATS_TITLE")}
+{var $navActiveIndex = 8}
+{var $hideSidebar = true}
+
+{block content}
+    {var $number = fn($n) => number_format($n, 1, __get('STATS_DECIMAL'), __get('STATS_THOUSANDS'))}
+    <header class="page-head">
+        <h1>{_"STATS_TITLE"}</h1>
+        <p>{_"STATS_INTRO"}</p>
+    </header>
+
+    <div class="card mb-4">
+        <div class="card-header"><i class="fas fa-clock"></i> {_"STATS_WHEN_TITLE"}</div>
+        <div class="card-body">
+            {if $since === null}
+                <p class="mb-0">{_"STATS_NOTHING_YET"}</p>
+            {else}
+                {var $max = 0}
+                {foreach $heatmap as $hours}{do $max = max($max, max($hours))}{/foreach}
+                <p>{__get("STATS_WHEN_TEXT", [date(__get("STATS_DATE_FORMAT"), $since)])} {__get("STATS_TIMEZONE", [$timezone])}</p>
+                {include "utils/heatmap.latte", values => $heatmap, max => $max, caption => __get("STATS_WHEN_TITLE"), format => fn($v) => __get("STATS_AVG_ONLINE", [$number($v)])}
+                <div class="heat-legend" aria-hidden="true">0 <span class="heat-scale"></span> {$number($max)} {_"STATS_PEOPLE"}</div>
+            {/if}
+        </div>
+    </div>
+
+    <div class="card mb-4" n:if="$topGames">
+        <div class="card-header"><i class="fas fa-gamepad"></i> {_"STATS_GAMES_TITLE"}</div>
+        <div class="card-body">
+            <p>{_"STATS_GAMES_TEXT"}</p>
+            <ul class="stats-bars">
+                <li n:foreach="$topGames as $game">
+                    <span class="stats-bar-name">{$game['title']}</span>
+                    <span class="stats-bar"><span style="width: {(int) round(100 * $game['hours'] / $topGames[0]['hours'])}%"></span></span>
+                    <span class="stats-bar-value">{__get("STATS_HOURS", [$number($game['hours'])])}</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header"><i class="fas fa-users"></i> {_"STATS_MEMBERS_TITLE"}</div>
+        <div class="card-body">
+            <p>{_"STATS_MEMBERS_TEXT"}</p>
+
+            {if !$loggedIn}
+                <a href="#" class="btn btn-primary" data-openLoginModal>{_"STATS_LOGIN"}</a>
+            {else}
+                <form method="post" action="statistik" class="mb-3">
+                    {$csrfField}
+                    {if $isMember}
+                        <span class="mr-2"><i class="fas fa-check"></i> {_"STATS_JOINED"}</span>
+                        <button class="btn btn-outline-danger btn-sm" name="action" value="leave" data-confirm="{_"STATS_LEAVE_CONFIRM"}" onclick="return confirm(this.dataset.confirm)">{_"STATS_LEAVE"}</button>
+                    {else}
+                        <button class="btn btn-primary" name="action" value="join">{_"STATS_JOIN"}</button>
+                    {/if}
+                </form>
+
+                <p n:if="!$members" class="mb-0 text-muted">{_"STATS_NOBODY"}</p>
+
+                <details n:foreach="$members as $member" class="stats-member">
+                    <summary>
+                        <strong>{$member['nickname']}</strong>
+                        {if $member['peak']}
+                            <span>{__get("STATS_HOURS", [$number($member['hours'])])}</span>
+                            <span>{__get("STATS_PEAK", [__get('STATS_DAY_' . $member['peak'][0]), __get('STATS_HOURS_RANGE', [$member['peak'][1], ($member['peak'][1] + 1) % 24])])}</span>
+                            <span n:if="$member['game']">{__get("STATS_MOSTLY", [$member['game']])}</span>
+                        {else}
+                            <span>{_"STATS_NOT_SEEN"}</span>
+                        {/if}
+                    </summary>
+                    {include "utils/heatmap.latte", values => $member['heatmap'], max => 1, caption => $member['nickname'], format => fn($v) => __get("STATS_SHARE", [(int) round(100 * $v)])}
+                </details>
+            {/if}
+        </div>
+    </div>
+{/block}

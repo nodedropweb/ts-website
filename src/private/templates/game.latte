@@ -31,6 +31,26 @@
                 </div>
             </div>
             <div class="col-lg-4">
+                {var $keen = \Wruczek\TSWebsite\Interest::i()->getToday()[(int) $game['gameid']] ?? []}
+                <div class="card interest-card">
+                    <div class="card-body">
+                        <h2 class="h5">{_"INTEREST_TITLE"}</h2>
+                        <p class="small text-muted">{_"INTEREST_TEXT"}</p>
+                        {if $auth::isLoggedIn()}
+                            {var $mine = isset($keen[$auth::getCldbid()])}
+                            <form method="post" action="api/interest.php">
+                                {$csrfField}
+                                <input type="hidden" name="game" value="{$game['slug']}">
+                                <button n:class="btn, btn-block, $mine ? btn-glass : btn-primary" aria-pressed="{$mine ? 'true' : 'false'}"><i class="fas {$mine ? 'fa-check' : 'fa-hand-paper'}"></i> {$mine ? __get('INTEREST_LEAVE') : __get('INTEREST_JOIN')}</button>
+                            </form>
+                        {else}
+                            <a href="#" class="btn btn-primary btn-block" data-openLoginModal><i class="fas fa-hand-paper"></i> {_"INTEREST_LOGIN"}</a>
+                        {/if}
+                        <p n:if="$auth::isLoggedIn()" class="small mt-2 mb-0"><a href="benachrichtigungen"><i class="fas fa-bell"></i> {_"INTEREST_NOTIFY"}</a></p>
+                        <p class="mt-3 mb-0">{$keen ? __get('INTEREST_COUNT', [count($keen)]) : __get('INTEREST_NOBODY')}</p>
+                        <p n:if="$keen && $auth::isLoggedIn()" class="mb-0"><span n:foreach="$keen as $name" class="badge badge-pill badge-primary mr-1">{$name}</span></p>
+                    </div>
+                </div>
                 <div class="card">
                     <div class="card-body">
                         <dl class="game-facts">

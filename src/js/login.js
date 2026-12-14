@@ -35,7 +35,7 @@ $(function () {
         })
     })
 
-    $("[data-openLoginModal]").click(function (e) {
+    $(document).on("click", "[data-openLoginModal]", function (e) {
         e.preventDefault()
         openLoginModal()
     })

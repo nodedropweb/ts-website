@@ -646,3 +646,41 @@ table.dataTable > tbody > tr.child td.child {
     color: var(--site-text, #333) !important;
 }
 
+
+/* Statistics: one hue from light to strong, taken from the theme */
+.heatmap-scroll { overflow-x: auto; }
+.heatmap { width: 100%; min-width: 560px; table-layout: fixed; border-collapse: separate; border-spacing: 2px; font-size: .75rem; }
+.heatmap thead td { width: 2.5rem; }
+.heatmap th { font-weight: 400; opacity: .75; white-space: nowrap; }
+.heatmap abbr { text-decoration: none; }
+.heatmap td[style] { height: 1.6rem; border-radius: 3px; background: color-mix(in srgb, var(--site-secondary-color, var(--primary, #7c5cff)) var(--heat), rgba(128, 128, 128, .14)); }
+.heatmap td.heat-empty { background: transparent; box-shadow: inset 0 0 0 1px rgba(128, 128, 128, .2); }
+.heatmap td[title]:hover { outline: 2px solid currentColor; }
+.heat-legend { display: flex; align-items: center; gap: .5rem; font-size: .75rem; margin-top: .5rem; }
+.heat-scale { width: 8rem; height: .6rem; border-radius: 3px; background: linear-gradient(90deg, rgba(128, 128, 128, .14), var(--site-secondary-color, var(--primary, #7c5cff))); }
+.stats-bars { list-style: none; padding: 0; margin: 0; }
+.stats-bars li { display: grid; grid-template-columns: minmax(6rem, 14rem) 1fr auto; gap: .75rem; align-items: center; padding: .2rem 0; }
+.stats-bar-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stats-bar span { display: block; height: .6rem; min-width: 3px; border-radius: 0 4px 4px 0; background: var(--site-secondary-color, var(--primary, #7c5cff)); }
+.stats-member { padding: .5rem 0; border-top: 1px solid rgba(128, 128, 128, .25); }
+.stats-member summary { cursor: pointer; }
+.stats-member summary span { margin-left: .75rem; font-size: .875rem; opacity: .8; }
+.stats-member .heatmap-scroll { margin-top: .5rem; }
+.poll-options label { margin: 0; white-space: normal; cursor: pointer; }
+.poll-options input { margin-right: .4rem; }
+.poll-options .stats-bar-value { min-width: 2ch; text-align: right; }
+
+/* bell for the notification settings, next to the menu button on phones */
+.nav-bell-mobile { color: #fff; font-size: 1.25rem; padding: .25rem .75rem; margin-right: .25rem; }
+.nav-bell-mobile i { margin: 0; }
+.nav-bell-mobile:hover, .nav-bell-mobile:focus { color: #fff; }
+
+/* narrow desktop windows: theme and language as icons, so the menu bar fits */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    #main-navbar #navbarDropdownTheme > i, #main-navbar #navbarDropdownLanguageChooser > i { display: inline-block; }
+    #main-navbar .nav-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+    #main-navbar .navbar-nav .nav-link { padding-left: .45rem; padding-right: .45rem; }
+    #main-navbar .login-button { max-width: 7rem; }
+}
+/* the desktop menu goes without icons, but the bell is nothing but one */
+#main-navbar .navbar-nav .nav-bell > i { display: inline-block; margin: 0; }

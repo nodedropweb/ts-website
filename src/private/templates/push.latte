@@ -1,0 +1,51 @@
+{extends "body.latte"}
+{var $title = __get("PUSH_TITLE")}
+{var $hideSidebar = true}
+
+{block content}
+    <header class="page-head">
+        <h1>{_"PUSH_TITLE"}</h1>
+        <p>{_"PUSH_INTRO"}</p>
+    </header>
+
+    {if !$loggedIn}
+        <a href="#" class="btn btn-primary" data-openLoginModal>{_"PUSH_LOGIN"}</a>
+    {else}
+        <div class="card mb-4" id="push-device" data-key="{$publicKey}">
+            <div class="card-header"><i class="fas fa-mobile-alt"></i> {_"PUSH_DEVICE_TITLE"}</div>
+            <div class="card-body">
+                <p data-push-state="checking">{_"PUSH_CHECKING"}</p>
+                <p data-push-state="unsupported" hidden>{_"PUSH_UNSUPPORTED"}</p>
+                <p data-push-state="blocked" hidden>{_"PUSH_BLOCKED"}</p>
+                <p data-push-state="off" hidden>{_"PUSH_OFF"}</p>
+                <p data-push-state="on" hidden><i class="fas fa-check"></i> {_"PUSH_ON"}</p>
+                <p data-push-state="noservice" class="text-danger" hidden>{_"PUSH_NO_SERVICE"}</p>
+                <p data-push-state="sent" role="status" hidden><i class="fas fa-paper-plane"></i> {_"PUSH_SENT"}</p>
+                <p data-push-state="error" class="text-danger" hidden>{_"PUSH_ERROR"} <code data-push-reason></code></p>
+                <button type="button" class="btn btn-primary" data-push-action="enable" hidden>{_"PUSH_ENABLE"}</button>
+                <button type="button" class="btn btn-glass" data-push-action="test" hidden>{_"PUSH_TEST"}</button>
+                <button type="button" class="btn btn-outline-danger" data-push-action="disable" hidden>{_"PUSH_DISABLE"}</button>
+            </div>
+        </div>
+
+        <form method="post" action="benachrichtigungen" class="card mb-4">
+            {$csrfField}
+            <div class="card-header"><i class="fas fa-gamepad"></i> {_"PUSH_GAMES_TITLE"}</div>
+            <div class="card-body">
+                <p>{_"PUSH_GAMES_TEXT"}</p>
+                <div n:if="$saved" class="alert alert-success" role="status">{_"PUSH_SAVED"}</div>
+                <div class="row">
+                    <label n:foreach="$games as $game" class="col-sm-6 col-md-4">
+                        <input type="checkbox" name="game[]" value="{$game['gameid']}" n:attr="checked => in_array((int) $game['gameid'], $chosen, true)">
+                        {$game['title']}
+                    </label>
+                </div>
+                <button class="btn btn-primary mt-2">{_"PUSH_SAVE"}</button>
+            </div>
+        </form>
+    {/if}
+{/block}
+
+{block footerbottom}
+    {$tplutils::includeScript("js/push.js", true)}
+{/block}

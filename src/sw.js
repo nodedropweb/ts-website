@@ -52,3 +52,24 @@ self.addEventListener('fetch', function (event) {
         })
     }))
 })
+
+self.addEventListener('push', function (event) {
+    var data = event.data ? event.data.json() : {}
+
+    event.waitUntil(self.registration.showNotification(data.title || 'TeamSpeak', {
+        body: data.body || '',
+        icon: 'img/icons/defaulticon-256.png',
+        tag: data.tag,
+        data: {url: data.url || ''}
+    }))
+})
+
+self.addEventListener('notificationclick', function (event) {
+    event.notification.close()
+    var url = new URL(event.notification.data.url, self.registration.scope).href
+
+    event.waitUntil(self.clients.matchAll({type: 'window', includeUncontrolled: true}).then(function (windows) {
+        var open = windows.filter(function (client) { return client.url === url })[0]
+        return open ? open.focus() : self.clients.openWindow(url)
+    }))
+})

@@ -20,6 +20,10 @@ Options -Indexes -MultiViews
     RewriteRule ^rules\.php$ %1regeln [R=301,L]
     RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) ([^? ]*/)faq\.php[? ]"
     RewriteRule ^faq\.php$ %1faq [R=301,L]
+    RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) ([^? ]*/)stats\.php[? ]"
+    RewriteRule ^stats\.php$ %1statistik [R=301,L]
+    RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) ([^? ]*/)polls\.php[? ]"
+    RewriteRule ^polls\.php$ %1abstimmungen [R=301,L]
     RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) ([^? ]*/)imprint\.php[? ]"
     RewriteRule ^imprint\.php$ %1impressum [R=301,L]
 
@@ -27,7 +31,7 @@ Options -Indexes -MultiViews
     RewriteRule ^datenschutz\.php$ %1datenschutz [R=301,L]
 
     # a trailing slash would break relative links
-    RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) ([^? ]*/(?:spiele(?:/[a-z0-9-]+)?|viewer|zuweiser|banns|regeln|faq|teamspeak|impressum|datenschutz))/[? ]"
+    RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) ([^? ]*/(?:spiele(?:/[a-z0-9-]+)?|viewer|zuweiser|banns|regeln|faq|statistik|abstimmungen|benachrichtigungen|teamspeak|impressum|datenschutz))/[? ]"
     RewriteRule ^ %1 [R=301,L]
 
     RewriteRule ^spiele$ games.php [QSA,L]
@@ -38,6 +42,9 @@ Options -Indexes -MultiViews
     RewriteRule ^banns$ bans.php [QSA,L]
     RewriteRule ^regeln$ rules.php [QSA,L]
     RewriteRule ^faq$ faq.php [QSA,L]
+    RewriteRule ^statistik$ stats.php [QSA,L]
+    RewriteRule ^abstimmungen$ polls.php [QSA,L]
+    RewriteRule ^benachrichtigungen$ push.php [QSA,L]
     RewriteRule ^impressum$ imprint.php [QSA,L]
     RewriteRule ^datenschutz$ datenschutz.php [QSA,L]
 </IfModule>

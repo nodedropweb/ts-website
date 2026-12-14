@@ -52,6 +52,7 @@
     <meta name="csrf-token" content="{$csrfToken}">
 
     <link rel="manifest" href="manifest.php">
+    <meta name="apple-mobile-web-app-title" content="{$config['website_title']}">
     <meta name="theme-color" content="#0b0a16">
     
     {var $customFavicon = $config["website_favicon_custom"] ?? false}
@@ -144,6 +145,9 @@
             {$config["nav_brand"]}
         </a>
 
+        {* on phones next to the menu button: inside the menu it ends up below the visible part *}
+        <a class="nav-link nav-bell-mobile d-lg-none ml-auto" href="benachrichtigungen" title="{_"NAV_PUSH"}" aria-label="{_"NAV_PUSH"}"><i class="fas fa-bell"></i></a>
+
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNavbarNavDropdown"
                 aria-controls="mainNavbarNavDropdown" aria-expanded="false" aria-label="{_"NAV_TOGGLE"}">
             <span class="navbar-toggler-icon"></span>
@@ -157,23 +161,30 @@
                 <li class="nav-item{if $navActiveIndex === 1} active{/if}">
                     <a class="nav-link" href="viewer"><i class="fas fa-eye"></i>{_"NAV_VIEWER"}</a>
                 </li>
-                <li class="nav-item{if $navActiveIndex === 2} active{/if}">
-                    <a class="nav-link" href="zuweiser"><i class="fas fa-user-tag"></i>{_"NAV_ASSIGNER"}</a>
+                <li class="nav-item{if $navActiveIndex === 8} active{/if}">
+                    <a class="nav-link" href="statistik"><i class="fas fa-chart-bar"></i>{_"NAV_STATS"}</a>
                 </li>
-                <li class="nav-item{if $navActiveIndex === 3} active{/if}">
-                    <a class="nav-link" href="banns"><i class="fas fa-ban"></i>{_"NAV_BANS"}</a>
-                </li>
-                <li class="nav-item{if $navActiveIndex === 4} active{/if}">
-                    <a class="nav-link" href="regeln" n:attr="hx-boost => $boost ? 'true'"><i class="fas fa-book"></i>{_"NAV_RULES"}</a>
-                </li>
-                <li class="nav-item{if $navActiveIndex === 5} active{/if}">
-                    <a class="nav-link" href="faq"><i class="far fa-question-circle"></i>{_"NAV_FAQ"}</a>
-                </li>
-                {if \Wruczek\TSWebsite\TeamSpeakThemes::available()}
-                    <li class="nav-item{if $navActiveIndex === 7} active{/if}">
-                        <a class="nav-link" href="teamspeak"><i class="fas fa-paint-brush"></i>{_"NAV_TSTHEME"}</a>
+                {* only there once somebody asked something, the bar is full enough *}
+                {if \Wruczek\TSWebsite\Polls::i()->exists()}
+                    <li class="nav-item{if $navActiveIndex === 9} active{/if}">
+                        <a class="nav-link" href="abstimmungen"><i class="fas fa-poll"></i>{_"NAV_POLLS"}</a>
                     </li>
                 {/if}
+                {* the rest in one menu, the bar has no room for every page *}
+                <li class="nav-item dropdown{if in_array($navActiveIndex, [2, 3, 4, 5, 7], true)} active{/if}">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMore" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="fas fa-ellipsis-h"></i>{_"NAV_MORE"}
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="navbarDropdownMore">
+                        <a class="dropdown-item{if $navActiveIndex === 2} active{/if}" href="zuweiser"><i class="fas fa-user-tag"></i>{_"NAV_ASSIGNER"}</a>
+                        <a class="dropdown-item{if $navActiveIndex === 3} active{/if}" href="banns"><i class="fas fa-ban"></i>{_"NAV_BANS"}</a>
+                        <a class="dropdown-item{if $navActiveIndex === 4} active{/if}" href="regeln" n:attr="hx-boost => $boost ? 'true'"><i class="fas fa-book"></i>{_"NAV_RULES"}</a>
+                        <a class="dropdown-item{if $navActiveIndex === 5} active{/if}" href="faq"><i class="far fa-question-circle"></i>{_"NAV_FAQ"}</a>
+                        {if \Wruczek\TSWebsite\TeamSpeakThemes::available()}
+                            <a class="dropdown-item{if $navActiveIndex === 7} active{/if}" href="teamspeak"><i class="fas fa-paint-brush"></i>{_"NAV_TSTHEME"}</a>
+                        {/if}
+                    </div>
+                </li>
             </ul>
             <ul class="navbar-nav ml-md-auto">
 
@@ -197,9 +208,14 @@
                     </li>
                 {/if}
 
+                {* always there, also without login, see the bell next to the menu button for phones *}
+                <li class="nav-item d-none d-lg-block">
+                    <a class="nav-link nav-bell" href="benachrichtigungen" title="{_"NAV_PUSH"}"><i class="fas fa-bell"></i><span class="sr-only">{_"NAV_PUSH"}</span></a>
+                </li>
+
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownTheme" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <i class="fas fa-palette"></i> Theme
+                        <i class="fas fa-palette"></i><span class="nav-label"> Theme</span>
                     </a>
                     <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownTheme">
                         <h6 class="dropdown-header">Theme</h6>
@@ -232,7 +248,7 @@
 
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownLanguageChooser" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <i class="fas fa-language"></i>{$userLanguage->getLanguageNameNative()}
+                        <i class="fas fa-language"></i><span class="nav-label">{$userLanguage->getLanguageNameNative()}</span>
                     </a>
                     <form method="post" action="api/setlang.php">
                         {$csrfField}

@@ -367,7 +367,7 @@ function cmdLangAdd(): void {
 // ── Backup ────────────────────────────────────────────────────────────────────
 /** Paths below the project which belong to the content of the website */
 function contentPaths(bool $media): array {
-    $paths = ['src/private/dbconfig.php', 'src/private/sql/datenschutz.html', 'src/img/og.png', 'src/img/themes', 'src/img/icons'];
+    $paths = ['src/private/dbconfig.php', 'src/private/sql/datenschutz.html', 'src/private/push-vapid.pem', 'src/img/og.png', 'src/img/themes', 'src/img/icons'];
     if ($media) array_push($paths, 'src/uploads', 'src/img/games');
     return array_values(array_filter($paths, static fn(string $p) => file_exists(root() . "/$p")));
 }

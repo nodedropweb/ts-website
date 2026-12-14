@@ -181,3 +181,22 @@
 .php-badge { display: inline-flex; align-items: center; margin-right: .6rem; border-radius: 4px; overflow: hidden; border: 1px solid #777bb4; vertical-align: middle; font-weight: 700; line-height: 1.5; }
 .php-badge i { margin: 0; padding: 0 .35rem; background: #777bb4; color: #fff; font-size: 1.1rem; line-height: 1.2rem; }
 .php-badge span { padding: 0 .4rem; }
+
+/* "Who is up for it today" mark on covers, below "now playing" when both are there */
+.game-tile .interest-badge { position: absolute; top: .6rem; left: .6rem; z-index: 1; display: inline-flex; align-items: center; gap: .3rem; padding: .3rem .65rem; border-radius: 999px; background: rgba(8, 20, 26, .82); border: 1px solid var(--game-accent, #7c5cff); color: #fff; font-size: .8rem; font-weight: 700; line-height: 1.2; }
+.game-tile .interest-badge i { margin: 0; }
+.game-tile .now-playing:not([hidden]) ~ .interest-badge { top: 2.8rem; }
+@media (max-width: 575px) { .game-tile .interest-badge { top: .4rem; left: .4rem; font-size: .68rem; } .game-tile .now-playing:not([hidden]) ~ .interest-badge { top: 2.2rem; } }
+
+/* "What people are up for today" on the start page and the games page */
+.interest-row { display: flex; align-items: center; gap: .75rem; padding: .4rem 0; color: inherit; }
+.interest-row:hover { color: inherit; text-decoration: none; filter: brightness(1.15); }
+.interest-row img, .interest-row-icon { flex: none; width: 2.6rem; height: 3.4rem; border-radius: 6px; object-fit: cover; }
+.interest-row-icon { display: flex; align-items: center; justify-content: center; color: #fff; }
+.interest-row-icon i { margin: 0; }
+.interest-row-text { flex: 1; min-width: 0; }
+.interest-row-text strong, .interest-row-names { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.interest-row-names { font-size: .85rem; opacity: .8; }
+.interest-row-bar { display: block; margin-top: .3rem; }
+.interest-row-bar span { display: block; height: .4rem; border-radius: 0 4px 4px 0; background: var(--site-secondary-color, var(--primary, #7c5cff)); }
+.interest-row-count { flex: none; font-weight: 700; }

@@ -1,0 +1,24 @@
+{* $values: [day 1-7][hour 0-23] => number, $max: value of the darkest cell, $format: text of a value *}
+<div class="heatmap-scroll">
+    <table class="heatmap">
+        <caption class="sr-only">{$caption}</caption>
+        <thead>
+            <tr>
+                <td></td>
+                <th n:for="$h = 0; $h < 24; $h++" scope="col">{if $h % 3 === 0}{$h}{else}<span class="sr-only">{$h}</span>{/if}</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr n:for="$d = 1; $d <= 7; $d++">
+                <th scope="row"><abbr title="{__get('STATS_DAY_' . $d)}">{__get('STATS_DAY_SHORT_' . $d)}</abbr></th>
+                {for $h = 0; $h < 24; $h++}
+                    {var $value = $values[$d][$h] ?? null}
+                    {var $text = __get('STATS_DAY_' . $d) . ', ' . __get('STATS_HOURS_RANGE', [$h, ($h + 1) % 24]) . ': ' . ($value === null ? __get('STATS_NO_DATA') : $format($value))}
+                    <td title="{$text}" n:class="$value === null ? heat-empty" style="--heat: {$value && $max ? (int) round(12 + 88 * min(1, $value / $max)) : 0}%">
+                        <span class="sr-only">{$value === null ? __get('STATS_NO_DATA') : $format($value)}</span>
+                    </td>
+                {/for}
+            </tr>
+        </tbody>
+    </table>
+</div>

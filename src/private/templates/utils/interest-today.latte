@@ -1,0 +1,30 @@
+{* What people are up for today, the most wanted first. $always: show the panel even when nobody signed up *}
+{var $interest = \Wruczek\TSWebsite\Interest::i()->getToday()}
+{var $wanted = array_filter($games, fn($game) => !empty($interest[(int) $game['gameid']]))}
+{do usort($wanted, fn($a, $b) => [count($interest[(int) $b['gameid']]), $a['title']] <=> [count($interest[(int) $a['gameid']]), $b['title']])}
+
+<div n:if="$wanted || $always" class="card mb-4">
+    <div class="card-header"><i class="fas fa-hand-paper"></i> {_"INTEREST_TODAY"}</div>
+    <div class="card-body">
+        {if !$wanted}
+            <p class="mb-0">{_"INTEREST_HOME_NOBODY"} <a href="spiele" hx-boost="true">{_"INTEREST_HOME_PICK"}</a></p>
+        {else}
+            {var $most = count($interest[(int) $wanted[0]['gameid']])}
+            <a n:foreach="$wanted as $game" class="interest-row" href="spiele/{$game['slug']|escapeUrl}" hx-boost="true">
+                {if $game['cover']}
+                    <img src="{$game['cover']}" alt="" loading="lazy">
+                {else}
+                    <span class="interest-row-icon" style="background: {$game['accent']}"><i class="fas {$game['icon']}" aria-hidden="true"></i></span>
+                {/if}
+                <span class="interest-row-text">
+                    <strong>{$game['title']}</strong>
+                    <span n:if="\Wruczek\TSWebsite\Auth::isLoggedIn()" class="interest-row-names">{implode(', ', $interest[(int) $game['gameid']])}</span>
+                    <span class="interest-row-bar"><span style="width: {(int) round(100 * count($interest[(int) $game['gameid']]) / $most)}%"></span></span>
+                </span>
+                <span class="interest-row-count" title="{__get('INTEREST_COUNT', [count($interest[(int) $game['gameid']])])}">
+                    <i class="fas fa-hand-paper" aria-hidden="true"></i> {count($interest[(int) $game['gameid']])}
+                </span>
+            </a>
+        {/if}
+    </div>
+</div>

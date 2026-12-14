@@ -1,3 +1,4 @@
+{var $interest = \Wruczek\TSWebsite\Interest::i()->getToday()}
 <div class="game-grid">
     <a n:foreach="$games as $game" n:class="game-tile, $game['cover'] ? has-cover" href="spiele/{$game['slug']|escapeUrl}" hx-boost="true" n:attr="style => '--game-accent: ' . $game['accent']">
         {if $game["cover"]}
@@ -6,6 +7,8 @@
             <i class="fas {$game['icon']} game-tile-icon" aria-hidden="true"></i>
         {/if}
         {include "now-playing.latte", slug => $game["slug"], nowPlaying => $nowPlaying}
+        {var $keen = count($interest[(int) $game['gameid']] ?? [])}
+        <span n:if="$keen" class="interest-badge" title="{__get('INTEREST_COUNT', [$keen])}"><i class="fas fa-hand-paper" aria-hidden="true"></i> {$keen}<span class="sr-only"> {__get('INTEREST_COUNT', [$keen])}</span></span>
         <span class="game-tile-info">
             <span class="game-tile-title">{$game["title"]}</span>
             <span class="game-tile-genre">{$game["genre"]}</span>

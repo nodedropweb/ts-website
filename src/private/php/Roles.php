@@ -10,7 +10,7 @@ use Wruczek\TSWebsite\Utils\TeamSpeakUtils;
  * Who may do what in the admin panel.
  *
  * admin:  everything
- * editor: news, FAQ and games
+ * editor: news, FAQ, games and polls
  *
  * A role is given to single people (client database ID) or to TeamSpeak server groups.
  */

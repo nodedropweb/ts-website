@@ -21,6 +21,8 @@
         </div>
     </section>
 
+        {include "utils/interest-today.latte", games => $games, always => true}
+
         <div class="card card-accent home-news">
             <div class="card-header"><i class="far fa-newspaper"></i>{_"HOME_PANEL_TITLE"}</div>
             <div class="card-body">

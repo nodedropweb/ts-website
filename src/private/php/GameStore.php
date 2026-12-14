@@ -221,40 +221,57 @@ class GameStore {
             return [];
         }
 
-        // for every person: the channel they are in and all of its parents
-        $paths = [];
-        foreach ($clients as $client) {
-            if ((int) $client['client_type'] !== 0) continue; // ServerQuery clients
-
-            $path = [];
-            for ($cid = (int) $client['cid']; $cid > 0 && !isset($path[$cid]); $cid = (int) ($channels[$cid]['pid'] ?? 0)) {
-                $path[$cid] = true;
+        $nowPlaying = [];
+        foreach ($this->matchGames($games, $clients, $channels) as $slugs) {
+            foreach ($slugs as $slug) {
+                $nowPlaying[$slug] = ($nowPlaying[$slug] ?? 0) + 1;
             }
-            $paths[] = $path;
         }
 
+        return $nowPlaying;
+    }
+
+    /**
+     * The games each connected person is playing, judged by the channel they are in.
+     * ServerQuery clients are left out.
+     *
+     * @return array [key of the client in $clients => list of game slugs]
+     */
+    public function matchGames(array $games, array $clients, array $channels): array {
         // channels of hidden games belong to a game as well
         $claimed = [];
         foreach ($games ? $this->getAll() : [] as $game) {
             $claimed += $this->getGameChannels($game, $channels);
         }
 
-        $nowPlaying = [];
+        $rules = [];
         foreach ($games as $game) {
-            $assigned = $this->getGameChannels($game, $channels);
-            $catchAll = !empty($game['catch_all']);
-            $excluded = array_flip($this->parseChannels($game['excluded_channels'] ?? ''));
-            $blocked = $claimed + $excluded;
-            $count = count(array_filter($paths, static fn(array $path) =>
-                array_intersect_key($path, $assigned) !== [] || ($catchAll && array_intersect_key($path, $blocked) === [])
-            ));
+            $rules[$game['slug']] = [
+                $this->getGameChannels($game, $channels),
+                !empty($game['catch_all']),
+                $claimed + array_flip($this->parseChannels($game['excluded_channels'] ?? '')),
+            ];
+        }
 
-            if ($count > 0) {
-                $nowPlaying[$game['slug']] = $count;
+        $matches = [];
+        foreach ($clients as $key => $client) {
+            if ((int) $client['client_type'] !== 0) continue;
+
+            // the channel of this person and all of its parents
+            $path = [];
+            for ($cid = (int) $client['cid']; $cid > 0 && !isset($path[$cid]); $cid = (int) ($channels[$cid]['pid'] ?? 0)) {
+                $path[$cid] = true;
+            }
+
+            $matches[$key] = [];
+            foreach ($rules as $slug => [$assigned, $catchAll, $blocked]) {
+                if (array_intersect_key($path, $assigned) !== [] || ($catchAll && array_intersect_key($path, $blocked) === [])) {
+                    $matches[$key][] = $slug;
+                }
             }
         }
 
-        return $nowPlaying;
+        return $matches;
     }
 
     /** Screenshots are plain files in img/games/<slug>/, named shot-*, with optional thumb-* previews */

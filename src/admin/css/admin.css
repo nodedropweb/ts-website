@@ -346,3 +346,7 @@ body.admin-body {
 @media (prefers-reduced-motion: reduce) {
     .tour-spot { transition: none; }
 }
+
+/* one more menu entry than fits in narrower windows: wrap instead of leaving the screen */
+.admin-navbar .navbar-nav { flex-wrap: wrap; }
+.admin-navbar .navbar-collapse { min-width: 0; }

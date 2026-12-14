@@ -1781,3 +1781,69 @@ msgstr "Save."
 
 msgid "ADMIN_HELP_T_ORIGINAL"
 msgstr "Show or hide the original text for comparison."
+
+msgid "ADMIN_NAV_POLLS"
+msgstr "Polls"
+
+msgid "ADMIN_POLLS_NEW"
+msgstr "New poll"
+
+msgid "ADMIN_POLLS_QUESTION"
+msgstr "Question"
+
+msgid "ADMIN_POLLS_OPTIONS"
+msgstr "Choices"
+
+msgid "ADMIN_POLLS_OPTIONS_HINT"
+msgstr "One choice per line, at least 2 and at most {0}."
+
+msgid "ADMIN_POLLS_CLOSES"
+msgstr "Ends on (optional)"
+
+msgid "ADMIN_POLLS_CLOSES_HINT"
+msgstr "Leave empty to end the poll yourself. Time zone {0}."
+
+msgid "ADMIN_POLLS_MULTIPLE"
+msgstr "Allow more than one choice"
+
+msgid "ADMIN_POLLS_CREATE"
+msgstr "Start poll"
+
+msgid "ADMIN_POLLS_RESULT"
+msgstr "Votes"
+
+msgid "ADMIN_POLLS_EMPTY"
+msgstr "No polls yet."
+
+msgid "ADMIN_POLLS_CLOSED"
+msgstr "closed"
+
+msgid "ADMIN_POLLS_CLOSE"
+msgstr "End poll"
+
+msgid "ADMIN_POLLS_REOPEN"
+msgstr "Reopen"
+
+msgid "ADMIN_POLLS_DELETE"
+msgstr "Delete"
+
+msgid "ADMIN_POLLS_CONFIRM_DELETE"
+msgstr "Delete the poll and all its votes?"
+
+msgid "ADMIN_POLLS_SAVED"
+msgstr "Poll started."
+
+msgid "ADMIN_POLLS_UPDATED"
+msgstr "Poll updated."
+
+msgid "ADMIN_POLLS_DELETED"
+msgstr "Poll deleted."
+
+msgid "ADMIN_POLLS_ERR_INPUT"
+msgstr "Please enter a question, 2 to 12 different choices and a valid date."
+
+msgid "ADMIN_HELP_P_OPTIONS"
+msgstr "Each line becomes one choice. Choices cannot be changed after the start, so that votes stay honest."
+
+msgid "ADMIN_HELP_P_CLOSES"
+msgstr "Nobody can vote after this moment. The result stays visible."

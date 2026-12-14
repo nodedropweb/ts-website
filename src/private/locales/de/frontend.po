@@ -403,13 +403,13 @@ msgid "GAMES_CLOSE"
 msgstr "Schließen"
 
 msgid "APP_BUTTON"
-msgstr "Viewer als App"
+msgstr "Als App installieren"
 
 msgid "APP_HELP_TITLE"
-msgstr "Direkt zum Viewer"
+msgstr "Als App aufs Gerät"
 
 msgid "APP_HELP_DESKTOP"
-msgstr "Am PC: Viewer öffnen und Strg+D drücken (Mac: Cmd+D). In Chrome und Edge geht auch „App installieren“ in der Adresszeile."
+msgstr "Am PC: In Chrome und Edge „App installieren“ in der Adresszeile wählen. Sonst mit Strg+D (Mac: Cmd+D) als Lesezeichen speichern."
 
 msgid "APP_HELP_IOS"
 msgstr "iPhone und iPad: In Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“."
@@ -535,7 +535,7 @@ msgid "MANIFEST_SCREEN_GAMES"
 msgstr "Unsere Spiele"
 
 msgid "MANIFEST_DESCRIPTION"
-msgstr "Der TeamSpeak-Viewer unserer Community"
+msgstr "Unsere TeamSpeak-Community: Viewer, Spiele und Benachrichtigungen"
 
 msgid "KLARO_NOTICE"
 msgstr "Diese Seite bettet externe Medien (YouTube, Vimeo) ein. Bitte stimme zu, damit eingebettete Inhalte geladen werden dürfen."
@@ -725,3 +725,282 @@ msgstr "Dauerhafte Chats, Direktanrufe und Abgleich zwischen deinen Geräten."
 
 msgid "TSWHY6_NOTE"
 msgstr "TeamSpeak 6 ist noch eine Beta, verlangt ein myTeamSpeak-Konto und speichert Chats auf Servern von TeamSpeak statt auf unserem. Bildschirmübertragung geht auf unserem Server derzeit nicht. Wem Datensparsamkeit am wichtigsten ist, der bleibt bei TeamSpeak 3, das funktioniert weiterhin."
+
+msgid "NAV_STATS"
+msgstr "Statistik"
+
+msgid "STATS_TITLE"
+msgstr "Statistik"
+
+msgid "STATS_INTRO"
+msgstr "Wann ist hier am meisten los, und was wird gespielt?"
+
+msgid "STATS_WHEN_TITLE"
+msgstr "Wann die meisten da sind"
+
+msgid "STATS_WHEN_TEXT"
+msgstr "Durchschnittlich online je Wochentag und Stunde, aus den letzten 8 Wochen (Aufzeichnung seit {0}). Je kräftiger, desto mehr Leute."
+
+msgid "STATS_NOTHING_YET"
+msgstr "Die Aufzeichnung hat gerade erst begonnen. Schau bald wieder vorbei."
+
+msgid "STATS_AVG_ONLINE"
+msgstr "im Schnitt {0} online"
+
+msgid "STATS_PEOPLE"
+msgstr "Leute"
+
+msgid "STATS_NO_DATA"
+msgstr "keine Daten"
+
+msgid "STATS_GAMES_TITLE"
+msgstr "Meistgespielt"
+
+msgid "STATS_GAMES_TEXT"
+msgstr "Spielerstunden der letzten 4 Wochen, gemessen an den Spiele-Channels."
+
+msgid "STATS_HOURS"
+msgstr "{0} Std."
+
+msgid "STATS_HOURS_RANGE"
+msgstr "{0}–{1} Uhr"
+
+msgid "STATS_MEMBERS_TITLE"
+msgstr "Wer wann da ist"
+
+msgid "STATS_MEMBERS_TEXT"
+msgstr "Freiwillig: Nur wer selbst mitmacht, erscheint hier mit Namen. Sichtbar ist das nur für eingeloggte Leute: Onlinezeiten und gespieltes Spiel der letzten 4 Wochen. Gespeichert wird höchstens 180 Tage. Wenn du aussteigst, werden deine Daten sofort gelöscht."
+
+msgid "STATS_LOGIN"
+msgstr "Einloggen, um mitzumachen"
+
+msgid "STATS_JOIN"
+msgstr "Mitmachen: meine Onlinezeiten mit Namen zeigen"
+
+msgid "STATS_JOINED"
+msgstr "Du machst mit."
+
+msgid "STATS_LEAVE"
+msgstr "Aussteigen und meine Daten löschen"
+
+msgid "STATS_LEAVE_CONFIRM"
+msgstr "Wirklich aussteigen? Deine aufgezeichneten Onlinezeiten werden gelöscht."
+
+msgid "STATS_NOBODY"
+msgstr "Noch macht niemand mit."
+
+msgid "STATS_PEAK"
+msgstr "meist {0}, {1}"
+
+msgid "STATS_MOSTLY"
+msgstr "oft in {0}"
+
+msgid "STATS_NOT_SEEN"
+msgstr "noch nicht erfasst"
+
+msgid "STATS_SHARE"
+msgstr "{0} % der häufigsten Stunde"
+
+msgid "STATS_DATE_FORMAT"
+msgstr "d.m.Y"
+
+msgid "STATS_DECIMAL"
+msgstr ","
+
+msgid "STATS_THOUSANDS"
+msgstr "."
+
+msgid "STATS_DAY_1"
+msgstr "Montag"
+
+msgid "STATS_DAY_SHORT_1"
+msgstr "Mo"
+
+msgid "STATS_DAY_2"
+msgstr "Dienstag"
+
+msgid "STATS_DAY_SHORT_2"
+msgstr "Di"
+
+msgid "STATS_DAY_3"
+msgstr "Mittwoch"
+
+msgid "STATS_DAY_SHORT_3"
+msgstr "Mi"
+
+msgid "STATS_DAY_4"
+msgstr "Donnerstag"
+
+msgid "STATS_DAY_SHORT_4"
+msgstr "Do"
+
+msgid "STATS_DAY_5"
+msgstr "Freitag"
+
+msgid "STATS_DAY_SHORT_5"
+msgstr "Fr"
+
+msgid "STATS_DAY_6"
+msgstr "Samstag"
+
+msgid "STATS_DAY_SHORT_6"
+msgstr "Sa"
+
+msgid "STATS_DAY_7"
+msgstr "Sonntag"
+
+msgid "STATS_DAY_SHORT_7"
+msgstr "So"
+
+msgid "STATS_TIMEZONE"
+msgstr "Uhrzeiten in der Zeitzone {0}."
+
+msgid "NAV_POLLS"
+msgstr "Umfragen"
+
+msgid "POLLS_TITLE"
+msgstr "Umfragen"
+
+msgid "POLLS_INTRO"
+msgstr "Was zocken wir als Nächstes? Stimm mit ab."
+
+msgid "POLLS_EMPTY"
+msgstr "Gerade gibt es keine Umfrage."
+
+msgid "POLLS_CLOSED"
+msgstr "beendet"
+
+msgid "POLLS_MULTIPLE"
+msgstr "Du darfst mehrere ankreuzen."
+
+msgid "POLLS_VOTE"
+msgstr "Abstimmen"
+
+msgid "POLLS_CHANGE"
+msgstr "Stimme ändern"
+
+msgid "POLLS_LOGIN"
+msgstr "Einloggen zum Abstimmen"
+
+msgid "POLLS_YOUR_VOTE"
+msgstr "deine Stimme"
+
+msgid "POLLS_VOTERS"
+msgstr "Teilgenommen: {0}"
+
+msgid "POLLS_ENDS"
+msgstr "läuft bis {0}"
+
+msgid "POLLS_ENDED"
+msgstr "beendet am {0}"
+
+msgid "POLLS_DATE_FORMAT"
+msgstr "d.m.Y, H:i \\U\\h\\r"
+
+msgid "INTEREST_TITLE"
+msgstr "Wer hat Bock?"
+
+msgid "INTEREST_TEXT"
+msgstr "Sag, dass du heute Lust hast. Gilt bis Mitternacht."
+
+msgid "INTEREST_JOIN"
+msgstr "Ich hab Bock"
+
+msgid "INTEREST_LEAVE"
+msgstr "Doch nicht"
+
+msgid "INTEREST_LOGIN"
+msgstr "Einloggen und mitmachen"
+
+msgid "INTEREST_COUNT"
+msgstr "Heute Bock: {0}"
+
+msgid "INTEREST_NOBODY"
+msgstr "Heute hat sich noch niemand gemeldet."
+
+msgid "INTEREST_TODAY"
+msgstr "Darauf haben heute Leute Bock"
+
+msgid "INTEREST_HOME_NOBODY"
+msgstr "Heute hat sich noch niemand gemeldet."
+
+msgid "INTEREST_HOME_PICK"
+msgstr "Mach den Anfang und wähl ein Spiel."
+
+msgid "NAV_PUSH"
+msgstr "Benachrichtigungen"
+
+msgid "INTEREST_NOTIFY"
+msgstr "Benachrichtigen lassen"
+
+msgid "PUSH_TITLE"
+msgstr "Benachrichtigungen"
+
+msgid "PUSH_INTRO"
+msgstr "Erfahre, wenn für deine Spiele etwas los ist, auch wenn die Website zu ist."
+
+msgid "PUSH_LOGIN"
+msgstr "Einloggen und einrichten"
+
+msgid "PUSH_DEVICE_TITLE"
+msgstr "Dieses Gerät"
+
+msgid "PUSH_CHECKING"
+msgstr "Wird geprüft …"
+
+msgid "PUSH_UNSUPPORTED"
+msgstr "Dieser Browser kann keine Benachrichtigungen. Auf dem iPhone: erst „Zum Home-Bildschirm“ hinzufügen und von dort öffnen."
+
+msgid "PUSH_BLOCKED"
+msgstr "Benachrichtigungen sind für diese Website blockiert. Erlaube sie in den Einstellungen deines Browsers."
+
+msgid "PUSH_OFF"
+msgstr "Auf diesem Gerät sind Benachrichtigungen aus."
+
+msgid "PUSH_ON"
+msgstr "Auf diesem Gerät sind Benachrichtigungen an."
+
+msgid "PUSH_ERROR"
+msgstr "Das hat nicht geklappt. Lade die Seite neu und versuch es noch einmal."
+
+msgid "PUSH_ENABLE"
+msgstr "Auf diesem Gerät einschalten"
+
+msgid "PUSH_TEST"
+msgstr "Test senden"
+
+msgid "PUSH_DISABLE"
+msgstr "Ausschalten"
+
+msgid "PUSH_GAMES_TITLE"
+msgstr "Welche Spiele?"
+
+msgid "PUSH_GAMES_TEXT"
+msgstr "Du bekommst eine Nachricht, wenn jemand eines davon zu spielen beginnt oder mindestens zwei Leute heute darauf Bock haben."
+
+msgid "PUSH_SAVE"
+msgstr "Auswahl speichern"
+
+msgid "PUSH_SAVED"
+msgstr "Gespeichert."
+
+msgid "PUSH_TEST_TITLE"
+msgstr "Es klappt"
+
+msgid "PUSH_TEST_TEXT"
+msgstr "So kommt eine Benachrichtigung bei dir an."
+
+msgid "PUSH_PLAYING_TEXT"
+msgstr "Gerade wird gezockt. Komm auf den TeamSpeak!"
+
+msgid "PUSH_INTEREST_TEXT"
+msgstr "Heute Bock: {0}. Bist du dabei?"
+
+msgid "PUSH_SENT"
+msgstr "Abgeschickt. Kommt in ein paar Sekunden nichts, prüfe in den Einstellungen deines Geräts, ob der Browser Benachrichtigungen zeigen darf (auch „Nicht stören“)."
+
+msgid "PUSH_NO_SERVICE"
+msgstr "Dieser Browser bekommt keine Verbindung zu seinem Push-Dienst. Bei Ecosia klappt das nicht, nimm dafür zum Beispiel Chrome, Edge oder Firefox."
+
+msgid "NAV_MORE"
+msgstr "Mehr"

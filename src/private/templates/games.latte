@@ -10,6 +10,8 @@
         <p>{_"GAMES_INTRO"}</p>
     </header>
 
+    {include "utils/interest-today.latte", games => $games, always => false}
+
     {if $games}
         {include "utils/game-grid.latte", games => $games, nowPlaying => $nowPlaying}
     {else}

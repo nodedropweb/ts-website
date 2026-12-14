@@ -1710,3 +1710,69 @@ msgstr "Speichern."
 
 msgid "ADMIN_HELP_T_ORIGINAL"
 msgstr "Den Originaltext zum Vergleich ein- oder ausblenden."
+
+msgid "ADMIN_NAV_POLLS"
+msgstr "Umfragen"
+
+msgid "ADMIN_POLLS_NEW"
+msgstr "Neue Umfrage"
+
+msgid "ADMIN_POLLS_QUESTION"
+msgstr "Frage"
+
+msgid "ADMIN_POLLS_OPTIONS"
+msgstr "Antworten"
+
+msgid "ADMIN_POLLS_OPTIONS_HINT"
+msgstr "Eine Antwort pro Zeile, mindestens 2, höchstens {0}."
+
+msgid "ADMIN_POLLS_CLOSES"
+msgstr "Endet am (optional)"
+
+msgid "ADMIN_POLLS_CLOSES_HINT"
+msgstr "Leer lassen, um die Umfrage selbst zu beenden. Zeitzone {0}."
+
+msgid "ADMIN_POLLS_MULTIPLE"
+msgstr "Mehrere Antworten ankreuzbar"
+
+msgid "ADMIN_POLLS_CREATE"
+msgstr "Umfrage starten"
+
+msgid "ADMIN_POLLS_RESULT"
+msgstr "Stimmen"
+
+msgid "ADMIN_POLLS_EMPTY"
+msgstr "Noch keine Umfragen."
+
+msgid "ADMIN_POLLS_CLOSED"
+msgstr "beendet"
+
+msgid "ADMIN_POLLS_CLOSE"
+msgstr "Umfrage beenden"
+
+msgid "ADMIN_POLLS_REOPEN"
+msgstr "Wieder öffnen"
+
+msgid "ADMIN_POLLS_DELETE"
+msgstr "Löschen"
+
+msgid "ADMIN_POLLS_CONFIRM_DELETE"
+msgstr "Umfrage und alle Stimmen löschen?"
+
+msgid "ADMIN_POLLS_SAVED"
+msgstr "Umfrage gestartet."
+
+msgid "ADMIN_POLLS_UPDATED"
+msgstr "Umfrage geändert."
+
+msgid "ADMIN_POLLS_DELETED"
+msgstr "Umfrage gelöscht."
+
+msgid "ADMIN_POLLS_ERR_INPUT"
+msgstr "Bitte eine Frage, 2 bis 12 verschiedene Antworten und ein gültiges Datum angeben."
+
+msgid "ADMIN_HELP_P_OPTIONS"
+msgstr "Jede Zeile wird eine Antwort. Nach dem Start lassen sich Antworten nicht mehr ändern, damit Stimmen ehrlich bleiben."
+
+msgid "ADMIN_HELP_P_CLOSES"
+msgstr "Ab diesem Zeitpunkt kann niemand mehr abstimmen. Das Ergebnis bleibt sichtbar."

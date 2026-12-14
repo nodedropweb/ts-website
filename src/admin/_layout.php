@@ -46,6 +46,7 @@ function adminHeader(string $title, string $activeNav = ''): void {
     $nav = [
         'news'     => ['href' => 'news.php',      'label' => '<i class="fas fa-newspaper"></i> '     . htmlspecialchars(__a('ADMIN_NAV_NEWS'))],
         'games'    => ['href' => 'games.php',     'label' => '<i class="fas fa-dice-d20"></i> '      . htmlspecialchars(__a('ADMIN_NAV_GAMES'))],
+        'polls'    => ['href' => 'polls.php',     'label' => '<i class="fas fa-poll"></i> '          . htmlspecialchars(__a('ADMIN_NAV_POLLS'))],
         'faq'      => ['href' => 'faq.php',       'label' => '<i class="fas fa-question-circle"></i> ' . htmlspecialchars(__a('ADMIN_NAV_FAQ'))],
         'rules'    => ['href' => 'rules-edit.php', 'label' => '<i class="fas fa-book"></i> '          . htmlspecialchars(__a('ADMIN_NAV_RULES'))],
         'assigner' => ['href' => 'assigner.php',  'label' => '<i class="fas fa-gamepad"></i> '       . htmlspecialchars(__a('ADMIN_NAV_ASSIGNER'))],
@@ -53,7 +54,7 @@ function adminHeader(string $title, string $activeNav = ''): void {
         'themes'   => ['href' => 'themes.php',   'label' => '<i class="fas fa-palette"></i> Themes'],
     ];
     if (!isAdmin()) {
-        $nav = array_intersect_key($nav, array_flip(['news', 'games', 'faq']));
+        $nav = array_intersect_key($nav, array_flip(['news', 'games', 'polls', 'faq']));
     }
     $version = defined('__TSWEBSITE_VERSION') ? __TSWEBSITE_VERSION : '';
     $lang = I18n::getLocale();

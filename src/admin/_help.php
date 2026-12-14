@@ -80,6 +80,10 @@ return [
         '[name=\'genre\'], [name=\'tagline\'], [name=\'groupsize\']' => 'T_FIELD',
         'button[type=\'submit\']' => 'T_SAVE',
     ],
+    'polls.php' => [
+        '#poll-options' => 'P_OPTIONS',
+        '#poll-closes' => 'P_CLOSES',
+    ],
     'news.php' => [
         'a[href=\'news-edit.php\']' => 'N_NEW',
         'a[href^=\'news-edit.php?id=\']' => 'N_EDIT',

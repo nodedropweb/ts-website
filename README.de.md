@@ -120,6 +120,18 @@ Die Seite braucht einen eigenen Zugang zum TeamSpeak, den sogenannten **ServerQu
 
 Geschafft! Über den Button **Admin** pflegst du jetzt News, Spiele, FAQ und Regeln. Trag auch dein Impressum ein. Für die Datenschutzerklärung legst du die Datei `src/private/sql/datenschutz.html` mit deinem Text an.
 
+## Bonuslevel: Der Wecker (Cronjob) ⏰
+
+Damit die Statistik etwas zählt und Benachrichtigungen rausgehen, muss alle fünf Minuten jemand auf den TeamSpeak schauen. Das erledigt ein einziger Befehl (als root):
+
+```bash
+echo '*/5 * * * * www-data php /var/www/ts-website/src/private/cron/stats.php' > /etc/cron.d/ts-website
+```
+
+Fertig. Du bekommst davon nichts mit, nur die Seite **Statistik** füllt sich nach und nach. Umfragen legst du im Admin-Bereich an, und Benachrichtigungen schaltet jeder selbst über die Glocke ein. Die brauchen `https://`.
+
+Und ergänze deine Datenschutzerklärung: Statistik, Umfragen, „Wer hat Bock?“ und Benachrichtigungen speichern persönliche Daten.
+
 ## Nach dem Abspann: Pflege
 
 Alle Befehle startest du in diesem Ordner:
@@ -161,5 +173,7 @@ runuser -u www-data -- php tsw.phar lang:add fi Suomi Finnish
 | „you are banned“ beim TeamSpeak | Ein paar Minuten warten, Passwort prüfen, Allowlist aus Level 5 setzen |
 | Unterseiten zeigen „Not Found“ | Level 4 wiederholen: `a2enmod rewrite` und `AllowOverride All` |
 | Seite zeigt alte Daten | `runuser -u www-data -- php tsw.phar cache:clear` |
+| Statistik bleibt leer | Bonuslevel nachholen. Zum Testen: `runuser -u www-data -- php src/private/cron/stats.php` |
+| Keine Benachrichtigung | Auf der Glocken-Seite „Test senden“ drücken, Spiele ankreuzen **und speichern** |
 
 Mehr davon steht in der [Fehlerbehebung](docs/README.de.md#6-fehlerbehebung).
