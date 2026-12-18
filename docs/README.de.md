@@ -188,7 +188,7 @@ Prüfe das vor der Installation. Falls du den Server nicht selbst verwaltest, fr
 | **PHP** | 8.4 oder neuer | PHP 8.4 |
 | **Datenbank** | MariaDB 10.5+ oder MySQL 8.0+ | MariaDB 10.11 |
 | **Werkzeuge** | Git und Composer | |
-| **Cron** | Ein Auftrag alle fünf Minuten, für Statistik und Benachrichtigungen ([3.6](#36-der-cronjob)) | |
+| **Cron** | Cronjobs: alle fünf Minuten für Statistik und Benachrichtigungen, jede Minute fürs Banner ([3.6](#36-der-cronjob)) | |
 | **HTTPS** | Nötig für Benachrichtigungen und die Installation als App | |
 | **Speicherplatz** | Etwa 30 MB für die Software, dazu deine Bilder. Mit 84 Spielen samt Bildern braucht diese Installation etwa 370 MB. | |
 
@@ -346,8 +346,10 @@ cd src && composer install --no-dev && cd .. && php tsw.phar cache:clear
 Statistik und Benachrichtigungen brauchen einen Auftrag, der alle fünf Minuten auf den TeamSpeak-Server schaut. Er läuft **als Benutzer des Webservers**, weil er sich Cache und Benachrichtigungsschlüssel mit der Website teilt. Unter Debian oder Ubuntu passt du den Pfad an und legst als root die Datei `/etc/cron.d/ts-website` an:
 
 ```bash
-echo '*/5 * * * * www-data php /var/www/ts-website/src/private/cron/stats.php' > /etc/cron.d/ts-website
+printf '%s\n' '*/5 * * * * www-data php /var/www/ts-website/src/private/cron/stats.php' '* * * * * www-data php /var/www/ts-website/src/private/cron/banner.php' > /etc/cron.d/ts-website
 ```
+
+Ein zweiter Auftrag, jede Minute, hält die Zahl im TeamSpeak-Banner aktuell: Der TeamSpeak-Client behält das Banner im Cache, deshalb ändert der Auftrag die Banner-URL, sobald sich die Zahl der Online-Leute ändert.
 
 Wenn alles klappt, gibt der Auftrag nichts aus. Ohne ihn bleibt die Statistik leer und niemand erfährt von laufenden Spielen. Die Datenbanktabellen der neuen Funktionen entstehen von selbst.
 

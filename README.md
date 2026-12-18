@@ -188,7 +188,7 @@ Check these before you install. If you do not manage the server yourself, ask yo
 | **PHP** | 8.4 or newer | PHP 8.4 |
 | **Database** | MariaDB 10.5+ or MySQL 8.0+ | MariaDB 10.11 |
 | **Tools** | Git and Composer | |
-| **Cron** | One job every five minutes, for statistics and notifications ([3.6](#36-the-cron-job)) | |
+| **Cron** | Cron jobs: every five minutes for statistics and notifications, every minute for the banner ([3.6](#36-the-cron-job)) | |
 | **HTTPS** | Required for notifications and installing as an app | |
 | **Disk space** | About 30 MB for the software, plus your pictures. With 84 games and their pictures this installation needs about 370 MB. | |
 
@@ -346,8 +346,10 @@ cd src && composer install --no-dev && cd .. && php tsw.phar cache:clear
 Statistics and notifications need a job that looks at the TeamSpeak server every five minutes. Run it **as the user of the web server**, because it shares the cache and the notification key with the website. On Debian or Ubuntu, adjust the path and create the file `/etc/cron.d/ts-website` as root:
 
 ```bash
-echo '*/5 * * * * www-data php /var/www/ts-website/src/private/cron/stats.php' > /etc/cron.d/ts-website
+printf '%s\n' '*/5 * * * * www-data php /var/www/ts-website/src/private/cron/stats.php' '* * * * * www-data php /var/www/ts-website/src/private/cron/banner.php' > /etc/cron.d/ts-website
 ```
+
+A second job, every minute, keeps the number on the TeamSpeak banner current: the TeamSpeak client caches the banner, so the job changes the banner URL whenever the number of people online changes.
 
 The job prints nothing when all is well. Without it the statistics stay empty and nobody is notified about games. The database tables of the new features are created automatically.
 
