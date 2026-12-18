@@ -53,6 +53,7 @@
    - 4.14 [Umfragen](#414-umfragen)
    - 4.15 [Wer hat Bock?](#415-wer-hat-bock)
    - 4.16 [Benachrichtigungen und die App](#416-benachrichtigungen-und-die-app)
+   - 4.17 [Eigene Startseite wählen](#417-eigene-startseite-wählen)
 5. [Das Admin-Panel](#5-das-admin-panel)
    - 5.1 [Zugang zum Admin-Panel](#51-zugang-zum-admin-panel)
    - 5.2 [News](#52-news)
@@ -555,6 +556,10 @@ Eine Nachricht kommt, wenn jemand eines dieser Spiele zu spielen beginnt (je Spi
 ![Benachrichtigungen (Beispieldaten)](screenshots/push-de.jpg)
 
 **Als App:** Der Knopf **Als App installieren** auf der Startseite legt die Website unter ihrem Namen auf den Startbildschirm. Benachrichtigungen funktionieren dort wie im Browser.
+
+### 4.17 Eigene Startseite wählen
+
+Standardmäßig landet jeder auf der Übersicht. Wer lieber den Server-Viewer sieht, öffnet **Mehr → Meine Startseite → Viewer**. Danach führt die Adresse der Website direkt zum Viewer; **Übersicht** im selben Menü macht es rückgängig. Die Wahl steckt ein Jahr lang im Cookie `tswebsite_start` und gilt nur für diesen Browser: andere Besucher und die installierte App (sie öffnet immer den Viewer) bleiben unberührt.
 
 ---
 

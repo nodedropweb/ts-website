@@ -1004,3 +1004,12 @@ msgstr "Dieser Browser bekommt keine Verbindung zu seinem Push-Dienst. Bei Ecosi
 
 msgid "NAV_MORE"
 msgstr "Mehr"
+
+msgid "NAV_START_HEADER"
+msgstr "Meine Startseite"
+
+msgid "NAV_START_HOME"
+msgstr "Übersicht"
+
+msgid "NAV_START_VIEWER"
+msgstr "Viewer"

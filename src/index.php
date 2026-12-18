@@ -6,6 +6,26 @@ use Wruczek\TSWebsite\Utils\Utils;
 
 require_once __DIR__ . "/private/php/load.php";
 
+// Every browser may choose its own start page: the overview (default for everybody) or the viewer.
+// The choice is a cookie, so nothing changes for other visitors or for the installed app.
+$startPages = ["home", "viewer"];
+$startCookie = "tswebsite_start";
+if (isset($_GET["start"]) && in_array($_GET["start"], $startPages, true)) {
+    setcookie($startCookie, $_GET["start"], [
+        "expires" => time() + 365 * 86400,
+        "path" => "/",
+        "secure" => !empty($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] !== "off",
+        "samesite" => "Lax",
+    ]);
+    $_COOKIE[$startCookie] = $_GET["start"];
+}
+if (($_GET["start"] ?? null) !== null || (($_COOKIE[$startCookie] ?? "home") === "viewer" && !isset($_GET["page"]))) {
+    header("Cache-Control: private, no-store");
+    header("Vary: Cookie");
+    header("Location: " . (($_COOKIE[$startCookie] ?? "home") === "viewer" ? "viewer" : "./"));
+    exit;
+}
+
 $newsStore = Utils::getNewsStore();
 
 $perPage = 5; // news per page can be easily changed here, the rest of the code will adapt

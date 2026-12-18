@@ -53,6 +53,7 @@
    - 4.14 [Polls](#414-polls)
    - 4.15 [Who Is Up for It?](#415-who-is-up-for-it)
    - 4.16 [Notifications and the App](#416-notifications-and-the-app)
+   - 4.17 [Choosing Your Start Page](#417-choosing-your-start-page)
 5. [The Admin Panel](#5-the-admin-panel)
    - 5.1 [Accessing the Admin Panel](#51-accessing-the-admin-panel)
    - 5.2 [News](#52-news)
@@ -555,6 +556,10 @@ A message arrives when somebody starts playing one of these games (at most once 
 ![Notifications (sample data)](docs/screenshots/push-en.jpg)
 
 **As an app:** the button **Install as app** on the home page puts the website on the home screen under the name of the website. Notifications work there as in the browser.
+
+### 4.17 Choosing Your Start Page
+
+By default everybody lands on the overview. Anyone who prefers the server viewer opens **More → My start page → Viewer**. From then on the address of the website leads straight to the viewer; **Overview** in the same menu undoes it. The choice is kept in the cookie `tswebsite_start` for one year and applies to this browser only: other visitors and the installed app (which always opens the viewer) are not affected.
 
 ---
 

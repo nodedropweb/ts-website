@@ -1136,3 +1136,12 @@ msgstr "This browser gets no connection to its push service. It does not work wi
 
 msgid "NAV_MORE"
 msgstr "More"
+
+msgid "NAV_START_HEADER"
+msgstr "My start page"
+
+msgid "NAV_START_HOME"
+msgstr "Overview"
+
+msgid "NAV_START_VIEWER"
+msgstr "Viewer"
