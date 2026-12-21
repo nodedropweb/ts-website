@@ -1061,3 +1061,6 @@ msgstr "Gerade im TeamSpeak"
 
 msgid "ONLINE_NOW_OTHERS"
 msgstr "Sonst noch da:"
+
+msgid "GAME_ONLINE_TITLE"
+msgstr "Gerade dabei"

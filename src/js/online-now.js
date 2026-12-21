@@ -9,9 +9,10 @@
     function init() {
         clearInterval(timer)
         var card = document.querySelector('[data-online-now]')
-        if (!card) return
+        var gameCard = document.querySelector('[data-game-online]')
+        if (!card && !gameCard) return
 
-        var list = card.querySelector('[data-online-now-list]')
+        var list = card && card.querySelector('[data-online-now-list]')
         var busy = false
 
         function el(tag, className, text) {
@@ -21,7 +22,15 @@
             return node
         }
 
+        // game page: only the people in this game
+        function renderGame(data) {
+            var mine = data.games.filter(function (game) { return game.slug === gameCard.dataset.gameOnline })[0]
+            gameCard.querySelector('[data-game-online-names]').textContent = mine ? mine.names.join(', ') : ''
+            gameCard.hidden = !mine
+        }
+
         function render(data) {
+            if (!card) return renderGame(data)
             list.textContent = ''
             data.games.forEach(function (game) {
                 var row = el('a', 'interest-row')
@@ -65,7 +74,7 @@
         }
 
         function load() {
-            if (busy || document.hidden || !document.body.contains(card)) return
+            if (busy || document.hidden || !document.body.contains(card || gameCard)) return
             busy = true
             fetch('api/online-now.php', {headers: {Accept: 'application/json'}})
                 .then(function (response) { return response.json() })

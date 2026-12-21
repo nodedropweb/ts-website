@@ -496,7 +496,7 @@ The **Games** page shows the games of your community, each with its own page. Th
 
 A cover shows **Now Playing** with the number of people, as long as somebody sits in a TeamSpeak channel of that game.
 
-On the Games page a **search box** and **filter buttons** (co-op, survival, MMO, shooter, role-playing, strategy, party & cards, free-to-play) find a game among many. Two more buttons, **Playing now** and **Up for it today**, appear when there is something to show. Press `/` to jump to the search. The filters only use the genre and group size you enter for each game, so write them in plain words like "Survival, Koop".
+On the Games page a **search box** and **filter buttons** (co-op, survival, MMO, shooter, role-playing, strategy, party & cards, free-to-play) find a game among many. Two more buttons, **Playing now** and **Up for it today**, appear when there is something to show. Press `/` to jump to the search. The filters only use the genre and group size you enter for each game, so write them in plain words like "Survival, Koop". On each game page a card **Playing right now** lists the people who sit in a TeamSpeak channel of that game; it is hidden when nobody does.
 
 When somebody is on the TeamSpeak server, the home page lists **who sits in which game** under *Right now in TeamSpeak* and refreshes itself every 20 seconds. The card is hidden when nobody is on. It shows the same names as the server viewer.
 

@@ -31,6 +31,13 @@
                 </div>
             </div>
             <div class="col-lg-4">
+                {* Who sits in a channel of this game right now; filled and refreshed by js/online-now.js *}
+                <div class="card" data-game-online="{$game['slug']}" data-others-label="" hidden>
+                    <div class="card-body">
+                        <h2 class="h5"><span class="now-playing-dot" aria-hidden="true"></span> {_"GAME_ONLINE_TITLE"}</h2>
+                        <p class="mb-0" data-game-online-names></p>
+                    </div>
+                </div>
                 {var $keen = \Wruczek\TSWebsite\Interest::i()->getToday()[(int) $game['gameid']] ?? []}
                 <div class="card interest-card">
                     <div class="card-body">

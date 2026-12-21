@@ -1193,3 +1193,6 @@ msgstr "Right now in TeamSpeak"
 
 msgid "ONLINE_NOW_OTHERS"
 msgstr "Also here:"
+
+msgid "GAME_ONLINE_TITLE"
+msgstr "Playing right now"
