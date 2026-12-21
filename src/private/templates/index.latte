@@ -21,6 +21,12 @@
         </div>
     </section>
 
+        {* Who is on right now and in which game; filled and refreshed by js/online-now.js, hidden while nobody is on *}
+        <div class="card mb-4" data-online-now data-others-label="{_"ONLINE_NOW_OTHERS"}" hidden>
+            <div class="card-header"><span class="now-playing-dot" aria-hidden="true"></span> {_"ONLINE_NOW_TITLE"}</div>
+            <div class="card-body" data-online-now-list></div>
+        </div>
+
         {include "utils/interest-today.latte", games => $games, always => true}
 
         <div class="card card-accent home-news">

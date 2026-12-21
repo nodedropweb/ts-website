@@ -1013,3 +1013,51 @@ msgstr "Übersicht"
 
 msgid "NAV_START_VIEWER"
 msgstr "Viewer"
+
+msgid "GAMES_FILTER_SEARCH"
+msgstr "Spiel suchen … (Taste /)"
+
+msgid "GAMES_FILTER_GROUP"
+msgstr "Spiele filtern"
+
+msgid "GAMES_FILTER_ALL"
+msgstr "Alle"
+
+msgid "GAMES_FILTER_LIVE"
+msgstr "Läuft gerade"
+
+msgid "GAMES_FILTER_KEEN"
+msgstr "Heute Bock"
+
+msgid "GAMES_FILTER_COOP"
+msgstr "Koop"
+
+msgid "GAMES_FILTER_SURVIVAL"
+msgstr "Survival"
+
+msgid "GAMES_FILTER_MMO"
+msgstr "MMO"
+
+msgid "GAMES_FILTER_SHOOTER"
+msgstr "Shooter"
+
+msgid "GAMES_FILTER_RPG"
+msgstr "Rollenspiel"
+
+msgid "GAMES_FILTER_STRATEGY"
+msgstr "Strategie"
+
+msgid "GAMES_FILTER_PARTY"
+msgstr "Party & Karten"
+
+msgid "GAMES_FILTER_F2P"
+msgstr "Free-to-Play"
+
+msgid "GAMES_FILTER_NONE"
+msgstr "Dazu haben wir (noch) nichts. Sag uns, was du zocken willst, im TeamSpeak."
+
+msgid "ONLINE_NOW_TITLE"
+msgstr "Gerade im TeamSpeak"
+
+msgid "ONLINE_NOW_OTHERS"
+msgstr "Sonst noch da:"

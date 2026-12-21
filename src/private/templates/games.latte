@@ -13,7 +13,30 @@
     {include "utils/interest-today.latte", games => $games, always => false}
 
     {if $games}
+        {* Search and filters; shown by js/games-filter.js, without JavaScript all games stay visible *}
+        <div class="game-filter" data-game-filter hidden>
+            <label class="game-filter-search">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input type="search" data-filter-search placeholder="{_"GAMES_FILTER_SEARCH"}" aria-label="{_"GAMES_FILTER_SEARCH"}" autocomplete="off">
+            </label>
+            <div class="game-filter-chips" role="group" aria-label="{_"GAMES_FILTER_GROUP"}">
+                <button type="button" class="game-chip is-active" data-chip="all" aria-pressed="true">{_"GAMES_FILTER_ALL"}</button>
+                <button type="button" class="game-chip" data-chip="live" aria-pressed="false" hidden><span class="now-playing-dot" aria-hidden="true"></span>{_"GAMES_FILTER_LIVE"}</button>
+                <button type="button" class="game-chip" data-chip="keen" aria-pressed="false" hidden><i class="fas fa-hand-paper" aria-hidden="true"></i>{_"GAMES_FILTER_KEEN"}</button>
+                <button type="button" class="game-chip" data-chip="re" data-match="koop|co-op|coop" aria-pressed="false">{_"GAMES_FILTER_COOP"}</button>
+                <button type="button" class="game-chip" data-chip="re" data-match="survival" aria-pressed="false">{_"GAMES_FILTER_SURVIVAL"}</button>
+                <button type="button" class="game-chip" data-chip="re" data-match="mmo" aria-pressed="false">{_"GAMES_FILTER_MMO"}</button>
+                <button type="button" class="game-chip" data-chip="re" data-match="shooter|battle royale" aria-pressed="false">{_"GAMES_FILTER_SHOOTER"}</button>
+                <button type="button" class="game-chip" data-chip="re" data-match="rpg|rollenspiel" aria-pressed="false">{_"GAMES_FILTER_RPG"}</button>
+                <button type="button" class="game-chip" data-chip="re" data-match="strateg" aria-pressed="false">{_"GAMES_FILTER_STRATEGY"}</button>
+                <button type="button" class="game-chip" data-chip="re" data-match="party|quiz|poker|karten|brett|schach|quatsch|chat|card|board|küchen|kitchen" aria-pressed="false">{_"GAMES_FILTER_PARTY"}</button>
+                <button type="button" class="game-chip" data-chip="re" data-match="free-to-play|free to play" aria-pressed="false">{_"GAMES_FILTER_F2P"}</button>
+            </div>
+            <p class="game-filter-count small text-muted" data-filter-count aria-live="polite"></p>
+        </div>
+
         {include "utils/game-grid.latte", games => $games, nowPlaying => $nowPlaying}
+        <p class="alert alert-info text-center" data-filter-empty hidden>{_"GAMES_FILTER_NONE"}</p>
     {else}
         <div class="alert alert-info text-center" role="alert">{_"GAMES_EMPTY"}</div>
     {/if}

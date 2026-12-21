@@ -1,6 +1,6 @@
 {var $interest = \Wruczek\TSWebsite\Interest::i()->getToday()}
 <div class="game-grid">
-    <a n:foreach="$games as $game" n:class="game-tile, $game['cover'] ? has-cover" href="spiele/{$game['slug']|escapeUrl}" hx-boost="true" n:attr="style => '--game-accent: ' . $game['accent']">
+    <a n:foreach="$games as $game" n:class="game-tile, $game['cover'] ? has-cover" href="spiele/{$game['slug']|escapeUrl}" hx-boost="true" data-search="{mb_strtolower($game['title'] . ' ' . $game['genre'] . ' ' . $game['tagline'])}" data-genre="{mb_strtolower($game['genre'] . ' ' . $game['groupsize'])}" data-keen="{count($interest[(int) $game['gameid']] ?? [])}" n:attr="style => '--game-accent: ' . $game['accent']">
         {if $game["cover"]}
             <img class="game-tile-cover" src="{$game['cover']}" alt="" loading="lazy">
         {else}

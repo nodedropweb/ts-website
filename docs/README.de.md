@@ -496,6 +496,10 @@ Die Seite **Spiele** zeigt die Spiele deiner Community, jedes mit eigener Unters
 
 Ein Cover zeigt **Wird gerade gespielt** mit der Anzahl der Personen, solange jemand in einem TeamSpeak-Kanal dieses Spiels sitzt.
 
+Auf der Spieleseite finden eine **Suchbox** und **Filterknöpfe** (Koop, Survival, MMO, Shooter, Rollenspiel, Strategie, Party & Karten, Free-to-Play) ein Spiel auch bei vielen Titeln. Zwei weitere Knöpfe, **Läuft gerade** und **Heute Bock**, erscheinen, wenn es etwas zu zeigen gibt. Mit der Taste `/` springst du in die Suche. Die Filter nutzen nur Genre und Gruppengröße, die du bei jedem Spiel einträgst, schreib dort also einfache Wörter wie „Survival, Koop“.
+
+Wenn jemand auf dem TeamSpeak-Server ist, zeigt die Startseite unter *Gerade im TeamSpeak*, **wer in welchem Spiel sitzt**, und aktualisiert sich alle 20 Sekunden selbst. Ist niemand da, bleibt die Karte versteckt. Sie zeigt dieselben Namen wie der Server-Viewer.
+
 Außerdem gibt es eine Seite für das **Impressum** und eine für die **Datenschutzerklärung**, beide samt Datenschutz-Einstellungen in der Fußzeile verlinkt. Die Datenschutzerklärung ist zunächst eine Vorlage: Lege `src/private/sql/datenschutz.html` mit deinem Text an.
 
 ### 4.11 Banner im TeamSpeak-Client
