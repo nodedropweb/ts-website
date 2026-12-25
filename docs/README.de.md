@@ -492,7 +492,7 @@ Alle Klaro-Dateien (`klaro.js`, `klaro.min.css`) werden lokal aus `lib/klaro/0.7
 
 ### 4.10 Spiele und „Wird gerade gespielt“
 
-Die Seite **Spiele** zeigt die Spiele deiner Community, jedes mit eigener Unterseite. Die Startseite zeigt fünf davon: gerade gespielte zuerst, die übrigen zufällig.
+Die Seite **Spiele** zeigt die Spiele deiner Community, jedes mit eigener Unterseite. Die Startseite zeigt vier davon: gerade gespielte zuerst, die übrigen zufällig.
 
 Ein Cover zeigt **Wird gerade gespielt** mit der Anzahl der Personen, solange jemand in einem TeamSpeak-Kanal dieses Spiels sitzt.
 

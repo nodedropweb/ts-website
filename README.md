@@ -492,7 +492,7 @@ All Klaro files (`klaro.js`, `klaro.min.css`) are served locally from `lib/klaro
 
 ### 4.10 Games and "Now Playing"
 
-The **Games** page shows the games of your community, each with its own page. The home page shows five of them: the ones being played first, the others at random.
+The **Games** page shows the games of your community, each with its own page. The home page shows four of them: the ones being played first, the others at random.
 
 A cover shows **Now Playing** with the number of people, as long as somebody sits in a TeamSpeak channel of that game.
 

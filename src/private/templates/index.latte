@@ -97,6 +97,16 @@
                 {/if}
             </div>
         </div>
+        {* inside the left column, so the games are as wide as the news above them *}
+        {if $games}
+            <section class="mb-4 home-games">
+                <div class="section-head">
+                    <h2>{_"GAMES_TITLE"}</h2>
+                    <a href="spiele" hx-boost="true">{_"GAMES_ALL"}</a>
+                </div>
+                {include "utils/game-grid.latte", games => array_slice($games, 0, 4), nowPlaying => $nowPlaying}
+            </section>
+        {/if}
         </div>
         <div class="col-lg-4 home-side">
             {include "sidebar.latte"}
@@ -115,16 +125,6 @@
             <button class="btn btn-glass">{_"GAMES_CLOSE"}</button>
         </form>
     </dialog>
-
-    {if $games}
-        <section class="mb-4">
-            <div class="section-head">
-                <h2>{_"GAMES_TITLE"}</h2>
-                <a href="spiele" hx-boost="true">{_"GAMES_ALL"}</a>
-            </div>
-            {include "utils/game-grid.latte", games => array_slice($games, 0, 5), nowPlaying => $nowPlaying}
-        </section>
-    {/if}
 {/block}
 
 {block content}{/block}
