@@ -16,6 +16,7 @@ class CacheManager {
     private $serverInfo;
     private $banList;
     private $clientList;
+    private $clientsByDbid;
     private $channelList;
     private $serverGroupList;
     private $channelGroupList;
@@ -105,18 +106,29 @@ class CacheManager {
      * The rest of this request uses it as well. It has its own cache file, so frequent updates do not touch the others.
      */
     public function getFreshClientList(int $maxAge) {
-        $cache = new PhpFileCache(__CACHE_DIR, "freshclients");
-        $clients = $maxAge > 0 ? $cache->retrieve("clientlist") : null;
+        $clients = null;
+
+        try {
+            $cache = new PhpFileCache(__CACHE_DIR, "freshclients");
+            $clients = $maxAge > 0 ? $cache->retrieve("clientlist") : null;
+        } catch (\Exception $ignored) {
+            // somebody else is writing the file right now
+        }
 
         if ($clients === null && TeamSpeakUtils::i()->checkTSConnection()) {
             try {
                 $clients = $this->tsNodeObjectToArray(TeamSpeakUtils::i()->getTSNodeServer()->clientList());
-                $cache->store("clientlist", $clients, max($maxAge, 3));
             } catch (TeamSpeak3_Exception $e) {
                 TeamSpeakUtils::i()->addExceptionToExceptionsList($e);
             }
+
+            try {
+                if ($clients !== null) (new PhpFileCache(__CACHE_DIR, "freshclients"))->store("clientlist", $clients, max($maxAge, 3));
+            } catch (\Exception $ignored) {
+            }
         }
 
+        $this->clientsByDbid = null;
         return $this->clientList = $clients;
     }
 
@@ -132,8 +144,7 @@ class CacheManager {
         }
 
         // Cache the DBID map for the current request
-        static $dbidMap = null;
-        if ($dbidMap === null) {
+        if ($this->clientsByDbid === null) {
             $dbidMap = [];
             foreach ($clients as $client) {
                 if (isset($client["client_database_id"])) {
@@ -147,9 +158,10 @@ class CacheManager {
                     }
                 }
             }
+            $this->clientsByDbid = $dbidMap;
         }
 
-        return $dbidMap[$cldbid] ?? null;
+        return $this->clientsByDbid[$cldbid] ?? null;
     }
 
     public function getChannelList(bool $meta = false) {

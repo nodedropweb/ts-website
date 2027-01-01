@@ -57,3 +57,5 @@
     .webclient .video-room { order: -1; height: 72vh; height: 72dvh; }
     .wc-channels { height: auto; min-height: 0; }
 }
+
+.wc-list .wc-moving { opacity: .6; pointer-events: none; transition: opacity .15s ease .15s; }

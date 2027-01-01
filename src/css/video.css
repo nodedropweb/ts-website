@@ -134,7 +134,9 @@ body:has(.video-room) #page > .container > .row > div { margin-bottom: 1rem; }
 .video-choices .btn:focus-visible, .video-bar button:focus-visible, .video-tools button:focus-visible { outline: 3px solid #b6a5ff; outline-offset: 2px; }
 
 @media (max-width: 575.98px) {
-    body:has(.video-room) #page > .container { padding-right: .5rem; padding-left: .5rem; }
+    body:has(.video-room) #page > .container,
+    body:has(.video-room) #page > .container > .row > div { padding-right: .5rem; padding-left: .5rem; }
+    body:has(.video-room) #page > .container > .row { margin-right: -.5rem; margin-left: -.5rem; }
     .video-stage { margin: .5rem; }
     .video-tools button { width: 2.75rem; height: 2.75rem; }
     .video-bar { padding: .6rem; }
@@ -143,6 +145,3 @@ body:has(.video-room) #page > .container > .row > div { margin-bottom: 1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) { .video-tile, .video-tools { transition: none; } }
-
-.video-link { margin-left: auto; color: #b6a5ff; font-size: .9rem; }
-.video-count:not([hidden]) + .video-link { margin-left: 0; }

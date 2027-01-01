@@ -135,6 +135,11 @@ EOD;
         return '<img class="icon" src="' . $path . '" alt="' . Utils::escape($alt) . '"' . $ttip . '>';
     }
 
+    /** Who is in such a channel is not shown on the website */
+    public static function hidesMembers(array $channelInfo): bool {
+        return (int) (string) $channelInfo["channel_needed_subscribe_power"] >= 75;
+    }
+
     public function renderChannel(TeamSpeakChannel $channel): void {
         // Completely excluded via admin config → skip entirely
         if (in_array($channel->getId(), $this->hiddenChannelIds, true)) {
@@ -144,7 +149,7 @@ EOD;
         $hasParent = $channel->getParentId();
 
         // Hidden due to subscribe power → show with locked icon, no members
-        $isHidden = (int)(string)$channel->getInfo()["channel_needed_subscribe_power"] >= 75;
+        $isHidden = self::hidesMembers($channel->getInfo());
 
         $channelDisplayName = $channel->getDisplayName();
         $channelClasses = $hasParent ? "has-parent" : "no-parent";

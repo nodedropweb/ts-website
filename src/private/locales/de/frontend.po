@@ -1170,23 +1170,14 @@ msgstr "Dir fehlt auf dem TeamSpeak die passende Servergruppe. Sprich einen Admi
 msgid "WEBCLIENT_TITLE"
 msgstr "Webclient"
 
-msgid "WEBCLIENT_TRY"
-msgstr "Webclient testen"
-
 msgid "WEBCLIENT_NO_DATA"
 msgstr "Die Kanäle lassen sich gerade nicht laden. Die Seite versucht es von selbst weiter."
-
-msgid "WEBCLIENT_ADMINS_ONLY"
-msgstr "Der Webclient ist noch im Test"
-
-msgid "WEBCLIENT_ADMINS_ONLY_TEXT"
-msgstr "Im Moment können ihn nur Admins öffnen."
 
 msgid "WEBCLIENT_OFFLINE"
 msgstr "Du bist gerade nicht auf dem TeamSpeak"
 
 msgid "WEBCLIENT_OFFLINE_TEXT"
-msgstr "Geh in TeamSpeak in einen Kanal, dann öffnet sich hier der passende Videoraum."
+msgstr "Der Webclient verbindet dich nicht selbst, er zeigt das Video zu deinem Kanal. Öffne dafür das TeamSpeak-Programm und verbinde dich mit unserem Server. Diese Seite erkennt dich dann nach ein paar Sekunden."
 
 msgid "WEBCLIENT_OPEN_TEAMSPEAK"
 msgstr "TeamSpeak öffnen"
@@ -1204,7 +1195,7 @@ msgid "WEBCLIENT_SEVERAL"
 msgstr "{0} Personen sind im Videoraum."
 
 msgid "WEBCLIENT_HINT"
-msgstr "Gesprochen wird weiter in TeamSpeak. Wechselst du dort den Kanal, kommt der Videoraum mit, Kamera und Bildschirm gehen dabei aus."
+msgstr "Klicke links auf einen Kanal, um in TeamSpeak dorthin zu wechseln. Der Videoraum kommt mit, Kamera und Bildschirm gehen dabei aus. Gesprochen wird weiter in TeamSpeak."
 
 msgid "WEBCLIENT_CAMERA"
 msgstr "Kamera an"
@@ -1226,3 +1217,24 @@ msgstr "Du bist gerade nicht auf dem TeamSpeak. Geh dort zuerst in einen Kanal."
 
 msgid "WEBCLIENT_CHANNELS"
 msgstr "Kanäle"
+
+msgid "WEBCLIENT_MOVE_PASSWORD"
+msgstr "Dieser Kanal hat ein Passwort. TeamSpeak öffnet sich und fragt danach."
+
+msgid "WEBCLIENT_MOVE_FULL"
+msgstr "Der Kanal ist voll."
+
+msgid "WEBCLIENT_MOVE_POWER"
+msgstr "Für diesen Kanal fehlen dir auf dem TeamSpeak die Rechte."
+
+msgid "WEBCLIENT_MOVE_FAILED"
+msgstr "Der Kanalwechsel hat nicht geklappt. Versuche es noch einmal oder wechsle in TeamSpeak."
+
+msgid "WEBCLIENT_MEMBERS_ONLY"
+msgstr "Der Webclient ist für Member"
+
+msgid "WEBCLIENT_MOVE_TOO_FAST"
+msgstr "Das waren viele Wechsel. Warte kurz und versuche es dann noch einmal."
+
+msgid "WEBCLIENT_ADDRESS"
+msgstr "Öffnet sich nichts? Starte TeamSpeak selbst und verbinde dich mit:"

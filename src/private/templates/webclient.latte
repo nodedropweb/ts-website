@@ -1,6 +1,6 @@
 {extends "body.latte"}
 {var $title = __get("WEBCLIENT_TITLE")}
-{var $navActiveIndex = 10}
+{var $navActiveIndex = 11}
 {var $hideSidebar = true}
 
 {block content}
@@ -43,8 +43,8 @@
                             <button type="button" class="btn video-main" data-openLoginModal><i class="fas fa-sign-in-alt" aria-hidden="true"></i> {_"NAV_ACCOUNT_LOGIN"}</button>
                         </div>
                     {elseif !$mayUse}
-                        <h2>{_"WEBCLIENT_ADMINS_ONLY"}</h2>
-                        <p>{_"WEBCLIENT_ADMINS_ONLY_TEXT"}</p>
+                        <h2>{_"WEBCLIENT_MEMBERS_ONLY"}</h2>
+                        <p>{_"VIDEO_MEMBERS_ONLY_TEXT"}</p>
                     {else}
                         <div id="wc-offline" hidden>
                             <h2>{_"WEBCLIENT_OFFLINE"}</h2>
@@ -52,6 +52,7 @@
                             <div class="video-choices">
                                 <a class="btn video-main" href="ts3server://{$config["query_displayip"]}"><i class="fas fa-headset" aria-hidden="true"></i> {_"WEBCLIENT_OPEN_TEAMSPEAK"}</a>
                             </div>
+                            <p class="video-note">{_"WEBCLIENT_ADDRESS"} <strong>{$config["query_displayip"]}</strong></p>
                         </div>
                         <div id="wc-ready" hidden>
                             <h2 id="wc-lobby-title"></h2>

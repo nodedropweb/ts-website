@@ -46,6 +46,13 @@ class VideoRoom {
             || (self::getGroups() && array_intersect(Roles::getServerGroupsOf($cldbid), self::getGroups()));
     }
 
+    /** Same question with server groups which are already known */
+    public static function mayJoinWithGroups(int $cldbid, array $sgids): bool {
+        return in_array($cldbid, Roles::getPeople(Roles::ADMIN), true)
+            || array_intersect($sgids, self::getGroups())
+            || array_intersect($sgids, Roles::getGroups(Roles::ADMIN));
+    }
+
     public static function isConfigured(): bool {
         return self::getConfig() !== null;
     }
@@ -109,6 +116,12 @@ class VideoRoom {
         }
 
         return $activity;
+    }
+
+    /** Ends the connection of a person to the room of a channel */
+    public static function removeFromChannel(int $cid, int $cldbid): void {
+        $room = self::channelRoom($cid);
+        self::callApi("RemoveParticipant", ["roomAdmin" => true, "room" => $room], ["room" => $room, "identity" => "ts-$cldbid"]);
     }
 
     /** Settings and texts for js/video.js */

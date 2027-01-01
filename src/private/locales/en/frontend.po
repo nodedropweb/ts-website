@@ -1302,23 +1302,14 @@ msgstr "You do not have the right server group on TeamSpeak. Ask an admin. Once 
 msgid "WEBCLIENT_TITLE"
 msgstr "Web client"
 
-msgid "WEBCLIENT_TRY"
-msgstr "Try the web client"
-
 msgid "WEBCLIENT_NO_DATA"
 msgstr "The channels cannot be loaded right now. The page keeps trying."
-
-msgid "WEBCLIENT_ADMINS_ONLY"
-msgstr "The web client is still being tested"
-
-msgid "WEBCLIENT_ADMINS_ONLY_TEXT"
-msgstr "Only admins can open it at the moment."
 
 msgid "WEBCLIENT_OFFLINE"
 msgstr "You are not on TeamSpeak right now"
 
 msgid "WEBCLIENT_OFFLINE_TEXT"
-msgstr "Enter a channel in TeamSpeak and its video room opens here."
+msgstr "The web client does not connect you by itself, it shows the video for your channel. Open the TeamSpeak program and connect to our server. This page then finds you within a few seconds."
 
 msgid "WEBCLIENT_OPEN_TEAMSPEAK"
 msgstr "Open TeamSpeak"
@@ -1336,7 +1327,7 @@ msgid "WEBCLIENT_SEVERAL"
 msgstr "{0} people are in the video room."
 
 msgid "WEBCLIENT_HINT"
-msgstr "Talking stays in TeamSpeak. When you change the channel there, the video room follows, and your camera and screen are switched off."
+msgstr "Click a channel in the list to move there in TeamSpeak. The video room follows, and your camera and screen are switched off. Talking stays in TeamSpeak."
 
 msgid "WEBCLIENT_CAMERA"
 msgstr "Camera on"
@@ -1358,3 +1349,24 @@ msgstr "You are not on TeamSpeak right now. Enter a channel there first."
 
 msgid "WEBCLIENT_CHANNELS"
 msgstr "Channels"
+
+msgid "WEBCLIENT_MOVE_PASSWORD"
+msgstr "This channel has a password. TeamSpeak opens and asks for it."
+
+msgid "WEBCLIENT_MOVE_FULL"
+msgstr "The channel is full."
+
+msgid "WEBCLIENT_MOVE_POWER"
+msgstr "You do not have the rights for this channel on TeamSpeak."
+
+msgid "WEBCLIENT_MOVE_FAILED"
+msgstr "Changing the channel did not work. Try again or change it in TeamSpeak."
+
+msgid "WEBCLIENT_MEMBERS_ONLY"
+msgstr "The web client is for members"
+
+msgid "WEBCLIENT_MOVE_TOO_FAST"
+msgstr "You changed the channel many times. Wait a moment, then try again."
+
+msgid "WEBCLIENT_ADDRESS"
+msgstr "Nothing opens? Start TeamSpeak yourself and connect to:"

@@ -12,7 +12,11 @@
     const defaultTitle = byId("title").textContent;
 
     let lastHtml = null;
+    let myChannel = null;
+    let moves = 0; // counts channel changes, answers from before the last one are outdated
+    let isMoving = false;
     let timesOffline = 0;
+    let timesFailed = 0;
     let noticeTimer = 0;
 
     function showNotice(message) {
@@ -105,6 +109,7 @@
             lastHtml = state.html;
             window.showViewer(state.html);
         }
+        myChannel = state.channel;
         markChannels(state.channel, state.video);
         updateLobby(state.channel, state.video);
         document.getElementById("wc-title").textContent = state.channel ? state.channel.name : defaultTitle;
@@ -113,24 +118,62 @@
 
     async function refresh() {
         const roomBefore = videoRoom.getChannel();
-        let failed = false;
+        const movesBefore = moves;
         try {
             const response = await fetch("api/webclient.php");
             if (response.status === 401 || response.status === 403) {
-                location.reload(); // logged out or not an admin any more
+                location.reload(); // logged out or without the server group
                 return;
             }
             if (!response.ok) throw new Error("HTTP " + response.status);
             const state = await response.json();
             // an answer from before entering a room could be about the channel before
-            if (videoRoom.getChannel() === roomBefore) await apply(state);
+            if (videoRoom.getChannel() === roomBefore && moves === movesBefore) await apply(state);
+            timesFailed = 0;
         } catch (error) {
-            failed = true;
+            timesFailed++;
             console.error(error);
         }
+        const failed = timesFailed > 1;
         container.hidden = failed;
         document.querySelector(".wc-list .viewer-error").style.display = failed ? "" : "none";
     }
+
+    async function move(cid) {
+        isMoving = true;
+        moves++;
+        container.classList.add("wc-moving");
+        try {
+            const response = await fetch("api/webclient.php", {
+                method: "POST",
+                headers: { "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]').content },
+                body: new URLSearchParams({ cid })
+            });
+            const answer = await response.json();
+            moves++;
+            if (response.ok) {
+                await apply(answer);
+            } else if (answer.code === "PASSWORD") {
+                showNotice(text.MOVE_PASSWORD);
+                window.connectToChannel(cid); // TeamSpeak asks for it
+            } else {
+                showNotice(text["MOVE_" + answer.code] || text.MOVE_FAILED);
+            }
+        } catch (error) {
+            showNotice(text.MOVE_FAILED);
+            console.error(error);
+        } finally {
+            isMoving = false;
+            container.classList.remove("wc-moving");
+        }
+    }
+
+    /** Called by js/viewer.js. Returns false when TeamSpeak has to be opened instead. */
+    window.changeChannel = cid => {
+        if (!myChannel) return false;
+        if (cid && cid !== myChannel.id && !isMoving) move(cid);
+        return true;
+    };
 
     async function loop() {
         if (!document.hidden || videoRoom.isJoined()) await refresh();

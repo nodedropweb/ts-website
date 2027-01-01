@@ -33,6 +33,11 @@ TemplateUtils::i()->renderTemplate("webclient", [
             "MOVED" => __get("WEBCLIENT_MOVED"),
             "MOVED_OFF" => __get("WEBCLIENT_MOVED_OFF"),
             "LEFT" => __get("WEBCLIENT_LEFT"),
+            "MOVE_PASSWORD" => __get("WEBCLIENT_MOVE_PASSWORD"),
+            "MOVE_FULL" => __get("WEBCLIENT_MOVE_FULL"),
+            "MOVE_POWER" => __get("WEBCLIENT_MOVE_POWER"),
+            "MOVE_TOO_FAST" => __get("WEBCLIENT_MOVE_TOO_FAST"),
+            "MOVE_FAILED" => __get("WEBCLIENT_MOVE_FAILED"),
         ],
     ],
 ]);

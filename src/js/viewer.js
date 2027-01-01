@@ -85,11 +85,15 @@ function updateHooks() {
         if ($(this).parent(".channel-container").hasClass("is-spacer")) {
             return
         }
+        var cid = $(this).data("channelid")
+        // the web client changes the channel itself
+        if (window.changeChannel && window.changeChannel(cid)) {
+            return
+        }
         if (!confirm(VIEWER_LANG.connection_alert)) {
             return
         }
-        var cid = $(this).data("channelid")
-        window.location = "ts3server://" + TS3_DISPLAY_IP + "/?cid=" + cid
+        connectToChannel(cid)
     })
 
     // Hover / focus for client popovers
@@ -131,6 +135,10 @@ if (!Cookies.get("tswebsite_viewertip_hide")) {
     })
 }
 
+function connectToChannel(cid) {
+    window.location = "ts3server://" + TS3_DISPLAY_IP + "/?cid=" + cid
+}
+
 function showChannelInfo(cid, name) {
     var modal = $("#channel-info-modal")
     var body = modal.find(".modal-body")
@@ -153,7 +161,12 @@ function showChannelInfo(cid, name) {
 }
 
 $("#channel-info-modal [data-connect]").on("click", function () {
-    window.location = "ts3server://" + TS3_DISPLAY_IP + "/?cid=" + $(this).data("cid")
+    var cid = $(this).data("cid")
+    if (window.changeChannel && window.changeChannel(cid)) {
+        $("#channel-info-modal").modal("hide")
+        return
+    }
+    connectToChannel(cid)
 })
 
 // Content of the popover of a user: name and state, groups and times
