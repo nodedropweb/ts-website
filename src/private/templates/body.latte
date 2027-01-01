@@ -164,9 +164,9 @@
                 <li class="nav-item{if $navActiveIndex === 8} active{/if}">
                     <a class="nav-link" href="statistik"><i class="fas fa-chart-bar"></i>{_"NAV_STATS"}</a>
                 </li>
-                {* only for those who may join *}
-                {var $mayUseVideo = \Wruczek\TSWebsite\VideoRoom::isConfigured() && \Wruczek\TSWebsite\VideoRoom::mayJoin($auth::getCldbid())}
-                {if $mayUseVideo}
+                {* everybody may see that it exists, the pages themselves say who can join *}
+                {var $hasVideo = \Wruczek\TSWebsite\VideoRoom::isConfigured()}
+                {if $hasVideo}
                     <li class="nav-item{if $navActiveIndex === 11} active{/if}">
                         <a class="nav-link" href="webclient"><i class="fas fa-headset"></i>{_"WEBCLIENT_TITLE"}</a>
                     </li>
@@ -183,7 +183,7 @@
                         <i class="fas fa-ellipsis-h"></i>{_"NAV_MORE"}
                     </a>
                     <div class="dropdown-menu" aria-labelledby="navbarDropdownMore">
-                        {if $mayUseVideo}
+                        {if $hasVideo}
                             <a class="dropdown-item{if $navActiveIndex === 10} active{/if}" href="videoraum"><i class="fas fa-video"></i>{_"NAV_VIDEO"}</a>
                         {/if}
                         <a class="dropdown-item{if $navActiveIndex === 2} active{/if}" href="zuweiser"><i class="fas fa-user-tag"></i>{_"NAV_ASSIGNER"}</a>

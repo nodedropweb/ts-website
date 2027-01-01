@@ -1,5 +1,6 @@
 <!-- Login modal -->
-<div class="modal fade" id="loginModal" tabindex="-1" role="dialog" aria-labelledby="loginModalLabel" aria-hidden="true">
+{var $tsLink = "ts3server://" . rawurlencode($config["query_displayip"])}
+<div class="modal fade" id="loginModal" data-teamspeak="{$tsLink}" tabindex="-1" role="dialog" aria-labelledby="loginModalLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -30,15 +31,14 @@
 
                 <!-- Not connected to the server message -->
                 <div class="not-connected text-center" style="display: none">
-                    <h3>{_"LOGIN_NOT_CONNECTED"}</h3>
-                    <p>{_"LOGIN_CONNECT_TO"} <a href="ts3server://{$config["query_displayip"]|escapeUrl}">{$config["website_title"] ?: $config["query_displayip"]}</a><br>{_"LOGIN_CONNECT_WAIT"}</p>
-                    <a href="ts3server://{$config["query_displayip"]|escapeUrl}" class="btn btn-primary">
-                        <i class="fas fa-sign-in-alt"></i>{_"LOGIN_CONNECT"}
-                    </a>
-
-                    <p class="mb-3 mt-3 waiting-connect">
+                    <h3>{_"LOGIN_OPENING"}</h3>
+                    <p class="waiting-connect" role="status">
                         <i class="fas fa-sync fa-spin"></i>{_"LOGIN_WAITING"}
                     </p>
+                    <a href="{$tsLink}" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i>{_"LOGIN_CONNECT"}
+                    </a>
+                    <p class="small mt-3">{_"LOGIN_OPEN_HINT"} <b>{$config["query_displayip"]}</b></p>
 
                     <!-- <p class="mb-0">Still not working? Try <a href="#">other login methods</a></p> -->
 
@@ -49,6 +49,12 @@
                           data-html="true" title="Debug info: Your IP<br>Raw: {$utils::getClientIp(false)}<br>CF: {$utils::getClientIp(true)}">
                         &pi;
                     </span>
+                </div>
+
+                <!-- Connected, but TeamSpeak is still loading -->
+                <div class="just-connected text-center" style="display: none" role="status">
+                    <h3>{_"LOGIN_CONNECTED"}</h3>
+                    <p class="mb-0"><i class="fas fa-sync fa-spin"></i>{_"LOGIN_CODE_SOON"}</p>
                 </div>
 
                 <!-- Account selector, if we have more than 2 accounts on the same IP address -->
@@ -73,7 +79,7 @@
 
                     <form id="loginModal-codeconfirm">
                         <div class="input-group">
-                            <input type="number" class="form-control" placeholder="{_"LOGIN_CODE_PLACEHOLDER"}">
+                            <input type="number" class="form-control" autocomplete="one-time-code" aria-label="{_"LOGIN_CODE_PLACEHOLDER"}" placeholder="{_"LOGIN_CODE_PLACEHOLDER"}">
                             <div class="input-group-append">
                                 <button class="btn btn-secondary">{_"LOGIN_SEND"}</button>
                             </div>
@@ -82,6 +88,13 @@
                             </div>
                         </div>
                     </form>
+                </div>
+
+                <!-- Shown with the code form, and when the code could not be sent -->
+                <div class="code-actions text-center mt-3" style="display: none" data-sent="{_"LOGIN_RESENT"}" data-nopoke="{_"LOGIN_NO_POKE"}" data-toofast="{_"LOGIN_RESEND_WAIT"}">
+                    <a href="{$tsLink}" class="btn btn-secondary btn-sm"><i class="fas fa-headset"></i>{_"LOGIN_OPEN_TEAMSPEAK"}</a>
+                    <button type="button" class="btn btn-secondary btn-sm" data-resendcode><i class="fas fa-redo"></i>{_"LOGIN_RESEND"}</button>
+                    <p class="code-message small mt-2 mb-0" role="status"></p>
                 </div>
 
             </div>

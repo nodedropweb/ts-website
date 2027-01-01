@@ -26,19 +26,29 @@ if ($method === "logout") {
         exit;
     }
 
+    if (Auth::hasJustConnected($cldbid)) {
+        ApiUtils::jsonError("TeamSpeak is still loading", "JUST_CONNECTED");
+        exit;
+    }
+
+    if (!empty($_POST["resend"]) && !Auth::allowNewCode($cldbid)) {
+        ApiUtils::jsonError("The last code was sent a moment ago", "TOO_FAST");
+        exit;
+    }
+
     if (Auth::getConfirmationCode($cldbid) !== null) {
         ApiUtils::jsonError("Code is already generated for this user", "CODE_ALREADY_GENERATED");
         exit;
     }
 
-    $code = Auth::generateConfirmationCode($cldbid);
+    $code = Auth::generateConfirmationCode($cldbid, null, !empty($_POST["message"]), $poked);
 
     if ($code === null) {
         ApiUtils::jsonError("User not found", "USER_NOT_FOUND");
     } else if ($code === false) {
         ApiUtils::jsonError("Error sending code. Try again.", "ERROR_SENDING_CODE");
     } else {
-        ApiUtils::jsonSuccess();
+        ApiUtils::jsonSuccess(["poked" => $poked]);
     }
 } else if ($method === "login") {
     if (Auth::isLoggedIn()) {

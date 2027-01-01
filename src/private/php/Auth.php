@@ -11,6 +11,9 @@ use Wruczek\TSWebsite\Utils\Utils;
 
 class Auth {
 
+    /** How long TeamSpeak gets to load before the login code is sent */
+    private const READY_SECONDS = 6;
+
     public static function isLoggedIn() {
         return self::getCldbid() !== null && self::getUid() !== null;
     }
@@ -60,7 +63,8 @@ class Auth {
             $ip = Utils::getClientIp();
         }
 
-        $clientList = CacheManager::i()->getClientList();
+        // asked every time: somebody may have connected or closed TeamSpeak a second ago
+        $clientList = CacheManager::i()->getFreshClientList(0);
 
         if ($clientList === null) {
             return null;
@@ -107,25 +111,51 @@ class Auth {
      * Tries to generate and send confirmation code to the TS client
      * @param $cldbid int
      * @param $poke bool|null true = poke user, false = send a message, null = default value from config
+     * @param $alsoMessage bool send a message in addition to the poke
+     * @param $poked bool|null set to true when poked, false when that was refused and a message was sent, null when not tried
      * @return string|null|false Returns code as string on success, null when
      *         client cannot be found and false when other error occurs.
      * @throws TeamSpeak3_Adapter_ServerQuery_Exception
      */
-    public static function generateConfirmationCode(int $cldbid, ?bool $poke = null) {
+    public static function generateConfirmationCode(int $cldbid, ?bool $poke = null, bool $alsoMessage = false, ?bool &$poked = null) {
         if ($poke === null) {
             $poke = (bool) Config::get("loginpokeclient");
         }
 
         if (TeamSpeakUtils::i()->checkTSConnection()) {
             try {
-                $client = TeamSpeakUtils::i()->getTSNodeServer()->clientGetByDbid($cldbid);
+                $client = self::getConnectedClient($cldbid);
+
+                if ($client === null) {
+                    return null;
+                }
+
+                $client = TeamSpeakUtils::i()->getTSNodeServer()->clientGetById((int) (string) $client["clid"]);
                 $code = (string) Utils::getSecureRandomInt(100000, 999999);
                 $msg = __get("LOGIN_CONFIRMATION_CODE", $code);
 
                 if ($poke) {
-                    $client->poke(mb_substr($msg, 0, 100)); // Max 100 characters for pokes
-                } else {
-                    $client->message(mb_substr($msg, 0, 1024)); // Max 1024 characters for messages
+                    try {
+                        $client->poke(mb_substr(str_replace(["[b]", "[/b]"], "", $msg), 0, 100)); // Max 100 characters for pokes
+                        $poked = true;
+                    } catch (TeamSpeak3_Adapter_ServerQuery_Exception $e) {
+                        // some channels, like the one for people who are away, do not allow pokes
+                        if ($e->getCode() === 512) {
+                            return null;
+                        }
+
+                        $poked = false;
+                    }
+                }
+
+                if (!$poked || $alsoMessage) {
+                    try {
+                        $client->message(mb_substr($msg, 0, 1024)); // Max 1024 characters for messages
+                    } catch (TeamSpeak3_Adapter_ServerQuery_Exception $e) {
+                        if (!$poked) {
+                            return $e->getCode() === 512 ? null : false;
+                        }
+                    }
                 }
 
                 self::saveConfirmationCode($cldbid, $code);
@@ -160,7 +190,34 @@ class Auth {
      * @param $code string
      */
     public static function saveConfirmationCode(int $cldbid, string $code): void {
-        (new PhpFileCache(__CACHE_DIR, "confirmationcodes"))->store("c_$cldbid", $code, (int) Config::get("cache_logincode"));
+        (new PhpFileCache(__CACHE_DIR, "confirmationcodes"))
+            ->store("c_$cldbid", $code, (int) Config::get("cache_logincode"))
+            ->store("sent_$cldbid", true, 20);
+    }
+
+    /**
+     * TeamSpeak is still loading right after connecting, and a poke sent then is lost.
+     * @return bool true while it is too early to send a code
+     */
+    public static function hasJustConnected(int $cldbid): bool {
+        $client = self::getConnectedClient($cldbid);
+        $age = time() - (int) (string) ($client["client_lastconnected"] ?? 0);
+        return $client !== null && $age >= 0 && $age < self::READY_SECONDS;
+    }
+
+    /**
+     * Allows a new code, at most every 20 seconds. Everybody behind the same IP address could ask for one.
+     * @return bool false when the last one is too recent
+     */
+    public static function allowNewCode(int $cldbid): bool {
+        $cache = new PhpFileCache(__CACHE_DIR, "confirmationcodes");
+
+        if ($cache->retrieve("sent_$cldbid") !== null) {
+            return false;
+        }
+
+        $cache->eraseKey("c_$cldbid");
+        return true;
     }
 
     /**
@@ -219,18 +276,23 @@ class Auth {
      * @return bool true on success, false otherwise
      */
     public static function loginUser(int $cldbid): bool {
-        $clientList = CacheManager::i()->getClientList();
+        $client = self::getConnectedClient($cldbid);
 
-        foreach ($clientList as $client) {
-            if ($client["client_database_id"] === $cldbid) {
-                $_SESSION["tsuser"]["uid"] = (string) $client["client_unique_identifier"];
-                $_SESSION["tsuser"]["cldbid"] = $client["client_database_id"];
-                $_SESSION["tsuser"]["nickname"] = (string) $client["client_nickname"];
-                return true;
-            }
+        if ($client === null) {
+            return false;
         }
 
-        return false;
+        $_SESSION["tsuser"]["uid"] = (string) $client["client_unique_identifier"];
+        $_SESSION["tsuser"]["cldbid"] = $client["client_database_id"];
+        $_SESSION["tsuser"]["nickname"] = (string) $client["client_nickname"];
+        return true;
+    }
+
+    /** The person's own connection right now, never one of the website, which may use the same identity */
+    private static function getConnectedClient(int $cldbid): ?array {
+        CacheManager::i()->getFreshClientList(0);
+        $client = CacheManager::i()->getClient($cldbid);
+        return $client !== null && (int) (string) $client["client_type"] === 0 ? $client : null;
     }
 
     public static function invalidateUserGroupCache(): void {

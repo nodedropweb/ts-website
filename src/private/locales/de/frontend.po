@@ -100,7 +100,7 @@ msgid "DAYJS_LANG"
 msgstr "de"
 
 msgid "LOGIN_CONFIRMATION_CODE"
-msgstr "Hallo, hier ist dein verifizierungs Code zum Einloggen: [b]{0}[/b]"
+msgstr "Hallo, hier ist dein Code zum Einloggen: [b]{0}[/b]"
 
 msgid "UNSUPPORTED_BROWSER"
 msgstr "Dein Browser wird nicht unterstützt. Bitte wechsle zur neusten version von Chrome, Firefox, Safari oder Edge um diese Website zu verwenden."
@@ -486,14 +486,11 @@ msgstr "Die Anmeldedaten konnten nicht geladen werden. Ist der Server offline?"
 msgid "LOGIN_ERR_SEND"
 msgstr "Der Code konnte nicht gesendet werden. Bist du verbunden, und darf die Website dich anstupsen?"
 
-msgid "LOGIN_NOT_CONNECTED"
-msgstr "Nicht verbunden"
-
 msgid "LOGIN_CONNECT"
 msgstr "Verbinden"
 
 msgid "LOGIN_WAITING"
-msgstr "Warte, bis du verbunden bist"
+msgstr "Warte auf Verbindung …"
 
 msgid "LOGIN_SELECT"
 msgstr "Wähle deinen Account"
@@ -512,12 +509,6 @@ msgstr "Der Code stimmt nicht, bitte versuche es noch einmal."
 
 msgid "LOGIN_CODE_PLACEHOLDER"
 msgstr "Bestätigungscode"
-
-msgid "LOGIN_CONNECT_TO"
-msgstr "Verbinde dich mit"
-
-msgid "LOGIN_CONNECT_WAIT"
-msgstr "Warte dann etwa 30 Sekunden. Das Fenster aktualisiert sich selbst."
 
 msgid "LOGIN_CODE_SENT"
 msgstr "Wir haben einen Bestätigungscode gesendet an:"
@@ -1159,7 +1150,7 @@ msgid "VIDEO_OFF"
 msgstr "Der Videoraum ist gerade aus"
 
 msgid "VIDEO_LOGIN_TEXT"
-msgstr "Melde dich mit deinem TeamSpeak-Konto an, um beizutreten. Du musst dafür gerade auf unserem TeamSpeak sein."
+msgstr "Melde dich mit deinem TeamSpeak-Konto an, um beizutreten. Ist TeamSpeak noch zu, öffnet es sich dabei von selbst."
 
 msgid "VIDEO_MEMBERS_ONLY"
 msgstr "Der Videoraum ist für Member"
@@ -1238,3 +1229,36 @@ msgstr "Das waren viele Wechsel. Warte kurz und versuche es dann noch einmal."
 
 msgid "WEBCLIENT_ADDRESS"
 msgstr "Öffnet sich nichts? Starte TeamSpeak selbst und verbinde dich mit:"
+
+msgid "LOGIN_OPENING"
+msgstr "TeamSpeak wird geöffnet"
+
+msgid "LOGIN_OPEN_HINT"
+msgstr "Fragt der Browser, ob er TeamSpeak öffnen darf, erlaube es. Öffnet sich nichts, starte TeamSpeak selbst und verbinde dich mit"
+
+msgid "LOGIN_OPEN_TEAMSPEAK"
+msgstr "TeamSpeak öffnen"
+
+msgid "LOGIN_RESEND"
+msgstr "Code neu senden"
+
+msgid "LOGIN_RESENT"
+msgstr "Ein neuer Code ist unterwegs, auch als Textnachricht. Der alte gilt nicht mehr."
+
+msgid "LOGIN_RESEND_WAIT"
+msgstr "Der letzte Code wurde gerade erst gesendet. Warte 20 Sekunden."
+
+msgid "LOGIN_CONNECTED"
+msgstr "Du bist verbunden"
+
+msgid "LOGIN_CODE_SOON"
+msgstr "Wir stupsen dich gleich mit deinem Code an …"
+
+msgid "LOGIN_NO_POKE"
+msgstr "In deinem Kanal kann dich die Website nicht anstupsen. Der Code steht deshalb in deinen TeamSpeak-Nachrichten."
+
+msgid "WEBCLIENT_GUEST_TITLE"
+msgstr "Video zu deinem TeamSpeak-Kanal"
+
+msgid "WEBCLIENT_GUEST_TEXT"
+msgstr "Sieh Webcam und Bildschirm der Leute aus deinem Kanal und wechsle den Kanal direkt hier. Gesprochen wird weiter in TeamSpeak. Mitmachen können alle mit der Servergruppe Member."

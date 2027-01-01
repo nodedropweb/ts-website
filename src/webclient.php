@@ -10,10 +10,6 @@ require_once __DIR__ . "/private/php/load.php";
 $mayUse = WebClient::mayUse(Auth::getCldbid());
 $state = $mayUse ? WebClient::getState(Auth::getCldbid()) : null;
 
-if (!$mayUse) {
-    http_response_code(403);
-}
-
 TemplateUtils::i()->renderTemplate("webclient", [
     "configured" => VideoRoom::isConfigured(),
     "loggedIn"   => Auth::isLoggedIn(),

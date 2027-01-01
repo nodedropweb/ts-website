@@ -67,14 +67,11 @@ msgstr "The login data could not be loaded. Is the server offline?"
 msgid "LOGIN_ERR_SEND"
 msgstr "The code could not be sent to you. Are you connected, and is the website allowed to poke you?"
 
-msgid "LOGIN_NOT_CONNECTED"
-msgstr "Not connected"
-
 msgid "LOGIN_CONNECT"
 msgstr "Connect"
 
 msgid "LOGIN_WAITING"
-msgstr "Waiting for you to connect"
+msgstr "Waiting for the connection …"
 
 msgid "LOGIN_SELECT"
 msgstr "Select your account"
@@ -93,12 +90,6 @@ msgstr "That code is not correct, please try again."
 
 msgid "LOGIN_CODE_PLACEHOLDER"
 msgstr "Confirmation code"
-
-msgid "LOGIN_CONNECT_TO"
-msgstr "Connect to"
-
-msgid "LOGIN_CONNECT_WAIT"
-msgstr "Then wait about 30 seconds. This window updates by itself."
 
 msgid "LOGIN_CODE_SENT"
 msgstr "We have sent a confirmation code to:"
@@ -1291,7 +1282,7 @@ msgid "VIDEO_OFF"
 msgstr "The video room is switched off"
 
 msgid "VIDEO_LOGIN_TEXT"
-msgstr "Log in with your TeamSpeak identity to join. You have to be on our TeamSpeak server for that."
+msgstr "Log in with your TeamSpeak account to join. If TeamSpeak is still closed, it opens by itself."
 
 msgid "VIDEO_MEMBERS_ONLY"
 msgstr "The video room is for members"
@@ -1370,3 +1361,36 @@ msgstr "You changed the channel many times. Wait a moment, then try again."
 
 msgid "WEBCLIENT_ADDRESS"
 msgstr "Nothing opens? Start TeamSpeak yourself and connect to:"
+
+msgid "LOGIN_OPENING"
+msgstr "Opening TeamSpeak"
+
+msgid "LOGIN_OPEN_HINT"
+msgstr "If the browser asks whether it may open TeamSpeak, allow it. If nothing opens, start TeamSpeak yourself and connect to"
+
+msgid "LOGIN_OPEN_TEAMSPEAK"
+msgstr "Open TeamSpeak"
+
+msgid "LOGIN_RESEND"
+msgstr "Send a new code"
+
+msgid "LOGIN_RESENT"
+msgstr "A new code is on its way, also as a text message. The old one is not valid any more."
+
+msgid "LOGIN_RESEND_WAIT"
+msgstr "The last code was sent a moment ago. Wait 20 seconds."
+
+msgid "LOGIN_CONNECTED"
+msgstr "You are connected"
+
+msgid "LOGIN_CODE_SOON"
+msgstr "We will poke you with your code in a moment …"
+
+msgid "LOGIN_NO_POKE"
+msgstr "The website cannot poke you in your channel. That is why the code is in your TeamSpeak messages."
+
+msgid "WEBCLIENT_GUEST_TITLE"
+msgstr "Video for your TeamSpeak channel"
+
+msgid "WEBCLIENT_GUEST_TEXT"
+msgstr "See the webcam and screen of the people in your channel and change the channel right here. You keep talking in TeamSpeak. Everybody with the server group Member can join in."
