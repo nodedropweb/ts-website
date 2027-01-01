@@ -322,7 +322,7 @@ php tsw.phar list
 | `admin:group <admin\|editor> [sgid...]` | Servergruppen einer Rolle setzen (keine: leeren) |
 | `setup:token` | Einmal-Code für den ersten Admin |
 | `lang:add <code> <name> [englischer Name]` | Neue Sprache anlegen (siehe [TRANSLATING.md](TRANSLATING.md)) |
-| `backup [--without-media]` | Datenbank, Einstellungen und Uploads nach `backups/` sichern |
+| `backup [--without-media]` | Datenbank, Einstellungen, Uploads und Downloads nach `backups/` sichern |
 | `restore <datei>` | Eine solche Sicherung zurückspielen |
 | `save` / `install` | Verbindungsdaten als Profil speichern, daraus ohne Browser installieren |
 | `reset [--clean]` | Datenbank leeren; `--clean` führt zurück zum Installer |

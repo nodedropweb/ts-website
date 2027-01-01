@@ -107,7 +107,7 @@ function commands(): array {
         'admin:group'  => ['cmdAdminGroup',  '<admin|editor> [sgid...]', 'Set the server groups of a role (none: clear)', 'Servergruppen einer Rolle setzen (keine: leeren)'],
         'lang:add'     => ['cmdLangAdd',     '<code> <name> [english name]', 'Add a new language, e.g. fi Suomi Finnish', 'Neue Sprache anlegen, z. B. fi Suomi Finnish'],
         'setup:token'  => ['cmdSetupToken',  '', 'One-time code to register the first admin in the browser', 'Einmal-Code für den ersten Admin im Browser'],
-        'backup'       => ['cmdBackup',      '[--without-media]', 'Save database, settings and uploads', 'Datenbank, Einstellungen und Uploads sichern'],
+        'backup'       => ['cmdBackup',      '[--without-media]', 'Save database, settings, uploads and downloads', 'Datenbank, Einstellungen, Uploads und Downloads sichern'],
         'restore'      => ['cmdRestore',     '<file> [--yes]', 'Restore a backup', 'Sicherung zurückspielen'],
         'save'         => ['cmdSave',        '', 'Save connection data as a profile', 'Verbindungsdaten als Profil speichern'],
         'install'      => ['cmdInstall',     '[--yes]', 'Install from the profile (replaces the database)', 'Aus dem Profil installieren (ersetzt die Datenbank)'],
@@ -367,8 +367,9 @@ function cmdLangAdd(): void {
 // ── Backup ────────────────────────────────────────────────────────────────────
 /** Paths below the project which belong to the content of the website */
 function contentPaths(bool $media): array {
-    $paths = ['src/private/dbconfig.php', 'src/private/sql/datenschutz.html', 'src/private/push-vapid.pem', 'src/img/og.png', 'src/img/themes', 'src/img/icons'];
-    if ($media) array_push($paths, 'src/uploads', 'src/img/games');
+    $paths = ['src/private/dbconfig.php', 'src/private/livekit.json', 'src/private/sql/datenschutz.html', 'src/private/push-vapid.pem',
+              'src/img/og.png', 'src/img/themes', 'src/img/icons', 'src/img/pwa'];
+    if ($media) array_push($paths, 'src/uploads', 'src/downloads', 'src/img/games');
     return array_values(array_filter($paths, static fn(string $p) => file_exists(root() . "/$p")));
 }
 
@@ -420,7 +421,9 @@ function cmdRestore(): void {
     $db = require (file_exists(cfg()) ? cfg() : "$tmp/src/private/dbconfig.php");
     runSql($db, file_get_contents("$tmp/database.sql"), 'database.sql');
     // the access data of this server stays
-    if (file_exists(cfg()) && is_file("$tmp/src/private/dbconfig.php")) unlink("$tmp/src/private/dbconfig.php");
+    foreach (['src/private/dbconfig.php', 'src/private/livekit.json'] as $own) {
+        if (file_exists(root() . "/$own") && is_file("$tmp/$own")) unlink("$tmp/$own");
+    }
     if (is_dir("$tmp/src")) passthru('cp -a ' . escapeshellarg("$tmp/src/.") . ' ' . escapeshellarg(root() . '/src'), $status);
     exec('rm -rf ' . escapeshellarg($tmp));
     if ($status !== 0) err(t('Files could not be copied', 'Dateien konnten nicht kopiert werden'));
