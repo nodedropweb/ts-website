@@ -149,7 +149,7 @@ sleep 3
 systemctl is-active livekit
 CODE=$(curl -s -o /dev/null -w '%{http_code}' "https://$DOMAIN/livekit/rtc/validate" || true)
 if [ "$CODE" = 401 ]; then # the right answer without a token
-    echo "Done. The video room: https://$DOMAIN/videoraum"
+    echo "Done. Video is in the viewer now: https://$DOMAIN/viewer"
 else
     echo "LiveKit does not answer through Apache (HTTP $CODE). Look at: journalctl -u livekit -n 30"
     exit 1

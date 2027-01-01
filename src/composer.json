@@ -12,9 +12,6 @@
         "latte/latte": "^3.0",
         "catfan/medoo": "^2.4"
     },
-    "require-dev": {
-        "roave/security-advisories": "dev-latest"
-    },
     "suggest": {
         "ext-pdo_mysql": "*",
         "ext-pdo_sqlite": "*"

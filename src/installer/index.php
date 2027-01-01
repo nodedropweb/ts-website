@@ -40,6 +40,11 @@ if (!is_file(__PRIVATE_DIR . '/vendor/autoload.php')) {
 }
 require_once __PRIVATE_DIR . '/vendor/autoload.php';
 
+// not part of the download
+if (!is_dir(__CACHE_DIR)) {
+    @mkdir(__CACHE_DIR, 0775);
+}
+
 $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
 $errors = [];
 
