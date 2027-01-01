@@ -21,6 +21,8 @@
     let room = null;
     let channel = null; // ID of the TeamSpeak channel the room belongs to
     let pinned = null; // key of the tile somebody clicked to see it large
+    let cameras = []; // the ones the browser knows, empty until it was allowed to use one
+    let chosenCamera = null; // stays the same when the room changes
     const tiles = new Map();
 
     function showError(message) {
@@ -168,7 +170,7 @@
                 const key = person.identity + "/" + source;
                 wanted.add(key);
                 const tile = tiles.get(key) || makeTile(key, name, isScreen);
-                tile.classList.toggle("is-mirrored", isMe && !isScreen);
+                tile.classList.toggle("is-mirrored", isMe && !isScreen && !(track && track.mediaStreamTrack.getSettings().facingMode === "environment"));
                 setVideo(tile, track);
             }
         }
@@ -189,6 +191,8 @@
             setButton("camera", room.localParticipant.isCameraEnabled, text.CAMERA_ON, text.CAMERA_OFF);
             setButton("screen", room.localParticipant.isScreenShareEnabled, text.SCREEN_ON, text.SCREEN_OFF);
             byId("sound").hidden = room.canPlaybackAudio;
+            byId("switch").hidden = !room.localParticipant.isCameraEnabled || cameras.length < 2;
+            byId("cameras").value = currentCamera() || "";
         }
     }
 
@@ -202,6 +206,7 @@
         byId("lobby").hidden = joined;
         byId("count").hidden = !joined;
         byId("controls").hidden = !joined;
+        byId("voice").hidden = !joined;
 
         // the room is small until somebody joins
         if (byId("room").classList.toggle("is-large", joined) !== wasLarge && joined) {
@@ -228,7 +233,7 @@
         const newRoom = new Room({
             adaptiveStream: true, // small tiles get a small picture
             dynacast: true,       // sizes nobody watches are not sent
-            videoCaptureDefaults: { resolution: CAMERA.resolution },
+            videoCaptureDefaults: { resolution: CAMERA.resolution, ...(chosenCamera && { deviceId: { exact: chosenCamera } }) },
             publishDefaults: {
                 videoCodec: "vp8",
                 simulcast: true,
@@ -311,7 +316,7 @@
             await action();
         } catch (error) {
             // closing the browser's selection window is not an error
-            if (error.name !== "NotAllowedError" || button === byId("camera")) showError(failedText);
+            if (error.name !== "NotAllowedError" || button !== byId("screen")) showError(failedText);
             console.error(error);
         } finally {
             button.disabled = false;
@@ -320,8 +325,44 @@
     }
 
     function toggleCamera() {
-        return toggle(byId("camera"), () =>
-            room.localParticipant.setCameraEnabled(!room.localParticipant.isCameraEnabled), text.NO_CAMERA);
+        return toggle(byId("camera"), async () => {
+            const turnOn = !room.localParticipant.isCameraEnabled;
+            if (turnOn && chosenCamera) {
+                await listCameras();
+                // unplugged in the meantime
+                if (cameras.length && !cameras.some(camera => camera.deviceId === chosenCamera)) await useCamera(cameras[0].deviceId);
+            }
+            await room.localParticipant.setCameraEnabled(turnOn);
+            if (turnOn) await listCameras();
+        }, text.NO_CAMERA);
+    }
+
+    function currentCamera() {
+        const publication = room && room.localParticipant.getTrackPublication(Track.Source.Camera);
+        return publication && publication.videoTrack ? publication.videoTrack.mediaStreamTrack.getSettings().deviceId : null;
+    }
+
+    async function listCameras() {
+        cameras = (await Room.getLocalDevices("videoinput", false)).filter(camera => camera.deviceId);
+        byId("cameras").replaceChildren(...cameras.map((camera, index) => new Option(camera.label || String(index + 1), camera.deviceId)));
+    }
+
+    async function useCamera(id) {
+        await room.switchActiveDevice("videoinput", id);
+        chosenCamera = id;
+    }
+
+    function switchCamera(id) {
+        const before = currentCamera();
+        return toggle(byId("cameras"), async () => {
+            try {
+                await useCamera(id);
+            } catch (error) {
+                // the old one was already stopped, phones cannot open two at once
+                if (before) await useCamera(before).catch(console.error);
+                throw error;
+            }
+        }, text.NO_CAMERA);
     }
 
     byId("join").addEventListener("click", () => join(false));
@@ -330,6 +371,11 @@
     byId("sound").addEventListener("click", () => room && room.startAudio());
 
     byId("camera").addEventListener("click", () => room && toggleCamera());
+
+    byId("cameras").addEventListener("change", event => room && switchCamera(event.target.value));
+    if (navigator.mediaDevices) {
+        navigator.mediaDevices.addEventListener("devicechange", () => room && listCameras().then(render).catch(console.error));
+    }
 
     byId("screen").addEventListener("click", event => {
         if (!room) return;

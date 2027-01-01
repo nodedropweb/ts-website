@@ -1,5 +1,8 @@
+<p class="video-voice" id="video-voice" hidden><i class="fas fa-headset" aria-hidden="true"></i> {_"VIDEO_VOICE"}</p>
 <div class="video-bar" id="video-controls" hidden>
     <button type="button" id="video-camera" aria-pressed="false"><i class="fas fa-video" aria-hidden="true"></i><span>{_"VIDEO_CAMERA_ON"}</span></button>
+    {* the list of the browser lies invisibly above the button, phones show their own selection for it *}
+    <label class="video-switch" id="video-switch" title="{_"VIDEO_CAMERA_SWITCH"}" hidden><i class="fas fa-sync-alt" aria-hidden="true"></i><span>{_"VIDEO_CAMERA_SWITCH"}</span><select id="video-cameras"></select></label>
     <button type="button" id="video-screen" aria-pressed="false"><i class="fas fa-desktop" aria-hidden="true"></i><span>{_"VIDEO_SCREEN_ON"}</span></button>
     <button type="button" id="video-sound" class="video-attention" hidden><i class="fas fa-volume-up" aria-hidden="true"></i><span>{_"VIDEO_SOUND"}</span></button>
     <button type="button" id="video-leave" class="video-leave"><i class="fas fa-sign-out-alt" aria-hidden="true"></i><span>{_"VIDEO_LEAVE"}</span></button>

@@ -1159,7 +1159,7 @@ msgid "WEBCLIENT_SEVERAL"
 msgstr "{0} Personen sind im Videoraum."
 
 msgid "WEBCLIENT_HINT"
-msgstr "Klicke unten auf einen Kanal, um in TeamSpeak dorthin zu wechseln. Der Videoraum kommt mit, Kamera und Bildschirm gehen dabei aus. Gesprochen wird weiter in TeamSpeak."
+msgstr "Klicke unten auf einen Kanal, um in TeamSpeak dorthin zu wechseln. Der Videoraum kommt mit, Kamera und Bildschirm gehen dabei aus."
 
 msgid "WEBCLIENT_CAMERA"
 msgstr "Kamera an"
@@ -1228,7 +1228,13 @@ msgid "WEBCLIENT_GUEST_TITLE"
 msgstr "Video zu deinem TeamSpeak-Kanal"
 
 msgid "WEBCLIENT_GUEST_TEXT"
-msgstr "Sieh Webcam und Bildschirm der Leute aus deinem Kanal und wechsle den Kanal direkt hier. Gesprochen wird weiter in TeamSpeak. Mitmachen können alle mit der Servergruppe Member."
+msgstr "Sieh Webcam und Bildschirm der Leute aus deinem Kanal und wechsle den Kanal direkt hier. Sprechen und hören geht weiter nur im TeamSpeak-Programm. Mitmachen können alle mit der Servergruppe Member."
 
 msgid "VIEWER_VIDEO_LINK"
 msgstr "So machst du mit"
+
+msgid "VIDEO_CAMERA_SWITCH"
+msgstr "Kamera wechseln"
+
+msgid "VIDEO_VOICE"
+msgstr "Die Stimmen hörst du nur im TeamSpeak-Programm, lass es offen. Hier kommen Webcam und Bildschirm an."

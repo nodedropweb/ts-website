@@ -1291,7 +1291,7 @@ msgid "WEBCLIENT_SEVERAL"
 msgstr "{0} people are in the video room."
 
 msgid "WEBCLIENT_HINT"
-msgstr "Click a channel below to move there in TeamSpeak. The video room follows you, camera and screen are switched off. Talking stays in TeamSpeak."
+msgstr "Click a channel below to move there in TeamSpeak. The video room follows you, camera and screen are switched off."
 
 msgid "WEBCLIENT_CAMERA"
 msgstr "Camera on"
@@ -1360,7 +1360,13 @@ msgid "WEBCLIENT_GUEST_TITLE"
 msgstr "Video for your TeamSpeak channel"
 
 msgid "WEBCLIENT_GUEST_TEXT"
-msgstr "See the webcam and screen of the people in your channel and change the channel right here. You keep talking in TeamSpeak. Everybody with the server group Member can join in."
+msgstr "See the webcam and screen of the people in your channel and change the channel right here. Talking and listening still need the TeamSpeak program. Everybody with the server group Member can join in."
 
 msgid "VIEWER_VIDEO_LINK"
 msgstr "How to join in"
+
+msgid "VIDEO_CAMERA_SWITCH"
+msgstr "Switch camera"
+
+msgid "VIDEO_VOICE"
+msgstr "You hear the voices only in the TeamSpeak program, keep it open. This page brings webcam and screen."
