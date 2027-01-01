@@ -127,3 +127,6 @@ src/private/SETUP_TOKEN
 
 # key which signs the push notifications
 src/private/push-vapid.pem
+
+# address and key of the video server
+src/private/livekit.json

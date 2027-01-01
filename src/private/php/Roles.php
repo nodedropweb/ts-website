@@ -57,12 +57,12 @@ class Roles {
                 $people[] = $cldbid;
             }
 
-            self::save($each . '_cldbids', $people);
+            self::saveIds($each . '_cldbids', $people);
         }
     }
 
     public static function setGroups(string $role, array $sgids): void {
-        self::save($role . '_sgids', $sgids);
+        self::saveIds($role . '_sgids', $sgids);
     }
 
     private static function resolve(int $cldbid): ?string {
@@ -82,7 +82,20 @@ class Roles {
             return null;
         }
 
-        $groups = (new PhpFileCache(__CACHE_DIR, 'rolegroups'))->refreshIfExpired("g_$cldbid", static function () use ($cldbid) {
+        $groups = self::getServerGroupsOf($cldbid);
+
+        foreach (self::ALL as $role) {
+            if (array_intersect($groups, self::getGroups($role))) {
+                return $role;
+            }
+        }
+
+        return null;
+    }
+
+    /** IDs of the server groups the person has on TeamSpeak, empty when TeamSpeak does not answer */
+    public static function getServerGroupsOf(int $cldbid): array {
+        return (new PhpFileCache(__CACHE_DIR, 'rolegroups'))->refreshIfExpired("g_$cldbid", static function () use ($cldbid) {
             try {
                 if (TeamSpeakUtils::i()->checkTSConnection()) {
                     return array_map('intval', array_keys(TeamSpeakUtils::i()->getTSNodeServer()->clientGetServerGroupsByDbid((string) $cldbid)));
@@ -92,15 +105,7 @@ class Roles {
             }
 
             return []; // without an answer from TeamSpeak nobody gets access through a group
-        }, self::GROUP_CACHE_SECONDS);
-
-        foreach (self::ALL as $role) {
-            if (array_intersect($groups ?? [], self::getGroups($role))) {
-                return $role;
-            }
-        }
-
-        return null;
+        }, self::GROUP_CACHE_SECONDS) ?? [];
     }
 
     private static function getIds(string $key): array {
@@ -108,7 +113,8 @@ class Roles {
         return is_array($ids) ? array_values(array_map('intval', $ids)) : [];
     }
 
-    private static function save(string $key, array $ids): void {
+    /** Stores a list of IDs in the config table */
+    public static function saveIds(string $key, array $ids): void {
         $ids = array_values(array_unique(array_filter(array_map('intval', $ids), static fn(int $id) => $id > 0)));
         $db = DatabaseUtils::i()->getDb();
         $data = ['type' => 'JSON', 'value' => json_encode($ids), 'user_editable' => 0];

@@ -1196,3 +1196,165 @@ msgstr "Also here:"
 
 msgid "GAME_ONLINE_TITLE"
 msgstr "Playing right now"
+
+msgid "NAV_VIDEO"
+msgstr "Video room"
+
+msgid "VIDEO_TITLE"
+msgstr "Video room"
+
+msgid "VIDEO_INTRO"
+msgstr "Show your webcam or share your screen with up to 7 others. Talking stays in TeamSpeak, nothing is recorded."
+
+msgid "VIDEO_NOT_CONFIGURED"
+msgstr "The media server is not set up."
+
+msgid "VIDEO_JOIN"
+msgstr "Just watch"
+
+msgid "VIDEO_LEAVE"
+msgstr "Leave"
+
+msgid "VIDEO_SOUND"
+msgstr "Turn on sound"
+
+msgid "VIDEO_SOUND_HINT"
+msgstr "To share a game or video with sound, pick a tab in Chrome or Edge. Firefox sends no sound."
+
+msgid "VIDEO_CAMERA_ON"
+msgstr "Camera on"
+
+msgid "VIDEO_CAMERA_OFF"
+msgstr "Camera off"
+
+msgid "VIDEO_SCREEN_ON"
+msgstr "Share screen"
+
+msgid "VIDEO_SCREEN_OFF"
+msgstr "Stop sharing"
+
+msgid "VIDEO_CONNECTING"
+msgstr "Connecting …"
+
+msgid "VIDEO_CONNECTED"
+msgstr "Connected"
+
+msgid "VIDEO_RECONNECTING"
+msgstr "Connection lost, trying again …"
+
+msgid "VIDEO_DISCONNECTED"
+msgstr "Not connected"
+
+msgid "VIDEO_REPLACED"
+msgstr "You joined the room in another window."
+
+msgid "VIDEO_FAILED"
+msgstr "Could not connect. Either the room is full (up to 8 people) or the media server cannot be reached."
+
+msgid "VIDEO_DENIED"
+msgstr "No access. Reload the page and log in again."
+
+msgid "VIDEO_NO_CAMERA"
+msgstr "Could not open the camera. Check that the browser may use it and that no other program is using it."
+
+msgid "VIDEO_SHARE_FAILED"
+msgstr "Could not share the screen."
+
+msgid "VIDEO_TOO_MANY_SCREENS"
+msgstr "2 screens are already being shared."
+
+msgid "VIDEO_SCREEN_OF"
+msgstr "Screen of {0}"
+
+msgid "VIDEO_YOU"
+msgstr "you"
+
+msgid "VIDEO_LOBBY"
+msgstr "Who is watching today?"
+
+msgid "VIDEO_JOIN_CAMERA"
+msgstr "Join with camera"
+
+msgid "VIDEO_PIN"
+msgstr "Show large"
+
+msgid "VIDEO_UNPIN"
+msgstr "Show small again"
+
+msgid "VIDEO_FULLSCREEN"
+msgstr "Full screen"
+
+msgid "VIDEO_COUNT"
+msgstr "{0} of {1} in the room"
+
+msgid "VIDEO_OFF"
+msgstr "The video room is switched off"
+
+msgid "VIDEO_LOGIN_TEXT"
+msgstr "Log in with your TeamSpeak identity to join. You have to be on our TeamSpeak server for that."
+
+msgid "VIDEO_MEMBERS_ONLY"
+msgstr "The video room is for members"
+
+msgid "VIDEO_MEMBERS_ONLY_TEXT"
+msgstr "You do not have the right server group on TeamSpeak. Ask an admin. Once you have it, it takes up to a minute until you can join here."
+
+msgid "WEBCLIENT_TITLE"
+msgstr "Web client"
+
+msgid "WEBCLIENT_TRY"
+msgstr "Try the web client"
+
+msgid "WEBCLIENT_NO_DATA"
+msgstr "The channels cannot be loaded right now. The page keeps trying."
+
+msgid "WEBCLIENT_ADMINS_ONLY"
+msgstr "The web client is still being tested"
+
+msgid "WEBCLIENT_ADMINS_ONLY_TEXT"
+msgstr "Only admins can open it at the moment."
+
+msgid "WEBCLIENT_OFFLINE"
+msgstr "You are not on TeamSpeak right now"
+
+msgid "WEBCLIENT_OFFLINE_TEXT"
+msgstr "Enter a channel in TeamSpeak and its video room opens here."
+
+msgid "WEBCLIENT_OPEN_TEAMSPEAK"
+msgstr "Open TeamSpeak"
+
+msgid "WEBCLIENT_LOBBY"
+msgstr "Video in “{0}”"
+
+msgid "WEBCLIENT_NOBODY"
+msgstr "Nobody is in the video room of this channel yet."
+
+msgid "WEBCLIENT_ONE"
+msgstr "1 person is in the video room."
+
+msgid "WEBCLIENT_SEVERAL"
+msgstr "{0} people are in the video room."
+
+msgid "WEBCLIENT_HINT"
+msgstr "Talking stays in TeamSpeak. When you change the channel there, the video room follows, and your camera and screen are switched off."
+
+msgid "WEBCLIENT_CAMERA"
+msgstr "Camera on"
+
+msgid "WEBCLIENT_SCREEN"
+msgstr "Sharing the screen"
+
+msgid "WEBCLIENT_MOVED"
+msgstr "You are now in the video room of “{0}”."
+
+msgid "WEBCLIENT_MOVED_OFF"
+msgstr "You are now in the video room of “{0}”. You are not showing anything any more."
+
+msgid "WEBCLIENT_LEFT"
+msgstr "You are not on TeamSpeak any more, so the video was ended."
+
+msgid "VIDEO_NOT_ON_TEAMSPEAK"
+msgstr "You are not on TeamSpeak right now. Enter a channel there first."
+
+msgid "WEBCLIENT_CHANNELS"
+msgstr "Channels"

@@ -9,6 +9,7 @@ use Wruczek\TSWebsite\CacheManager;
 use Wruczek\TSWebsite\Config;
 use Wruczek\TSWebsite\Roles;
 use Wruczek\TSWebsite\Utils\CsrfUtils;
+use Wruczek\TSWebsite\VideoRoom;
 
 $roleNames = [Roles::ADMIN => __a('ADMIN_ROLE_ADMIN'), Roles::EDITOR => __a('ADMIN_ROLE_EDITOR')];
 
@@ -44,6 +45,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             foreach ($before as $each => $sgids) Roles::setGroups($each, $sgids);
             $redirect('ADMIN_ROLES_ERR_SELF', 'danger');
         }
+        $redirect('ADMIN_ROLES_SAVED');
+    }
+
+    if ($action === 'video') {
+        VideoRoom::setGroups((array) ($_POST['video'] ?? []));
         $redirect('ADMIN_ROLES_SAVED');
     }
 
@@ -166,5 +172,23 @@ $csrf = '<input type="hidden" name="csrf-token" value="' . htmlspecialchars(Csrf
         <?php endif; ?>
     </div>
 </form>
+
+<?php if ($serverGroups && VideoRoom::isConfigured()): $selected = VideoRoom::getGroups(); ?>
+<form method="post" class="card mb-4" id="video">
+    <div class="card-header"><?= htmlspecialchars(__a('ADMIN_ROLES_VIDEO')) ?></div>
+    <div class="card-body">
+        <?= $csrf ?>
+        <input type="hidden" name="action" value="video">
+        <p><?= htmlspecialchars(__a('ADMIN_ROLES_VIDEO_TEXT')) ?></p>
+        <?php foreach ($serverGroups as $sgid => $name): ?>
+        <div class="custom-control custom-checkbox">
+            <input type="checkbox" class="custom-control-input" id="group-video-<?= $sgid ?>" name="video[]" value="<?= $sgid ?>"<?= in_array($sgid, $selected, true) ? ' checked' : '' ?>>
+            <label class="custom-control-label" for="group-video-<?= $sgid ?>"><?= htmlspecialchars($name) ?></label>
+        </div>
+        <?php endforeach; ?>
+        <button type="submit" class="btn btn-primary mt-3"><i class="fas fa-save"></i> <?= htmlspecialchars(__a('ADMIN_BTN_SAVE')) ?></button>
+    </div>
+</form>
+<?php endif; ?>
 
 <?php adminFooter(); ?>

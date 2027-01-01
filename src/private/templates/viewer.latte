@@ -40,39 +40,10 @@
     </div>
 </div>
 
-<div class="modal fade" id="channel-info-modal" tabindex="-1" role="dialog" aria-labelledby="channel-info-title" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="channel-info-title"></h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="{_"ARIA_CLOSE"}">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body"></div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-connect>{_"VIEWER_CHANNEL_CONNECT"}</button>
-            </div>
-        </div>
-    </div>
-</div>
+{include "utils/viewer-modal.latte"}
 {/block}
 
 {block footerbottom}
-    <script>
-        var TS3_DISPLAY_IP = {$config["query_displayip"]}
-        var VIEWER_LANG = {
-            connection_alert: {_"VIEWER_CONNECTION_CONFIRMATION"},
-            client_info: {_"VIEWER_CLIENT_TITLE"},
-            last_active: {_"VIEWER_CLIENT_LASTACTIVE"},
-            online_time: {_"VIEWER_CLIENT_ONLINE"},
-            first_joined: {_"VIEWER_CLIENT_JOINED"},
-            viewer_error: {_"VIEWER_ERROR"},
-            status_online: {_"VIEWER_CLIENT_STATE_ONLINE"},
-            away: {_"VIEWER_CLIENT_AWAY"},
-            mic_muted: {_"VIEWER_CLIENT_MIC_MUTED"},
-            sound_muted: {_"VIEWER_CLIENT_OUTPUT_MUTED"}
-        }
-    </script>
+    {include "utils/viewer-script.latte"}
     {$tplutils::includeScript("js/viewer.js", true)}
 {/block}

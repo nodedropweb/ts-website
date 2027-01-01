@@ -100,6 +100,26 @@ class CacheManager {
         }, Config::get("cache_clientlist"), $meta); // Lower cache time because of login system
     }
 
+    /**
+     * Client list which is at most $maxAge seconds old, for pages which follow people from channel to channel.
+     * The rest of this request uses it as well. It has its own cache file, so frequent updates do not touch the others.
+     */
+    public function getFreshClientList(int $maxAge) {
+        $cache = new PhpFileCache(__CACHE_DIR, "freshclients");
+        $clients = $maxAge > 0 ? $cache->retrieve("clientlist") : null;
+
+        if ($clients === null && TeamSpeakUtils::i()->checkTSConnection()) {
+            try {
+                $clients = $this->tsNodeObjectToArray(TeamSpeakUtils::i()->getTSNodeServer()->clientList());
+                $cache->store("clientlist", $clients, max($maxAge, 3));
+            } catch (TeamSpeak3_Exception $e) {
+                TeamSpeakUtils::i()->addExceptionToExceptionsList($e);
+            }
+        }
+
+        return $this->clientList = $clients;
+    }
+
     public function clearClientList(): void {
         $this->cache->eraseKey("clientlist");
     }

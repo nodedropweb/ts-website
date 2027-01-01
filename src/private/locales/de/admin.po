@@ -1776,3 +1776,9 @@ msgstr "Jede Zeile wird eine Antwort. Nach dem Start lassen sich Antworten nicht
 
 msgid "ADMIN_HELP_P_CLOSES"
 msgstr "Ab diesem Zeitpunkt kann niemand mehr abstimmen. Das Ergebnis bleibt sichtbar."
+
+msgid "ADMIN_ROLES_VIDEO"
+msgstr "Zugang zum Videoraum"
+
+msgid "ADMIN_ROLES_VIDEO_TEXT"
+msgstr "Wer eine dieser Servergruppen hat, darf dem Videoraum beitreten. Admins der Website dürfen es immer."

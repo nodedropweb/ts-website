@@ -164,6 +164,12 @@
                 <li class="nav-item{if $navActiveIndex === 8} active{/if}">
                     <a class="nav-link" href="statistik"><i class="fas fa-chart-bar"></i>{_"NAV_STATS"}</a>
                 </li>
+                {* only for those who may join *}
+                {if \Wruczek\TSWebsite\VideoRoom::isConfigured() && \Wruczek\TSWebsite\VideoRoom::mayJoin($auth::getCldbid())}
+                    <li class="nav-item{if $navActiveIndex === 10} active{/if}">
+                        <a class="nav-link" href="videoraum"><i class="fas fa-video"></i>{_"NAV_VIDEO"}</a>
+                    </li>
+                {/if}
                 {* only there once somebody asked something, the bar is full enough *}
                 {if \Wruczek\TSWebsite\Polls::i()->exists()}
                     <li class="nav-item{if $navActiveIndex === 9} active{/if}">

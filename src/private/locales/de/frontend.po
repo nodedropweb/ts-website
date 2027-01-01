@@ -1064,3 +1064,165 @@ msgstr "Sonst noch da:"
 
 msgid "GAME_ONLINE_TITLE"
 msgstr "Gerade dabei"
+
+msgid "NAV_VIDEO"
+msgstr "Videoraum"
+
+msgid "VIDEO_TITLE"
+msgstr "Videoraum"
+
+msgid "VIDEO_INTRO"
+msgstr "Zeig deine Webcam oder teile deinen Bildschirm mit bis zu 7 anderen. Gesprochen wird weiter in TeamSpeak, aufgezeichnet wird nichts."
+
+msgid "VIDEO_NOT_CONFIGURED"
+msgstr "Der Medienserver ist nicht eingerichtet."
+
+msgid "VIDEO_JOIN"
+msgstr "Nur zuschauen"
+
+msgid "VIDEO_LEAVE"
+msgstr "Verlassen"
+
+msgid "VIDEO_SOUND"
+msgstr "Ton einschalten"
+
+msgid "VIDEO_SOUND_HINT"
+msgstr "Spiel oder Video mit Ton teilen: in Chrome oder Edge einen Tab auswählen. Firefox überträgt keinen Ton."
+
+msgid "VIDEO_CAMERA_ON"
+msgstr "Kamera an"
+
+msgid "VIDEO_CAMERA_OFF"
+msgstr "Kamera aus"
+
+msgid "VIDEO_SCREEN_ON"
+msgstr "Bildschirm teilen"
+
+msgid "VIDEO_SCREEN_OFF"
+msgstr "Teilen beenden"
+
+msgid "VIDEO_CONNECTING"
+msgstr "Verbinde …"
+
+msgid "VIDEO_CONNECTED"
+msgstr "Verbunden"
+
+msgid "VIDEO_RECONNECTING"
+msgstr "Verbindung unterbrochen, versuche es erneut …"
+
+msgid "VIDEO_DISCONNECTED"
+msgstr "Nicht verbunden"
+
+msgid "VIDEO_REPLACED"
+msgstr "Du bist dem Raum in einem anderen Fenster beigetreten."
+
+msgid "VIDEO_FAILED"
+msgstr "Die Verbindung ist fehlgeschlagen. Entweder ist der Raum voll (höchstens 8 Personen) oder der Medienserver ist nicht erreichbar."
+
+msgid "VIDEO_DENIED"
+msgstr "Kein Zugriff. Lade die Seite neu und melde dich wieder an."
+
+msgid "VIDEO_NO_CAMERA"
+msgstr "Die Kamera lässt sich nicht öffnen. Prüfe, ob der Browser sie benutzen darf und ob ein anderes Programm sie verwendet."
+
+msgid "VIDEO_SHARE_FAILED"
+msgstr "Der Bildschirm lässt sich nicht teilen."
+
+msgid "VIDEO_TOO_MANY_SCREENS"
+msgstr "Es werden schon 2 Bildschirme geteilt."
+
+msgid "VIDEO_SCREEN_OF"
+msgstr "Bildschirm von {0}"
+
+msgid "VIDEO_YOU"
+msgstr "du"
+
+msgid "VIDEO_LOBBY"
+msgstr "Wer schaut heute zu?"
+
+msgid "VIDEO_JOIN_CAMERA"
+msgstr "Mit Kamera beitreten"
+
+msgid "VIDEO_PIN"
+msgstr "Groß anzeigen"
+
+msgid "VIDEO_UNPIN"
+msgstr "Wieder klein anzeigen"
+
+msgid "VIDEO_FULLSCREEN"
+msgstr "Vollbild"
+
+msgid "VIDEO_COUNT"
+msgstr "{0} von {1} im Raum"
+
+msgid "VIDEO_OFF"
+msgstr "Der Videoraum ist gerade aus"
+
+msgid "VIDEO_LOGIN_TEXT"
+msgstr "Melde dich mit deinem TeamSpeak-Konto an, um beizutreten. Du musst dafür gerade auf unserem TeamSpeak sein."
+
+msgid "VIDEO_MEMBERS_ONLY"
+msgstr "Der Videoraum ist für Member"
+
+msgid "VIDEO_MEMBERS_ONLY_TEXT"
+msgstr "Dir fehlt auf dem TeamSpeak die passende Servergruppe. Sprich einen Admin an. Nach der Freischaltung dauert es bis zu einer Minute, bis du hier beitreten kannst."
+
+msgid "WEBCLIENT_TITLE"
+msgstr "Webclient"
+
+msgid "WEBCLIENT_TRY"
+msgstr "Webclient testen"
+
+msgid "WEBCLIENT_NO_DATA"
+msgstr "Die Kanäle lassen sich gerade nicht laden. Die Seite versucht es von selbst weiter."
+
+msgid "WEBCLIENT_ADMINS_ONLY"
+msgstr "Der Webclient ist noch im Test"
+
+msgid "WEBCLIENT_ADMINS_ONLY_TEXT"
+msgstr "Im Moment können ihn nur Admins öffnen."
+
+msgid "WEBCLIENT_OFFLINE"
+msgstr "Du bist gerade nicht auf dem TeamSpeak"
+
+msgid "WEBCLIENT_OFFLINE_TEXT"
+msgstr "Geh in TeamSpeak in einen Kanal, dann öffnet sich hier der passende Videoraum."
+
+msgid "WEBCLIENT_OPEN_TEAMSPEAK"
+msgstr "TeamSpeak öffnen"
+
+msgid "WEBCLIENT_LOBBY"
+msgstr "Video in „{0}“"
+
+msgid "WEBCLIENT_NOBODY"
+msgstr "In diesem Kanal ist noch niemand im Videoraum."
+
+msgid "WEBCLIENT_ONE"
+msgstr "1 Person ist im Videoraum."
+
+msgid "WEBCLIENT_SEVERAL"
+msgstr "{0} Personen sind im Videoraum."
+
+msgid "WEBCLIENT_HINT"
+msgstr "Gesprochen wird weiter in TeamSpeak. Wechselst du dort den Kanal, kommt der Videoraum mit, Kamera und Bildschirm gehen dabei aus."
+
+msgid "WEBCLIENT_CAMERA"
+msgstr "Kamera an"
+
+msgid "WEBCLIENT_SCREEN"
+msgstr "Teilt den Bildschirm"
+
+msgid "WEBCLIENT_MOVED"
+msgstr "Du bist jetzt im Videoraum von „{0}“."
+
+msgid "WEBCLIENT_MOVED_OFF"
+msgstr "Du bist jetzt im Videoraum von „{0}“. Was du gezeigt hast, ist aus."
+
+msgid "WEBCLIENT_LEFT"
+msgstr "Du bist nicht mehr auf dem TeamSpeak, deshalb wurde das Video beendet."
+
+msgid "VIDEO_NOT_ON_TEAMSPEAK"
+msgstr "Du bist gerade nicht auf dem TeamSpeak. Geh dort zuerst in einen Kanal."
+
+msgid "WEBCLIENT_CHANNELS"
+msgstr "Kanäle"

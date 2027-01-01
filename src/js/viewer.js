@@ -1,6 +1,12 @@
-var intervalId = setInterval(function() {
-    refreshViewer()
-}, 10 * 1000)
+// the web client brings the channels together with the state of its video rooms
+if (!window.VIEWER_MANUAL_REFRESH) setInterval(refreshViewer, 10 * 1000)
+
+function showViewer(html) {
+    // the rows are replaced, an open popover would stay forever
+    $(".client-popover").remove()
+    $(".viewer-container").html(html)
+    updateHooks()
+}
 
 function refreshViewer() {
     var showError = function () {
@@ -16,10 +22,7 @@ function refreshViewer() {
     $.ajax({
         url: "api/getviewerhtml.php",
         success: function (result) {
-            // the rows are replaced, an open popover would stay forever
-            $(".client-popover").remove()
-            $(".viewer-container").html(result)
-            updateHooks()
+            showViewer(result)
             showData()
         },
         error: function(result) {

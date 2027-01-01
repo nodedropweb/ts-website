@@ -1,0 +1,87 @@
+{extends "body.latte"}
+{var $title = __get("WEBCLIENT_TITLE")}
+{var $navActiveIndex = 10}
+{var $hideSidebar = true}
+
+{block content}
+    {$tplutils::includeStylesheet("css/video.css", true)}
+    {$tplutils::includeStylesheet("css/webclient.css", true)}
+
+    <div class="webclient">
+        {if $mayUse}
+            <section class="wc-channels" aria-labelledby="wc-channels-title">
+                <div class="video-head">
+                    <h2 id="wc-channels-title">{_"WEBCLIENT_CHANNELS"}</h2>
+                    <button type="button" class="wc-tool" data-emptychannels="hide" title="{_"VIEWER_HIDE_EMPTY"}" aria-label="{_"VIEWER_HIDE_EMPTY"}"><i class="far fa-eye" aria-hidden="true"></i></button>
+                    <button type="button" class="wc-tool" data-emptychannels="show" style="display: none" title="{_"VIEWER_SHOW_EMPTY"}" aria-label="{_"VIEWER_SHOW_EMPTY"}"><i class="far fa-eye-slash" aria-hidden="true"></i></button>
+                </div>
+                <div class="wc-list">
+                    <p class="viewer-error" role="alert" n:attr="style => $html === null ? null : 'display: none'">{_"WEBCLIENT_NO_DATA"}</p>
+                    <div class="viewer-container">{$html|noescape}</div>
+                </div>
+            </section>
+        {/if}
+
+        <section class="video-room" id="video-room" data-state="idle" aria-labelledby="wc-title">
+            <div class="video-head">
+                <h1 id="wc-title">{_"WEBCLIENT_TITLE"}</h1>
+                <span class="video-status" id="video-status" role="status">{_"VIDEO_DISCONNECTED"}</span>
+                <span class="video-count" id="video-count" hidden></span>
+            </div>
+
+            <div class="video-stage" id="video-stage">
+                <div class="video-error" id="video-error" role="alert" hidden></div>
+                <div class="video-error wc-notice" id="wc-notice" role="status" hidden></div>
+                <div class="video-lobby" id="video-lobby">
+                    {if !$configured}
+                        <h2>{_"VIDEO_OFF"}</h2>
+                        <p>{_"VIDEO_NOT_CONFIGURED"}</p>
+                    {elseif !$loggedIn}
+                        <h2>{_"WEBCLIENT_TITLE"}</h2>
+                        <p>{_"VIDEO_LOGIN_TEXT"}</p>
+                        <div class="video-choices">
+                            <button type="button" class="btn video-main" data-openLoginModal><i class="fas fa-sign-in-alt" aria-hidden="true"></i> {_"NAV_ACCOUNT_LOGIN"}</button>
+                        </div>
+                    {elseif !$mayUse}
+                        <h2>{_"WEBCLIENT_ADMINS_ONLY"}</h2>
+                        <p>{_"WEBCLIENT_ADMINS_ONLY_TEXT"}</p>
+                    {else}
+                        <div id="wc-offline" hidden>
+                            <h2>{_"WEBCLIENT_OFFLINE"}</h2>
+                            <p>{_"WEBCLIENT_OFFLINE_TEXT"}</p>
+                            <div class="video-choices">
+                                <a class="btn video-main" href="ts3server://{$config["query_displayip"]}"><i class="fas fa-headset" aria-hidden="true"></i> {_"WEBCLIENT_OPEN_TEAMSPEAK"}</a>
+                            </div>
+                        </div>
+                        <div id="wc-ready" hidden>
+                            <h2 id="wc-lobby-title"></h2>
+                            <p id="wc-lobby-text"></p>
+                            <div class="video-choices">
+                                <button type="button" class="btn video-main" id="video-join-camera"><i class="fas fa-video" aria-hidden="true"></i> {_"VIDEO_JOIN_CAMERA"}</button>
+                                <button type="button" class="btn video-second" id="video-join"><i class="fas fa-eye" aria-hidden="true"></i> {_"VIDEO_JOIN"}</button>
+                            </div>
+                            <p class="video-note">{_"WEBCLIENT_HINT"}</p>
+                        </div>
+                    {/if}
+                </div>
+            </div>
+
+            {include "utils/video-bar.latte"}
+        </section>
+    </div>
+
+    {if $mayUse}{include "utils/viewer-modal.latte"}{/if}
+{/block}
+
+{block footerbottom}
+    {if $configured && $mayUse}
+        <script type="application/json" id="video-config">{$videoConfig}</script>
+        <script type="application/json" id="webclient-config">{$webclientConfig}</script>
+        <script>window.VIEWER_MANUAL_REFRESH = true</script>
+        {include "utils/viewer-script.latte"}
+        {$tplutils::includeScript("js/viewer.js", true)}
+        {$tplutils::includeScript("lib/livekit-client/2.26.3/livekit-client.umd.js", true)}
+        {$tplutils::includeScript("js/video.js", true)}
+        {$tplutils::includeScript("js/webclient.js", true)}
+    {/if}
+{/block}

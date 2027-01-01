@@ -1,0 +1,59 @@
+/* Web client: channel list beside the video room, which brings its own look from video.css */
+.webclient { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.webclient:has(.wc-channels) { grid-template-columns: minmax(270px, 360px) minmax(0, 1fr); }
+
+.wc-channels {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 112px);
+    height: calc(100dvh - 112px);
+    min-height: 430px;
+    overflow: hidden;
+    border: 1px solid rgba(168, 150, 255, .14);
+    border-radius: 14px;
+    background: #110f22;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, .35);
+    color: #dcd9ec;
+}
+.wc-channels h2 { margin: 0 auto 0 0; color: #fff; font-size: 1.1rem; }
+.webclient .video-head { min-height: 3.6rem; }
+.webclient .video-head h1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.webclient .video-status { white-space: nowrap; }
+
+.wc-tool { width: 2.25rem; height: 2.25rem; margin: -.3rem 0; border: 0; border-radius: 8px; background: transparent; color: #c9c6dc; }
+.wc-tool i { margin: 0; }
+.wc-tool:hover { background: #2d2856; color: #fff; }
+
+.wc-list { flex: 1; min-height: 0; padding: .9rem 1rem; overflow: auto; overscroll-behavior: contain; }
+.wc-list .viewer-container > .channel-container:not(.is-server) { margin-left: 0; }
+.wc-list .channel-container .channel-container { margin-left: .5em; }
+.wc-list .channel-container > .client-container { margin-left: 1.5em; }
+
+/* The channel the person is in */
+.wc-list .channel.wc-mine { box-shadow: 0 0 0 2px #7c5cff; border-radius: 6px; }
+.wc-list .channel.wc-mine + .client-container { margin-top: 5px; }
+.wc-list .channel-container:not(.has-strip) > .channel.wc-mine { padding: 2px 8px; background: rgba(124, 92, 255, .22); }
+
+.wc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    height: 1.35rem;
+    padding: 0 .45rem;
+    border-radius: 999px;
+    background: #1f8f63;
+    color: #fff;
+    font-size: .75rem;
+    text-shadow: none;
+}
+.wc-list .wc-badge i { margin: 0; }
+
+.video-error.wc-notice { border-color: #7c5cff; background: #241d4d; color: #fff; }
+.wc-tool:focus-visible { outline: 3px solid #b6a5ff; outline-offset: 2px; }
+
+/* Narrow screens: video first, channels below */
+@media (max-width: 991.98px) {
+    .webclient, .webclient:has(.wc-channels) { grid-template-columns: minmax(0, 1fr); }
+    .webclient .video-room { order: -1; height: 72vh; height: 72dvh; }
+    .wc-channels { height: auto; min-height: 0; }
+}
