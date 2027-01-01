@@ -1158,9 +1158,6 @@ msgstr "Der Videoraum ist für Member"
 msgid "VIDEO_MEMBERS_ONLY_TEXT"
 msgstr "Dir fehlt auf dem TeamSpeak die passende Servergruppe. Sprich einen Admin an. Nach der Freischaltung dauert es bis zu einer Minute, bis du hier beitreten kannst."
 
-msgid "WEBCLIENT_TITLE"
-msgstr "Webclient"
-
 msgid "WEBCLIENT_NO_DATA"
 msgstr "Die Kanäle lassen sich gerade nicht laden. Die Seite versucht es von selbst weiter."
 
@@ -1168,7 +1165,7 @@ msgid "WEBCLIENT_OFFLINE"
 msgstr "Du bist gerade nicht auf dem TeamSpeak"
 
 msgid "WEBCLIENT_OFFLINE_TEXT"
-msgstr "Der Webclient verbindet dich nicht selbst, er zeigt das Video zu deinem Kanal. Öffne dafür das TeamSpeak-Programm und verbinde dich mit unserem Server. Diese Seite erkennt dich dann nach ein paar Sekunden."
+msgstr "Die Website verbindet dich nicht selbst. Öffne das TeamSpeak-Programm und verbinde dich mit unserem Server, nach ein paar Sekunden kannst du hier das Video zu deinem Kanal öffnen."
 
 msgid "WEBCLIENT_OPEN_TEAMSPEAK"
 msgstr "TeamSpeak öffnen"
@@ -1186,7 +1183,7 @@ msgid "WEBCLIENT_SEVERAL"
 msgstr "{0} Personen sind im Videoraum."
 
 msgid "WEBCLIENT_HINT"
-msgstr "Klicke links auf einen Kanal, um in TeamSpeak dorthin zu wechseln. Der Videoraum kommt mit, Kamera und Bildschirm gehen dabei aus. Gesprochen wird weiter in TeamSpeak."
+msgstr "Klicke unten auf einen Kanal, um in TeamSpeak dorthin zu wechseln. Der Videoraum kommt mit, Kamera und Bildschirm gehen dabei aus. Gesprochen wird weiter in TeamSpeak."
 
 msgid "WEBCLIENT_CAMERA"
 msgstr "Kamera an"
@@ -1206,9 +1203,6 @@ msgstr "Du bist nicht mehr auf dem TeamSpeak, deshalb wurde das Video beendet."
 msgid "VIDEO_NOT_ON_TEAMSPEAK"
 msgstr "Du bist gerade nicht auf dem TeamSpeak. Geh dort zuerst in einen Kanal."
 
-msgid "WEBCLIENT_CHANNELS"
-msgstr "Kanäle"
-
 msgid "WEBCLIENT_MOVE_PASSWORD"
 msgstr "Dieser Kanal hat ein Passwort. TeamSpeak öffnet sich und fragt danach."
 
@@ -1220,9 +1214,6 @@ msgstr "Für diesen Kanal fehlen dir auf dem TeamSpeak die Rechte."
 
 msgid "WEBCLIENT_MOVE_FAILED"
 msgstr "Der Kanalwechsel hat nicht geklappt. Versuche es noch einmal oder wechsle in TeamSpeak."
-
-msgid "WEBCLIENT_MEMBERS_ONLY"
-msgstr "Der Webclient ist für Member"
 
 msgid "WEBCLIENT_MOVE_TOO_FAST"
 msgstr "Das waren viele Wechsel. Warte kurz und versuche es dann noch einmal."
@@ -1264,4 +1255,4 @@ msgid "WEBCLIENT_GUEST_TEXT"
 msgstr "Sieh Webcam und Bildschirm der Leute aus deinem Kanal und wechsle den Kanal direkt hier. Gesprochen wird weiter in TeamSpeak. Mitmachen können alle mit der Servergruppe Member."
 
 msgid "VIEWER_VIDEO_LINK"
-msgstr "Zum Webclient"
+msgstr "So machst du mit"

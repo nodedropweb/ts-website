@@ -324,7 +324,7 @@ table.dataTable > tbody > tr.child td.child {
     white-space: nowrap;
 }
 
-/* Video room of a channel: in the viewer a link, in the web client also behind a name */
+/* Video room of a channel: for visitors a link, for people who may join also behind a name */
 .wc-badge {
     display: inline-flex;
     align-items: center;

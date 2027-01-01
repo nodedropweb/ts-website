@@ -1,4 +1,4 @@
-/* Channel list and video on one page: marks the channels with video and follows the person from channel to channel.
+/* Viewer of people who may use the video: marks the channels with video and follows the person from channel to channel.
    The list itself comes from js/viewer.js, the video room from js/video.js. */
 (function () {
     "use strict";
@@ -83,7 +83,6 @@
         byId("ready").hidden = !channel;
         if (!channel) return;
         const count = Object.keys(video[channel.id] || {}).length;
-        byId("lobby-title").textContent = text.LOBBY.replace("{0}", channel.name);
         byId("lobby-text").textContent = count ? inRoomText(count) : text.NOBODY;
     }
 
@@ -112,7 +111,7 @@
         myChannel = state.channel;
         markChannels(state.channel, state.video);
         updateLobby(state.channel, state.video);
-        document.getElementById("wc-title").textContent = state.channel ? state.channel.name : defaultTitle;
+        byId("title").textContent = state.channel ? text.LOBBY.replace("{0}", state.channel.name) : defaultTitle;
         await follow(state.channel);
     }
 
@@ -136,7 +135,7 @@
         }
         const failed = timesFailed > 1;
         container.hidden = failed;
-        document.querySelector(".wc-list .viewer-error").style.display = failed ? "" : "none";
+        document.querySelector(".wc-channels .viewer-error").style.display = failed ? "" : "none";
     }
 
     async function move(cid) {
@@ -152,6 +151,7 @@
             const answer = await response.json();
             moves++;
             if (response.ok) {
+                byId("notice").hidden = true; // from a try before
                 await apply(answer);
             } else if (answer.code === "PASSWORD") {
                 showNotice(text.MOVE_PASSWORD);

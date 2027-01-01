@@ -1,13 +1,10 @@
 /* The room fills the window below the menu, the footer comes after it */
-body:has(.video-room) #page > .container { max-width: 1800px; }
-body:has(.video-room) #page > .container > .row > div { margin-bottom: 1rem; }
+body:has(.video-room.is-large) #page > .container { max-width: 1800px; }
+body:has(.video-room.is-large) #page > .container > .row > div { margin-bottom: 1rem; }
 
 .video-room {
     display: flex;
     flex-direction: column;
-    height: calc(100vh - 112px);
-    height: calc(100dvh - 112px);
-    min-height: 430px;
     overflow: hidden;
     border: 1px solid rgba(168, 150, 255, .14);
     border-radius: 14px;
@@ -15,9 +12,11 @@ body:has(.video-room) #page > .container > .row > div { margin-bottom: 1rem; }
     box-shadow: 0 18px 44px rgba(0, 0, 0, .35);
 }
 
+.video-room.is-large { height: calc(100vh - 112px); height: calc(100dvh - 112px); min-height: 430px; }
+
 /* Heading with the state of the connection */
 .video-head { display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem; border-bottom: 1px solid rgba(168, 150, 255, .14); }
-.video-head h1 { margin: 0; color: #fff; font-size: 1.35rem; }
+.video-head h1, .video-head h2 { margin: 0; color: #fff; font-size: 1.35rem; }
 .video-status { display: flex; align-items: center; gap: .45rem; color: #a9a4c4; font-size: .9rem; }
 .video-status::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: #6d6889; }
 .video-room[data-state="connected"] .video-status::before { background: #37d399; }
@@ -134,9 +133,9 @@ body:has(.video-room) #page > .container > .row > div { margin-bottom: 1rem; }
 .video-choices .btn:focus-visible, .video-bar button:focus-visible, .video-tools button:focus-visible { outline: 3px solid #b6a5ff; outline-offset: 2px; }
 
 @media (max-width: 575.98px) {
-    body:has(.video-room) #page > .container,
-    body:has(.video-room) #page > .container > .row > div { padding-right: .5rem; padding-left: .5rem; }
-    body:has(.video-room) #page > .container > .row { margin-right: -.5rem; margin-left: -.5rem; }
+    body:has(.video-room.is-large) #page > .container,
+    body:has(.video-room.is-large) #page > .container > .row > div { padding-right: .5rem; padding-left: .5rem; }
+    body:has(.video-room.is-large) #page > .container > .row { margin-right: -.5rem; margin-left: -.5rem; }
     .video-stage { margin: .5rem; }
     .video-tools button { width: 2.75rem; height: 2.75rem; }
     .video-bar { padding: .6rem; }

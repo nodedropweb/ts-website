@@ -312,7 +312,7 @@ EOD;
         return $this->getIcon("channel_green{$subscribed}.svg", $isHidden ? __get("VIEWER_CHANNEL_UNSUB2") : null);
     }
 
-    /** Leads to the web client, which opens the video room of the channel the person is in */
+    /** Leads to the part of the page which says who can join */
     private function getVideoBadge(TeamSpeakChannel $channel): string {
         $count = $this->videoCounts[$channel->getId()] ?? 0;
 
@@ -321,7 +321,7 @@ EOD;
         }
 
         $text = Utils::escape(($count === 1 ? __get("WEBCLIENT_ONE") : __get("WEBCLIENT_SEVERAL", [$count])) . " " . __get("VIEWER_VIDEO_LINK"));
-        return '<a class="wc-badge" href="webclient" title="' . $text . '" aria-label="' . $text . '">'
+        return '<a class="wc-badge" href="#video" title="' . $text . '" aria-label="' . $text . '">'
             . '<i class="fas fa-video" aria-hidden="true"></i><b aria-hidden="true">' . $count . '</b></a>';
     }
 

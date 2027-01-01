@@ -27,7 +27,10 @@ Options -Indexes -MultiViews
     RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) ([^? ]*/)video\.php[? ]"
     RewriteRule ^video\.php$ %1videoraum [R=301,L]
     RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) ([^? ]*/)webclient\.php[? ]"
-    RewriteRule ^webclient\.php$ %1webclient [R=301,L]
+    RewriteRule ^webclient\.php$ %1viewer [R=301,L]
+    # the web client became a part of the viewer
+    RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) ([^? ]*/)webclient/?[? ]"
+    RewriteRule ^webclient/?$ %1viewer [R=301,L]
     RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) ([^? ]*/)imprint\.php[? ]"
     RewriteRule ^imprint\.php$ %1impressum [R=301,L]
 
@@ -35,7 +38,7 @@ Options -Indexes -MultiViews
     RewriteRule ^datenschutz\.php$ %1datenschutz [R=301,L]
 
     # a trailing slash would break relative links
-    RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) ([^? ]*/(?:spiele(?:/[a-z0-9-]+)?|viewer|zuweiser|banns|regeln|faq|statistik|abstimmungen|videoraum|webclient|benachrichtigungen|teamspeak|impressum|datenschutz))/[? ]"
+    RewriteCond %{THE_REQUEST} "^(?:GET|HEAD) ([^? ]*/(?:spiele(?:/[a-z0-9-]+)?|viewer|zuweiser|banns|regeln|faq|statistik|abstimmungen|videoraum|benachrichtigungen|teamspeak|impressum|datenschutz))/[? ]"
     RewriteRule ^ %1 [R=301,L]
 
     RewriteRule ^spiele$ games.php [QSA,L]
@@ -49,7 +52,6 @@ Options -Indexes -MultiViews
     RewriteRule ^statistik$ stats.php [QSA,L]
     RewriteRule ^abstimmungen$ polls.php [QSA,L]
     RewriteRule ^videoraum$ video.php [QSA,L]
-    RewriteRule ^webclient$ webclient.php [QSA,L]
     RewriteRule ^benachrichtigungen$ push.php [QSA,L]
     RewriteRule ^impressum$ imprint.php [QSA,L]
     RewriteRule ^datenschutz$ datenschutz.php [QSA,L]

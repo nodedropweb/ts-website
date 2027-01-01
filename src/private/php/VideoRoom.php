@@ -83,7 +83,7 @@ class VideoRoom {
         ]);
     }
 
-    /** Every TeamSpeak channel has its own room, used by the web client */
+    /** Every TeamSpeak channel has its own room, used by the viewer */
     public static function channelRoom(int $cid): string {
         return "channel-$cid";
     }

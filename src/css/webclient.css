@@ -1,47 +1,55 @@
-/* Web client: channel list beside the video room, which brings its own look from video.css */
-.webclient { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-.webclient:has(.wc-channels) { grid-template-columns: minmax(270px, 360px) minmax(0, 1fr); }
-
-.wc-channels {
-    display: flex;
-    flex-direction: column;
-    height: calc(100vh - 112px);
-    height: calc(100dvh - 112px);
-    min-height: 430px;
-    overflow: hidden;
-    border: 1px solid rgba(168, 150, 255, .14);
-    border-radius: 14px;
-    background: #110f22;
-    box-shadow: 0 18px 44px rgba(0, 0, 0, .35);
-    color: #dcd9ec;
-}
-.wc-channels h2 { margin: 0 auto 0 0; color: #fff; font-size: 1.1rem; }
-.webclient .video-head { min-height: 3.6rem; }
-.webclient .video-head h1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Viewer with video: a small box above the channels, which becomes large beside them when somebody joins.
+   The look of the video room itself comes from video.css. */
+.webclient .video-room { margin-bottom: 1.5rem; scroll-margin-top: 80px; }
+.webclient .video-head h2 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .webclient .video-status { white-space: nowrap; }
 
-.wc-tool { width: 2.25rem; height: 2.25rem; margin: -.3rem 0; border: 0; border-radius: 8px; background: transparent; color: #c9c6dc; }
-.wc-tool i { margin: 0; }
-.wc-tool:hover { background: #2d2856; color: #fff; }
+/* Before joining */
+.webclient .video-room:not(.is-large) .video-stage { margin: 1rem; }
+.webclient .video-room:not(.is-large) .video-error:not(.wc-notice) { position: static; margin: 0 0 1rem; transform: none; }
+.webclient .video-room:not(.is-large) .video-lobby { display: block; height: auto; padding: 0; text-align: left; }
+.webclient .video-room:not(.is-large) .video-lobby p { max-width: none; margin-bottom: .9rem; }
+.webclient .video-room:not(.is-large) .video-note { margin: .9rem 0 0; }
+.webclient .video-room:not(.is-large) .video-choices { justify-content: flex-start; }
 
-.wc-list { flex: 1; min-height: 0; padding: .9rem 1rem; overflow: auto; overscroll-behavior: contain; }
-.wc-list .viewer-container > .channel-container:not(.is-server) { margin-left: 0; }
-.wc-list .channel-container .channel-container { margin-left: .5em; }
-.wc-list .channel-container > .client-container { margin-left: 1.5em; }
+/* For visitors who cannot join */
+#video { scroll-margin-top: 80px; }
+.wc-guest { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+.wc-guest > div { flex: 1 1 18rem; }
+.wc-guest h2 { margin-bottom: .25rem; font-size: 1.15rem; }
+.wc-guest p { margin: 0; }
+.wc-guest .btn { flex: none; }
 
 /* The channel the person is in */
-.wc-list .channel.wc-mine { box-shadow: 0 0 0 2px #7c5cff; border-radius: 6px; }
-.wc-list .channel.wc-mine + .client-container { margin-top: 5px; }
-.wc-list .channel-container:not(.has-strip) > .channel.wc-mine { padding: 2px 8px; background: rgba(124, 92, 255, .22); }
+.wc-channels .channel.wc-mine { border-radius: 6px; box-shadow: 0 0 0 2px #7c5cff; }
+.wc-channels .channel.wc-mine + .client-container { margin-top: 5px; }
+.wc-channels .channel-container:not(.has-strip) > .channel.wc-mine { padding: 2px 8px; background: rgba(124, 92, 255, .22); }
+.wc-channels .wc-moving { opacity: .6; pointer-events: none; transition: opacity .15s ease .15s; }
 
-.video-error.wc-notice { border-color: #7c5cff; background: #241d4d; color: #fff; }
-.wc-tool:focus-visible { outline: 3px solid #b6a5ff; outline-offset: 2px; }
+/* Messages about changing the channel have to be visible wherever the person clicked */
+.video-error.wc-notice { position: fixed; z-index: 1020; top: 80px; border-color: #7c5cff; background: #241d4d; color: #fff; }
 
-/* Narrow screens: video first, channels below */
-@media (max-width: 991.98px) {
-    .webclient, .webclient:has(.wc-channels) { grid-template-columns: minmax(0, 1fr); }
-    .webclient .video-room { order: -1; height: 72vh; height: 72dvh; }
-    .wc-channels { height: auto; min-height: 0; }
+/* Joined: the video gets the room of the heading and the boxes at the side, which move below */
+body:has(.webclient .is-large) .page-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+body:has(.webclient .is-large) #page > .container > .row > div { flex: 0 0 100%; max-width: 100%; }
+body:has(.webclient .is-large) #page > .container > .row > .col-lg-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; align-items: start; }
+.webclient:has(.is-large) .video-room { margin-bottom: 1rem; }
+.webclient:has(.is-large) #server-viewer-tip { display: none !important; }
+
+@media (min-width: 992px) {
+    .webclient:has(.is-large) { display: grid; grid-template-columns: minmax(270px, 360px) minmax(0, 1fr); gap: 1rem; }
+    .webclient:has(.is-large) .video-room { grid-column: 2; grid-row: 1; margin: 0; }
+    .webclient:has(.is-large) .wc-channels { grid-column: 1; grid-row: 1; height: calc(100vh - 112px); height: calc(100dvh - 112px); min-height: 430px; margin: 0; }
+    .webclient:has(.is-large) .wc-channels > .card-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+    .webclient:has(.is-large) .viewer-container > .channel-container:not(.is-server) { margin-left: 0; }
+    .webclient:has(.is-large) .channel-container .channel-container { margin-left: .5em; }
+    .webclient:has(.is-large) .channel-container > .client-container { margin-left: 1.5em; }
+    .webclient .is-large .wc-notice { position: absolute; z-index: 5; top: .5rem; }
 }
-
-.wc-list .wc-moving { opacity: .6; pointer-events: none; transition: opacity .15s ease .15s; }
+@media (max-width: 991.98px) {
+    .webclient .video-room.is-large { height: 72vh; height: 72dvh; }
+}
+@media (max-width: 575.98px) {
+    .webclient .is-large[data-state="connected"] .video-status { font-size: 0; } /* only the green dot, the name of the channel needs the room */
+    .webclient .video-count { white-space: nowrap; }
+}

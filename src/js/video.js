@@ -19,7 +19,7 @@
     const GAP = 10;
 
     let room = null;
-    let channel = null; // ID of the TeamSpeak channel the room belongs to, only in the web client
+    let channel = null; // ID of the TeamSpeak channel the room belongs to, only in the viewer
     let pinned = null; // key of the tile somebody clicked to see it large
     const tiles = new Map();
 
@@ -198,9 +198,15 @@
     }
 
     function setJoined(joined) {
+        const wasLarge = byId("room").classList.contains("is-large");
         byId("lobby").hidden = joined;
         byId("count").hidden = !joined;
         byId("controls").hidden = !joined;
+
+        // in the viewer the room is small until somebody joins
+        if (roomKind && byId("room").classList.toggle("is-large", joined) !== wasLarge && joined) {
+            byId("room").scrollIntoView();
+        }
     }
 
     async function getAccess() {

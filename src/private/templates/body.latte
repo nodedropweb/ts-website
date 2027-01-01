@@ -166,11 +166,6 @@
                 </li>
                 {* everybody may see that it exists, the pages themselves say who can join *}
                 {var $hasVideo = \Wruczek\TSWebsite\VideoRoom::isConfigured()}
-                {if $hasVideo}
-                    <li class="nav-item{if $navActiveIndex === 11} active{/if}">
-                        <a class="nav-link" href="webclient"><i class="fas fa-headset"></i>{_"WEBCLIENT_TITLE"}</a>
-                    </li>
-                {/if}
                 {* only there once somebody asked something, the bar is full enough *}
                 {if \Wruczek\TSWebsite\Polls::i()->exists()}
                     <li class="nav-item{if $navActiveIndex === 9} active{/if}">

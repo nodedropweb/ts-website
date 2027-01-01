@@ -6,7 +6,7 @@ use PlanetTeamSpeak\TeamSpeak3Framework\Exception\TeamSpeak3Exception;
 use Wruczek\TSWebsite\Utils\TeamSpeakUtils;
 
 /**
- * Channel list and video on one page. Every channel has its own video room, and the page
+ * Channel list and video in the viewer. Every channel has its own video room, and the page
  * follows the person: the room is always the one of the channel they are in on TeamSpeak.
  */
 class WebClient {
@@ -147,8 +147,8 @@ class WebClient {
     }
 
     /**
-     * How many people are in the video rooms, for the viewer, which everybody can see. Who they are and what they
-     * show stays in the web client. Every visitor asks for this, so the media server is asked every few seconds only.
+     * How many people are in the video rooms, for visitors. Who they are and what they show
+     * only people who may use the video see. Every visitor asks for this, so the media server is asked every few seconds only.
      *
      * @return array [channel ID => number of people]
      */

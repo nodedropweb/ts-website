@@ -1,4 +1,4 @@
-// the web client brings the channels together with the state of its video rooms
+// for people who may use the video js/webclient.js brings the channels together with the state of its video rooms
 if (!window.VIEWER_MANUAL_REFRESH) setInterval(refreshViewer, 10 * 1000)
 
 function showViewer(html) {
@@ -73,7 +73,7 @@ function updateHooks() {
         }
     })
 
-    // Number of people in the video room, a link to the web client
+    // Number of people in the video room, a link to the part about it
     container.find("a.wc-badge").off("click keypress").on("click keypress", function (e) {
         e.stopPropagation()
     })
@@ -91,7 +91,7 @@ function updateHooks() {
             return
         }
         var cid = $(this).data("channelid")
-        // the web client changes the channel itself
+        // js/webclient.js changes the channel itself
         if (window.changeChannel && window.changeChannel(cid)) {
             return
         }
