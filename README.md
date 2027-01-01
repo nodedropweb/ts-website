@@ -36,6 +36,7 @@
    - 3.4 [The tsw.phar Command-Line Tool](#34-the-tswphar-command-line-tool)
    - 3.5 [Updating](#35-updating)
    - 3.6 [The Cron Job](#36-the-cron-job)
+   - 3.7 [Setting Up Video (Optional)](#37-setting-up-video-optional)
 4. [The Website — What Visitors See](#4-the-website--what-visitors-see)
    - 4.1 [Server Viewer](#41-server-viewer)
    - 4.2 [Ban List](#42-ban-list)
@@ -151,6 +152,7 @@ Compared with the `2.0` branch of [Wruczek/ts-website](https://github.com/Wrucze
 | Polls | ❌ | ✅ |
 | "Who is up for it?" on each game | ❌ | ✅ |
 | Push notifications for chosen games | ❌ | ✅ |
+| Webcam and screen sharing for each TeamSpeak channel (optional) | ❌ | ✅ |
 | Game descriptions in several languages | ❌ | ✅ |
 | Selectable themes | 1 | 8 |
 | Install as app on phone or computer | ❌ | ✅ |
@@ -209,7 +211,7 @@ Check these before you install. If you do not manage the server yourself, ask yo
 On Debian or Ubuntu (if your release provides PHP 8.4):
 
 ```bash
-sudo apt install apache2 mariadb-server php libapache2-mod-php php-mysql php-mbstring php-curl php-gd git composer
+sudo apt install apache2 mariadb-server php libapache2-mod-php php-mysql php-mbstring php-curl php-gd git curl composer
 ```
 
 Check what your PHP has:
@@ -367,6 +369,51 @@ A second job, every minute, keeps the number on the TeamSpeak banner current: th
 
 The job prints nothing when all is well. Without it the statistics stay empty and nobody is notified about games. The database tables of the new features are created automatically.
 
+### 3.7 Setting Up Video (Optional)
+
+With video, people in the same TeamSpeak channel see each other's webcam and screen in the [viewer](#41-server-viewer). Voices stay in the TeamSpeak program. Without this step the website works as usual and shows no video.
+
+The pictures go through [LiveKit](https://livekit.io), a free media server which runs on your own server. A script sets it up.
+
+**You need:**
+
+- a Linux server with systemd and an x86_64 processor, on which you have root access
+- Apache 2.4.47 or newer, and the website reachable under `https://`
+- a public IPv4 address on the server itself; behind a router the script does not work as it is
+- ports **7881/tcp** and **7882/udp** open. The script opens them in `ufw`. If your hosting provider has a firewall of its own, open them there too.
+- enough bandwidth: the server sends every picture to every viewer. A webcam needs up to about 1.2 Mbit/s and a shared screen up to about 4 Mbit/s, for each person watching.
+
+**1. Start the script** in the project folder, with your own domain:
+
+```bash
+sudo bin/install-livekit.sh example.com
+```
+
+It downloads LiveKit, checks the download, sets up the service `livekit`, connects it to Apache and restarts Apache. At the end it says `Done`. The access data is written to `src/private/livekit.json`; keep this file secret.
+
+**2. Choose who may use video:** in the admin panel open **Configuration → Manage roles and access**, tick server groups under **Access to the video in the viewer** and save. The box only appears once LiveKit is set up. Admins of the website always have access.
+
+**3. Check the rights of the query login.** A click on a channel in the viewer moves the person there. For this the query login of the website needs these TeamSpeak permissions:
+
+- `i_client_move_power`, at least as high as the `i_client_needed_move_power` of your people
+- `i_channel_join_power` and the `b_channel_join_…` permissions for your channels
+- `b_client_permissionoverview_view`, `b_serverinstance_permission_list`, `b_virtualserver_channel_permission_list` and `b_channel_info_view`, so the website can check whether the person may enter the channel
+
+Without them video still works, but people have to change the channel in TeamSpeak.
+
+**4. Update your privacy policy:** webcam and screen run through your server. The website does not record them.
+
+**Limits:** up to 8 people and 2 shared screens per channel. So that TeamSpeak is not slowed down, LiveKit may use at most one processor core and 768 MB of memory.
+
+| Task | Command |
+|---|---|
+| Update LiveKit, after `git pull` | `sudo bin/install-livekit.sh example.com` |
+| See whether it runs | `systemctl status livekit` |
+| Read its messages | `sudo journalctl -u livekit -n 30` |
+| Remove it again | `sudo bin/install-livekit.sh --remove` |
+
+Running the script again restarts LiveKit and Apache, so ongoing videos are interrupted.
+
 ---
 
 ## 4. The Website — What Visitors See
@@ -384,6 +431,14 @@ The **Viewer** (accessible via the "Viewer" link in the navigation bar) shows a 
 - **Channel info:** the **i** button opens the channel banner and description, with a button to join the channel. Password protected and hidden channels show nothing. Descriptions are reduced to simple formatting (bold, italic, underline, links, pictures of this website), and banners and pictures are only loaded from this website.
 - **Users:** hovering a name opens a small card with status, channel, server groups and connection facts.
 - **Avatars:** the card shows the user's TeamSpeak avatar, never the channel tree. Note that avatars are thereby visible to every visitor of the website; mention this in your privacy policy.
+
+**Video** (only when it is [set up](#37-setting-up-video-optional)): every channel has its own video room, and a badge in the viewer shows where video is running. To take part:
+
+1. Connect to the server with the TeamSpeak program and log in on the website.
+2. Open the viewer and choose **Join with camera** or **Just watch**.
+3. **Share screen** shows your screen or a single window, **Switch camera** changes to another camera. To share a game or video with sound, pick a tab in Chrome or Edge.
+
+A click on a channel moves you there in TeamSpeak. The video room follows you, and camera and screen are switched off. You hear voices only in the TeamSpeak program, so keep it open.
 
 This is useful for community members who want to see if their friends are online before launching TeamSpeak.
 
@@ -854,6 +909,8 @@ Give a role under **Configuration → Manage roles and access**:
 - **To a person:** enter the client database ID or pick somebody who is online, choose the role, click **Add**. The bin takes the access away again.
 - **To a TeamSpeak server group:** tick the group under Admin or Editor.
 
+**Access to the video in the viewer** is set on the same page once video is [set up](#37-setting-up-video-optional).
+
 The default guest group cannot be chosen, and you cannot remove your own admin access.
 
 ![Roles and access (sample names)](docs/screenshots/admin-roles-en.jpg)
@@ -948,6 +1005,14 @@ The cron job from [3.6](#36-the-cron-job) is missing or cannot reach TeamSpeak. 
 - Games must be ticked **and saved**.
 - Messages about games need the cron job ([3.6](#36-the-cron-job)). Errors are written to `src/private/cache/push.log`.
 
+### "Video does not connect"
+
+- **No video in the viewer at all:** it is not [set up](#37-setting-up-video-optional), or `src/private/livekit.json` is missing or not readable for PHP.
+- **The right server group is missing:** tick it under **Manage roles and access**. A newly given group counts after up to a minute.
+- **The connection fails:** check `systemctl status livekit`, and that 7881/tcp and 7882/udp are open, also at your hosting provider. The room may also be full.
+- **The camera does not open:** the website must run under `https://`, the browser must be allowed to use the camera, and no other program may be using it.
+- **You cannot hear anybody:** voices only run through the TeamSpeak program.
+
 ### "I get a 500 Internal Server Error"
 
 - Enable PHP error display temporarily and reload the page to see the actual error message
@@ -963,6 +1028,7 @@ The cron job from [3.6](#36-the-cron-job) is missing or cannot reach TeamSpeak. 
 - **Keep `INSTALLER_LOCK` and `SETUP_LOCK` in place.**
 - **Protect your backups.** They and `.reset-profile.json` contain passwords.
 - **Guard `src/private/push-vapid.pem`.** It is the key that signs the notifications. It is created automatically, is part of `tsw.phar backup` and never belongs in a repository. With a new key everybody has to turn notifications on again.
+- **Guard `src/private/livekit.json`.** It holds the key to the media server of the video and is part of `tsw.phar backup`. Run `bin/install-livekit.sh` again to get a new key.
 - **Update your privacy policy.** Statistics, polls, "Who is up for it?" and notifications store personal data; notifications are delivered through the push service of the browser maker (for example Google, Mozilla, Apple or Microsoft).
 - **Trust your editors** (see [Section 5.13](#513-roles-and-access)).
 - **Keep your software up to date** (see [Section 3.5](#35-updating)).

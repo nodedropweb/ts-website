@@ -36,6 +36,7 @@
    - 3.4 [Das Kommandozeilenwerkzeug tsw.phar](#34-das-kommandozeilenwerkzeug-tswphar)
    - 3.5 [Aktualisieren](#35-aktualisieren)
    - 3.6 [Der Cronjob](#36-der-cronjob)
+   - 3.7 [Video einrichten (optional)](#37-video-einrichten-optional)
 4. [Die Website — Was Besucher sehen](#4-die-website--was-besucher-sehen)
    - 4.1 [Server-Viewer](#41-server-viewer)
    - 4.2 [Banliste](#42-banliste)
@@ -151,6 +152,7 @@ Verglichen mit dem Branch `2.0` von [Wruczek/ts-website](https://github.com/Wruc
 | Umfragen | ❌ | ✅ |
 | „Wer hat Bock?“ bei jedem Spiel | ❌ | ✅ |
 | Push-Benachrichtigungen für gewählte Spiele | ❌ | ✅ |
+| Webcam und Bildschirm teilen in jedem TeamSpeak-Kanal (optional) | ❌ | ✅ |
 | Spielbeschreibungen in mehreren Sprachen | ❌ | ✅ |
 | Wählbare Themes | 1 | 8 |
 | Als App auf Handy oder Computer installieren | ❌ | ✅ |
@@ -209,7 +211,7 @@ Prüfe das vor der Installation. Falls du den Server nicht selbst verwaltest, fr
 Unter Debian oder Ubuntu (wenn deine Version PHP 8.4 mitbringt):
 
 ```bash
-sudo apt install apache2 mariadb-server php libapache2-mod-php php-mysql php-mbstring php-curl php-gd git composer
+sudo apt install apache2 mariadb-server php libapache2-mod-php php-mysql php-mbstring php-curl php-gd git curl composer
 ```
 
 So siehst du, was dein PHP kann:
@@ -367,6 +369,51 @@ Ein zweiter Auftrag, jede Minute, hält die Zahl im TeamSpeak-Banner aktuell: De
 
 Wenn alles klappt, gibt der Auftrag nichts aus. Ohne ihn bleibt die Statistik leer und niemand erfährt von laufenden Spielen. Die Datenbanktabellen der neuen Funktionen entstehen von selbst.
 
+### 3.7 Video einrichten (optional)
+
+Mit Video sehen Leute im selben TeamSpeak-Kanal im [Viewer](#41-server-viewer) gegenseitig Webcam und Bildschirm. Gesprochen wird weiter im TeamSpeak-Programm. Ohne diesen Schritt läuft die Website ganz normal und zeigt kein Video an.
+
+Die Bilder laufen über [LiveKit](https://livekit.io), einen kostenlosen Medienserver auf deinem eigenen Server. Ein Skript richtet ihn ein.
+
+**Das brauchst du:**
+
+- einen Linux-Server mit systemd und x86_64-Prozessor, auf dem du Root-Rechte hast
+- Apache 2.4.47 oder neuer, und die Website ist über `https://` erreichbar
+- eine öffentliche IPv4-Adresse direkt am Server; hinter einem Router funktioniert das Skript so nicht
+- offene Ports **7881/tcp** und **7882/udp**. Das Skript öffnet sie in `ufw`. Hat dein Anbieter eine eigene Firewall, öffne sie auch dort.
+- genug Bandbreite: Der Server schickt jedes Bild an jeden Zuschauer. Eine Webcam braucht bis zu etwa 1,2 Mbit/s und ein geteilter Bildschirm bis zu etwa 4 Mbit/s, jeweils pro zuschauender Person.
+
+**1. Skript starten**, im Projektordner und mit deiner eigenen Domain:
+
+```bash
+sudo bin/install-livekit.sh deine-gilde.de
+```
+
+Es lädt LiveKit herunter, prüft die Datei, richtet den Dienst `livekit` ein, verbindet ihn mit Apache und startet Apache neu. Am Ende steht dort `Done`. Die Zugangsdaten landen in `src/private/livekit.json`; halte diese Datei geheim.
+
+**2. Festlegen, wer Video benutzen darf:** Öffne im Admin-Panel **Konfiguration → Rollen und Zugriff verwalten**, hake unter **Zugang zum Video im Viewer** Servergruppen an und speichere. Der Kasten erscheint erst, wenn LiveKit eingerichtet ist. Admins der Website haben immer Zugang.
+
+**3. Rechte des Query-Logins prüfen.** Ein Klick auf einen Kanal im Viewer verschiebt die Person dorthin. Dafür braucht der Query-Login der Website diese TeamSpeak-Rechte:
+
+- `i_client_move_power`, mindestens so hoch wie `i_client_needed_move_power` bei deinen Leuten
+- `i_channel_join_power` und die Rechte `b_channel_join_…` für deine Kanäle
+- `b_client_permissionoverview_view`, `b_serverinstance_permission_list`, `b_virtualserver_channel_permission_list` und `b_channel_info_view`, damit die Website prüfen kann, ob die Person den Kanal betreten darf
+
+Ohne sie läuft das Video trotzdem, nur wechseln die Leute den Kanal dann in TeamSpeak.
+
+**4. Datenschutzerklärung ergänzen:** Webcam und Bildschirm laufen über deinen Server. Die Website zeichnet sie nicht auf.
+
+**Grenzen:** höchstens 8 Personen und 2 geteilte Bildschirme pro Kanal. Damit TeamSpeak nicht ausgebremst wird, darf LiveKit höchstens einen Prozessorkern und 768 MB Arbeitsspeicher nutzen.
+
+| Aufgabe | Befehl |
+|---|---|
+| LiveKit aktualisieren, nach `git pull` | `sudo bin/install-livekit.sh deine-gilde.de` |
+| Nachsehen, ob es läuft | `systemctl status livekit` |
+| Meldungen lesen | `sudo journalctl -u livekit -n 30` |
+| Wieder entfernen | `sudo bin/install-livekit.sh --remove` |
+
+Ein erneuter Start des Skripts startet LiveKit und Apache neu, laufende Videos werden also unterbrochen.
+
 ---
 
 ## 4. Die Website — Was Besucher sehen
@@ -384,6 +431,14 @@ Der **Viewer** (über den Link „Viewer" in der Navigationsleiste erreichbar) z
 - **Kanalinfo:** Der Knopf **i** öffnet Kanalbanner und Beschreibung samt Knopf zum Betreten des Kanals. Passwortgeschützte und versteckte Kanäle zeigen nichts. Beschreibungen werden auf einfache Formatierung beschränkt (fett, kursiv, unterstrichen, Links, Bilder dieser Website), und Banner und Bilder werden nur von dieser Website geladen.
 - **Nutzer:** Beim Überfahren eines Namens öffnet sich eine kleine Karte mit Status, Kanal, Servergruppen und Verbindungsdaten.
 - **Avatare:** Die Karte zeigt den TeamSpeak-Avatar, der Kanalbaum nie. Damit sind Avatare für alle Besucher der Website sichtbar; erwähne das in deiner Datenschutzerklärung.
+
+**Video** (nur wenn es [eingerichtet](#37-video-einrichten-optional) ist): Jeder Kanal hat einen eigenen Videoraum, und ein Abzeichen im Viewer zeigt, wo gerade Video läuft. So machst du mit:
+
+1. Verbinde dich mit dem TeamSpeak-Programm mit dem Server und melde dich auf der Website an.
+2. Öffne den Viewer und wähle **Mit Kamera beitreten** oder **Nur zuschauen**.
+3. **Bildschirm teilen** zeigt deinen Bildschirm oder ein einzelnes Fenster, **Kamera wechseln** schaltet auf eine andere Kamera um. Für ein Spiel oder Video mit Ton wählst du in Chrome oder Edge einen Tab aus.
+
+Ein Klick auf einen Kanal verschiebt dich in TeamSpeak dorthin. Der Videoraum kommt mit, Kamera und Bildschirm gehen dabei aus. Die Stimmen hörst du nur im TeamSpeak-Programm, lass es also offen.
 
 Das ist praktisch für Community-Mitglieder, die sehen wollen, ob ihre Freunde online sind, bevor sie TeamSpeak öffnen.
 
@@ -854,6 +909,8 @@ Vergeben wird eine Rolle unter **Konfiguration → Rollen und Zugriff verwalten*
 - **An eine Person:** Client-Datenbank-ID eintragen oder jemanden wählen, der online ist, Rolle wählen, **Hinzufügen**. Der Papierkorb nimmt den Zugriff wieder weg.
 - **An eine TeamSpeak-Servergruppe:** die Gruppe unter Admin oder Redakteur anhaken.
 
+Den **Zugang zum Video im Viewer** stellst du auf derselben Seite ein, sobald Video [eingerichtet](#37-video-einrichten-optional) ist.
+
 Die Standard-Gastgruppe steht nicht zur Wahl, und den eigenen Admin-Zugriff kannst du dir nicht entziehen.
 
 ![Rollen und Zugriff (Beispielnamen)](screenshots/admin-roles-de.jpg)
@@ -948,6 +1005,14 @@ Der Cronjob aus [3.6](#36-der-cronjob) fehlt oder erreicht TeamSpeak nicht. Star
 - Spiele müssen angekreuzt **und gespeichert** sein.
 - Meldungen zu Spielen brauchen den Cronjob ([3.6](#36-der-cronjob)). Fehler stehen in `src/private/cache/push.log`.
 
+### „Das Video verbindet sich nicht“
+
+- **Im Viewer ist gar kein Video zu sehen:** Es ist nicht [eingerichtet](#37-video-einrichten-optional), oder `src/private/livekit.json` fehlt oder ist für PHP nicht lesbar.
+- **Die passende Servergruppe fehlt:** Hake sie unter **Rollen und Zugriff verwalten** an. Eine neu vergebene Gruppe zählt nach höchstens einer Minute.
+- **Die Verbindung schlägt fehl:** Prüfe `systemctl status livekit` und ob 7881/tcp und 7882/udp offen sind, auch bei deinem Anbieter. Der Raum kann auch voll sein.
+- **Die Kamera geht nicht an:** Die Website muss über `https://` laufen, der Browser muss die Kamera benutzen dürfen, und kein anderes Programm darf sie verwenden.
+- **Du hörst niemanden:** Die Stimmen laufen nur über das TeamSpeak-Programm.
+
 ### „Ich bekomme einen 500 Internal Server Error"
 
 - Aktiviere vorübergehend die PHP-Fehlerausgabe und lade die Seite neu, um die tatsächliche Fehlermeldung zu sehen
@@ -963,6 +1028,7 @@ Der Cronjob aus [3.6](#36-der-cronjob) fehlt oder erreicht TeamSpeak nicht. Star
 - **Lasse `INSTALLER_LOCK` und `SETUP_LOCK` an ihrem Platz.**
 - **Schütze deine Sicherungen.** Sie und `.reset-profile.json` enthalten Passwörter.
 - **Hüte `src/private/push-vapid.pem`.** Mit diesem Schlüssel werden die Benachrichtigungen signiert. Er entsteht von selbst, steckt in `tsw.phar backup` und gehört nie in ein Repository. Mit einem neuen Schlüssel müssen alle die Benachrichtigungen neu einschalten.
+- **Hüte `src/private/livekit.json`.** Darin steht der Schlüssel zum Medienserver für das Video; die Datei steckt in `tsw.phar backup`. Einen neuen Schlüssel bekommst du, wenn du `bin/install-livekit.sh` noch einmal startest.
 - **Ergänze deine Datenschutzerklärung.** Statistik, Umfragen, „Wer hat Bock?“ und Benachrichtigungen speichern persönliche Daten; die Nachrichten laufen über den Push-Dienst des Browser-Herstellers (zum Beispiel Google, Mozilla, Apple oder Microsoft).
 - **Vertraue deinen Redakteuren** (siehe [Abschnitt 5.13](#513-rollen-und-zugriff)).
 - **Halte deine Software aktuell** (siehe [Abschnitt 3.5](#35-aktualisieren)).

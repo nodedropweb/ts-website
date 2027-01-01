@@ -1,5 +1,5 @@
 #!/bin/bash
-# Sets up LiveKit, the media server behind the video room.
+# Sets up LiveKit, the media server behind the video in the viewer.
 #
 #   sudo bin/install-livekit.sh example.com     install or update
 #   sudo bin/install-livekit.sh --remove        remove everything again
@@ -78,6 +78,7 @@ fi
 
 DOMAIN=$1
 [[ $DOMAIN =~ ^[a-zA-Z0-9.-]+$ ]] || { echo "Not a domain: $DOMAIN"; exit 1; }
+command -v curl >/dev/null || { echo "curl is missing, install it first."; exit 1; }
 [ "$(uname -m)" = x86_64 ] || { echo "Only for x86_64."; exit 1; }
 ADDRESS=$(ip -4 route get 1.1.1.1 | sed -n 's/.* src \([0-9.]*\).*/\1/p')
 [ -n "$ADDRESS" ] || { echo "No IPv4 address found."; exit 1; }
@@ -104,7 +105,7 @@ printf '{"url": "wss://%s/livekit", "key": "%s", "secret": "%s"}\n' "$DOMAIN" "$
 
 cat > "$UNIT" <<UNITFILE
 [Unit]
-Description=LiveKit media server (video room)
+Description=LiveKit media server (video in the viewer)
 After=network-online.target
 Wants=network-online.target
 
@@ -141,8 +142,12 @@ fi
 systemctl restart apache2 # a new module needs more than a reload
 
 echo "== Firewall"
-ufw allow 7881/tcp comment "LiveKit"
-ufw allow 7882/udp comment "LiveKit"
+if command -v ufw >/dev/null; then
+    ufw allow 7881/tcp comment "LiveKit"
+    ufw allow 7882/udp comment "LiveKit"
+else
+    echo "ufw is not installed. If another firewall is in use, open 7881/tcp and 7882/udp there."
+fi
 
 echo "== Check"
 sleep 3

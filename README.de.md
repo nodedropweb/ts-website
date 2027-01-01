@@ -36,7 +36,7 @@ apt update && apt upgrade -y
 ```
 
 ```bash
-apt install -y apache2 mariadb-server php libapache2-mod-php php-mysql php-mbstring php-curl php-gd php-xml php-zip git unzip composer certbot python3-certbot-apache
+apt install -y apache2 mariadb-server php libapache2-mod-php php-mysql php-mbstring php-curl php-gd php-xml php-zip git curl unzip composer certbot python3-certbot-apache
 ```
 
 ## Level 2: Die Website holen
@@ -134,6 +134,20 @@ Fertig. Du bekommst davon nichts mit, nur die Seite **Statistik** füllt sich na
 
 Und ergänze deine Datenschutzerklärung: Statistik, Umfragen, „Wer hat Bock?“ und Benachrichtigungen speichern persönliche Daten.
 
+## Bonuslevel 2: Video wie bei Discord 🎥
+
+Deine Leute können im Viewer Webcam und Bildschirm zeigen, passend zu dem TeamSpeak-Kanal, in dem sie gerade sind. Gesprochen wird weiter im TeamSpeak-Programm. Das ist freiwillig, die Seite läuft auch ohne.
+
+Dafür muss deine Seite über `https://` laufen. Hat dein Anbieter eine eigene Firewall, öffne dort die Ports **7881 (TCP)** und **7882 (UDP)**. Dann startest du als root:
+
+```bash
+cd /var/www/ts-website && bin/install-livekit.sh deine-gilde.de
+```
+
+Steht am Ende `Done`, hat es geklappt. Jetzt legst du noch fest, wer mitmachen darf: **Admin → Konfiguration → Rollen und Zugriff verwalten**, dort unter **Zugang zum Video im Viewer** die Servergruppen anhaken und speichern.
+
+Was der Server können muss und welche Rechte der ServerQuery-Login braucht, steht in der [Dokumentation](docs/README.de.md#37-video-einrichten-optional). Und auch hier gilt: Datenschutzerklärung ergänzen.
+
 ## Nach dem Abspann: Pflege
 
 Alle Befehle startest du in diesem Ordner:
@@ -177,6 +191,7 @@ runuser -u www-data -- php tsw.phar lang:add fi Suomi Finnish
 | Unterseiten zeigen „Not Found“ | Level 4 wiederholen: `a2enmod rewrite` und `AllowOverride All` |
 | Seite zeigt alte Daten | `runuser -u www-data -- php tsw.phar cache:clear` |
 | Statistik bleibt leer | Bonuslevel nachholen. Zum Testen: `runuser -u www-data -- php src/private/cron/stats.php` |
+| Video verbindet sich nicht | Ports 7881 (TCP) und 7882 (UDP) beim Anbieter öffnen, dann `systemctl status livekit` ansehen |
 | Keine Benachrichtigung | Auf der Glocken-Seite „Test senden“ drücken, Spiele ankreuzen **und speichern** |
 
 Mehr davon steht in der [Fehlerbehebung](docs/README.de.md#6-fehlerbehebung).
