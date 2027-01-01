@@ -3,7 +3,6 @@
 namespace Wruczek\TSWebsite;
 
 use PlanetTeamSpeak\TeamSpeak3Framework\Exception\TeamSpeak3Exception as TeamSpeak3_Exception;
-use Wruczek\PhpFileCache\PhpFileCache;
 use Wruczek\TSWebsite\Utils\TeamSpeakUtils;
 
 class Assigner {
@@ -177,8 +176,8 @@ class Assigner {
         return false;
     }
 
-    private static function getCache(): PhpFileCache {
-        return new PhpFileCache(__CACHE_DIR, "assigner");
+    private static function getCache(): FileCache {
+        return new FileCache(__CACHE_DIR, "assigner");
     }
 
     public static function getCooldownSeconds(): int {

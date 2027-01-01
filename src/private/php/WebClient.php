@@ -3,7 +3,6 @@
 namespace Wruczek\TSWebsite;
 
 use PlanetTeamSpeak\TeamSpeak3Framework\Exception\TeamSpeak3Exception;
-use Wruczek\PhpFileCache\PhpFileCache;
 use Wruczek\TSWebsite\Utils\TeamSpeakUtils;
 
 /**
@@ -163,7 +162,7 @@ class WebClient {
      */
     private static function removeStrangers(array $activity): array {
         try {
-            $cache = new PhpFileCache(__CACHE_DIR, "videostrangers");
+            $cache = new FileCache(__CACHE_DIR, "videostrangers");
             $known = $since = $cache->retrieve("since") ?? []; // kept after the removal, so coming back does not start a new waiting time
 
             foreach ($since as $key => $time) {

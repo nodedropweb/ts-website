@@ -3,7 +3,6 @@
 namespace Wruczek\TSWebsite;
 
 use PlanetTeamSpeak\TeamSpeak3Framework\Exception\TeamSpeak3Exception as TeamSpeak3_Exception;
-use Wruczek\PhpFileCache\PhpFileCache;
 use Wruczek\TSWebsite\Utils\SingletonTait;
 use Wruczek\TSWebsite\Utils\TeamSpeakUtils;
 
@@ -22,7 +21,7 @@ class CacheManager {
     private $channelGroupList;
 
     private function __construct() {
-        $this->cache = new PhpFileCache(__CACHE_DIR, "cachemanager");
+        $this->cache = new FileCache(__CACHE_DIR, "cachemanager");
     }
 
     private function tsNodeObjectToArray(array $object, bool $extendInfo = false): array {
@@ -109,7 +108,7 @@ class CacheManager {
         $clients = null;
 
         try {
-            $cache = new PhpFileCache(__CACHE_DIR, "freshclients");
+            $cache = new FileCache(__CACHE_DIR, "freshclients");
             $clients = $maxAge > 0 ? $cache->retrieve("clientlist") : null;
         } catch (\Exception $ignored) {
             // somebody else is writing the file right now
@@ -123,7 +122,7 @@ class CacheManager {
             }
 
             try {
-                if ($clients !== null) (new PhpFileCache(__CACHE_DIR, "freshclients"))->store("clientlist", $clients, max($maxAge, 3));
+                if ($clients !== null) (new FileCache(__CACHE_DIR, "freshclients"))->store("clientlist", $clients, max($maxAge, 3));
             } catch (\Exception $ignored) {
             }
         }

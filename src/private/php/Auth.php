@@ -4,7 +4,6 @@ namespace Wruczek\TSWebsite;
 
 use PlanetTeamSpeak\TeamSpeak3Framework\Exception\ServerQueryException as TeamSpeak3_Adapter_ServerQuery_Exception;
 use PlanetTeamSpeak\TeamSpeak3Framework\Exception\TeamSpeak3Exception as TeamSpeak3_Exception;
-use Wruczek\PhpFileCache\PhpFileCache;
 use Wruczek\TSWebsite\Utils\Language\LanguageUtils;
 use Wruczek\TSWebsite\Utils\TeamSpeakUtils;
 use Wruczek\TSWebsite\Utils\Utils;
@@ -181,7 +180,7 @@ class Auth {
      * @return string|null Confirmation code, null if not found
      */
     public static function getConfirmationCode(int $cldbid): ?string {
-        return (new PhpFileCache(__CACHE_DIR, "confirmationcodes"))->retrieve("c_$cldbid");
+        return (new FileCache(__CACHE_DIR, "confirmationcodes"))->retrieve("c_$cldbid");
     }
 
     /**
@@ -190,7 +189,7 @@ class Auth {
      * @param $code string
      */
     public static function saveConfirmationCode(int $cldbid, string $code): void {
-        (new PhpFileCache(__CACHE_DIR, "confirmationcodes"))
+        (new FileCache(__CACHE_DIR, "confirmationcodes"))
             ->store("c_$cldbid", $code, (int) Config::get("cache_logincode"))
             ->store("sent_$cldbid", true, 20);
     }
@@ -210,7 +209,7 @@ class Auth {
      * @return bool false when the last one is too recent
      */
     public static function allowNewCode(int $cldbid): bool {
-        $cache = new PhpFileCache(__CACHE_DIR, "confirmationcodes");
+        $cache = new FileCache(__CACHE_DIR, "confirmationcodes");
 
         if ($cache->retrieve("sent_$cldbid") !== null) {
             return false;
@@ -225,7 +224,7 @@ class Auth {
      * @param $cldbid int
      */
     public static function deleteConfirmationCode(int $cldbid): void {
-        (new PhpFileCache(__CACHE_DIR, "confirmationcodes"))->eraseKey("c_$cldbid");
+        (new FileCache(__CACHE_DIR, "confirmationcodes"))->eraseKey("c_$cldbid");
     }
 
     /**

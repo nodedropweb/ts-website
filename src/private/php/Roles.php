@@ -2,7 +2,6 @@
 
 namespace Wruczek\TSWebsite;
 
-use Wruczek\PhpFileCache\PhpFileCache;
 use Wruczek\TSWebsite\Utils\DatabaseUtils;
 use Wruczek\TSWebsite\Utils\TeamSpeakUtils;
 
@@ -95,7 +94,7 @@ class Roles {
 
     /** IDs of the server groups the person has on TeamSpeak, empty when TeamSpeak does not answer */
     public static function getServerGroupsOf(int $cldbid): array {
-        return (new PhpFileCache(__CACHE_DIR, 'rolegroups'))->refreshIfExpired("g_$cldbid", static function () use ($cldbid) {
+        return (new FileCache(__CACHE_DIR, 'rolegroups'))->refreshIfExpired("g_$cldbid", static function () use ($cldbid) {
             try {
                 if (TeamSpeakUtils::i()->checkTSConnection()) {
                     return array_map('intval', array_keys(TeamSpeakUtils::i()->getTSNodeServer()->clientGetServerGroupsByDbid((string) $cldbid)));

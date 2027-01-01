@@ -10,7 +10,6 @@
         "ext-ctype": "*",
         "planetteamspeak/ts3-php-framework": "dev-php85",
         "latte/latte": "^3.0",
-        "wruczek/php-file-cache": "^0",
         "catfan/medoo": "^2.4"
     },
     "require-dev": {

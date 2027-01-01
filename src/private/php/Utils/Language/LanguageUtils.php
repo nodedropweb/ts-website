@@ -2,8 +2,8 @@
 
 namespace Wruczek\TSWebsite\Utils\Language;
 
-use Wruczek\PhpFileCache\PhpFileCache;
 use Wruczek\TSWebsite\Config;
+use Wruczek\TSWebsite\FileCache;
 use Wruczek\TSWebsite\Utils\DatabaseUtils;
 use Wruczek\TSWebsite\Utils\SingletonTait;
 
@@ -20,7 +20,7 @@ class LanguageUtils {
     private $languages;
 
     private function __construct() {
-        $this->cache = new PhpFileCache(__CACHE_DIR, "translations");
+        $this->cache = new FileCache(__CACHE_DIR, "translations");
 
         $this->languages = $this->cache->refreshIfExpired("languages", function () {
             return $this->refreshLanguageCache(false);

@@ -2,7 +2,6 @@
 
 namespace Wruczek\TSWebsite;
 
-use Wruczek\PhpFileCache\PhpFileCache;
 use Wruczek\TSWebsite\Utils\TeamSpeakUtils;
 use Wruczek\TSWebsite\Utils\Utils;
 
@@ -47,7 +46,7 @@ class ChannelDetails {
 
     /** Forgets the cached banner and description after a channel was changed */
     public static function clear(int $cid): void {
-        (new PhpFileCache(__CACHE_DIR, "channeldetails"))->eraseKey("channel_$cid");
+        (new FileCache(__CACHE_DIR, "channeldetails"))->eraseKey("channel_$cid");
     }
 
     /**
@@ -80,7 +79,7 @@ class ChannelDetails {
             return null;
         }
 
-        $details = (new PhpFileCache(__CACHE_DIR, "channeldetails"))->refreshIfExpired("channel_$cid", function () use ($cid) {
+        $details = (new FileCache(__CACHE_DIR, "channeldetails"))->refreshIfExpired("channel_$cid", function () use ($cid) {
             if (!TeamSpeakUtils::i()->checkTSConnection()) {
                 return null;
             }

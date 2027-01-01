@@ -2,7 +2,6 @@
 
 namespace Wruczek\TSWebsite;
 
-use Wruczek\PhpFileCache\PhpFileCache;
 use Wruczek\TSWebsite\Utils\DatabaseUtils;
 use Wruczek\TSWebsite\Utils\TemplateUtils;
 

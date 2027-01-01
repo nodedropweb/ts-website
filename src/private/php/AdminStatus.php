@@ -3,7 +3,6 @@
 namespace Wruczek\TSWebsite;
 
 use PlanetTeamSpeak\TeamSpeak3Framework\Exception\TeamSpeak3Exception as TeamSpeak3_Exception;
-use Wruczek\PhpFileCache\PhpFileCache;
 use Wruczek\TSWebsite\Utils\TeamSpeakUtils;
 
 /**
@@ -22,7 +21,7 @@ class AdminStatus {
     public const STATUS_STYLE_LIST_ONLINE_FIRST = 4;
 
     public function __construct() {
-        $this->cache = new PhpFileCache(__CACHE_DIR, "adminstatus");
+        $this->cache = new FileCache(__CACHE_DIR, "adminstatus");
     }
 
     public function clearCache(): void {

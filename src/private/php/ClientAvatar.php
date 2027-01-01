@@ -2,7 +2,6 @@
 
 namespace Wruczek\TSWebsite;
 
-use Wruczek\PhpFileCache\PhpFileCache;
 use Wruczek\TSWebsite\Utils\TeamSpeakUtils;
 
 /**
@@ -69,7 +68,7 @@ class ClientAvatar {
             return null;
         }
 
-        $info = (new PhpFileCache(__CACHE_DIR, "avatars"))->refreshIfExpired("client_$cldbid", function () use ($client) {
+        $info = (new FileCache(__CACHE_DIR, "avatars"))->refreshIfExpired("client_$cldbid", function () use ($client) {
             if (!TeamSpeakUtils::i()->checkTSConnection()) {
                 return null;
             }

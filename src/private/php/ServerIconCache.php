@@ -4,7 +4,6 @@ namespace Wruczek\TSWebsite;
 
 use PlanetTeamSpeak\TeamSpeak3Framework\Exception\ServerQueryException as TeamSpeak3_Adapter_ServerQuery_Exception;
 use PlanetTeamSpeak\TeamSpeak3Framework\Helper\StringHelper as TeamSpeak3_Helper_String;
-use Wruczek\PhpFileCache\PhpFileCache;
 use Wruczek\TSWebsite\Utils\TeamSpeakUtils;
 
 class ServerIconCache {
@@ -65,7 +64,7 @@ class ServerIconCache {
     }
 
     public static function syncIfNeeded(): void {
-        (new PhpFileCache(__CACHE_DIR))->refreshIfExpired("lasticonsync", function () {
+        (new FileCache(__CACHE_DIR))->refreshIfExpired("lasticonsync", function () {
             // Do not sync icons if we cannot connect the the TS server
             if (!TeamSpeakUtils::i()->checkTSConnection()) {
                 return null;
