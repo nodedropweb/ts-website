@@ -1849,7 +1849,7 @@ msgid "ADMIN_HELP_P_CLOSES"
 msgstr "Nobody can vote after this moment. The result stays visible."
 
 msgid "ADMIN_ROLES_VIDEO"
-msgstr "Access to the video room and the video in the viewer"
+msgstr "Access to the video in the viewer"
 
 msgid "ADMIN_ROLES_VIDEO_TEXT"
-msgstr "Everyone with one of these server groups may use the video room and the video in the viewer. Admins of the website always may."
+msgstr "Everyone with one of these server groups may use the video in the viewer. Admins of the website always may."

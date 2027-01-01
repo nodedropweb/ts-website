@@ -164,8 +164,6 @@
                 <li class="nav-item{if $navActiveIndex === 8} active{/if}">
                     <a class="nav-link" href="statistik"><i class="fas fa-chart-bar"></i>{_"NAV_STATS"}</a>
                 </li>
-                {* everybody may see that it exists, the pages themselves say who can join *}
-                {var $hasVideo = \Wruczek\TSWebsite\VideoRoom::isConfigured()}
                 {* only there once somebody asked something, the bar is full enough *}
                 {if \Wruczek\TSWebsite\Polls::i()->exists()}
                     <li class="nav-item{if $navActiveIndex === 9} active{/if}">
@@ -173,14 +171,11 @@
                     </li>
                 {/if}
                 {* the rest in one menu, the bar has no room for every page *}
-                <li class="nav-item dropdown{if in_array($navActiveIndex, [2, 3, 4, 5, 7, 10], true)} active{/if}">
+                <li class="nav-item dropdown{if in_array($navActiveIndex, [2, 3, 4, 5, 7], true)} active{/if}">
                     <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMore" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                         <i class="fas fa-ellipsis-h"></i>{_"NAV_MORE"}
                     </a>
                     <div class="dropdown-menu" aria-labelledby="navbarDropdownMore">
-                        {if $hasVideo}
-                            <a class="dropdown-item{if $navActiveIndex === 10} active{/if}" href="videoraum"><i class="fas fa-video"></i>{_"NAV_VIDEO"}</a>
-                        {/if}
                         <a class="dropdown-item{if $navActiveIndex === 2} active{/if}" href="zuweiser"><i class="fas fa-user-tag"></i>{_"NAV_ASSIGNER"}</a>
                         <a class="dropdown-item{if $navActiveIndex === 3} active{/if}" href="banns"><i class="fas fa-ban"></i>{_"NAV_BANS"}</a>
                         <a class="dropdown-item{if $navActiveIndex === 4} active{/if}" href="regeln" n:attr="hx-boost => $boost ? 'true'"><i class="fas fa-book"></i>{_"NAV_RULES"}</a>

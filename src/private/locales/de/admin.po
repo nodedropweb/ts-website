@@ -1778,7 +1778,7 @@ msgid "ADMIN_HELP_P_CLOSES"
 msgstr "Ab diesem Zeitpunkt kann niemand mehr abstimmen. Das Ergebnis bleibt sichtbar."
 
 msgid "ADMIN_ROLES_VIDEO"
-msgstr "Zugang zu Videoraum und Video im Viewer"
+msgstr "Zugang zum Video im Viewer"
 
 msgid "ADMIN_ROLES_VIDEO_TEXT"
-msgstr "Wer eine dieser Servergruppen hat, darf den Videoraum und das Video im Viewer benutzen. Admins der Website dürfen es immer."
+msgstr "Wer eine dieser Servergruppen hat, darf das Video im Viewer benutzen. Admins der Website dürfen es immer."

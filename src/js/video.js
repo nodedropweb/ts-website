@@ -1,11 +1,11 @@
-/* Video room: webcam and screen sharing through LiveKit. Talking stays in TeamSpeak. */
+/* Video room of a channel in the viewer: webcam and screen sharing through LiveKit. Talking stays in TeamSpeak. */
 (function () {
     "use strict";
 
     const configElement = document.getElementById("video-config");
     if (!configElement || !window.LivekitClient) return;
 
-    const { maxPeople, text, room: roomKind } = JSON.parse(configElement.textContent);
+    const { maxPeople, text } = JSON.parse(configElement.textContent);
     const { Room, RoomEvent, Track, VideoPreset, DisconnectReason } = window.LivekitClient;
     const byId = id => document.getElementById("video-" + id);
 
@@ -19,7 +19,7 @@
     const GAP = 10;
 
     let room = null;
-    let channel = null; // ID of the TeamSpeak channel the room belongs to, only in the viewer
+    let channel = null; // ID of the TeamSpeak channel the room belongs to
     let pinned = null; // key of the tile somebody clicked to see it large
     const tiles = new Map();
 
@@ -203,8 +203,8 @@
         byId("count").hidden = !joined;
         byId("controls").hidden = !joined;
 
-        // in the viewer the room is small until somebody joins
-        if (roomKind && byId("room").classList.toggle("is-large", joined) !== wasLarge && joined) {
+        // the room is small until somebody joins
+        if (byId("room").classList.toggle("is-large", joined) !== wasLarge && joined) {
             byId("room").scrollIntoView();
         }
     }
@@ -212,8 +212,7 @@
     async function getAccess() {
         const response = await fetch("api/video-token.php", {
             method: "POST",
-            headers: { "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]').content },
-            body: new URLSearchParams(roomKind ? { room: roomKind } : {})
+            headers: { "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]').content }
         });
         if (response.status === 409) throw new Error(text.NOT_ON_TEAMSPEAK);
         if ([400, 401, 403].includes(response.status)) throw new Error(text.DENIED);

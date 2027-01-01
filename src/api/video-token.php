@@ -18,7 +18,7 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 ApiUtils::checkAuth();
 
 if (!VideoRoom::mayJoin(Auth::getCldbid())) {
-    ApiUtils::jsonError("You may not join the video room", "FORBIDDEN", 403);
+    ApiUtils::jsonError("You may not join the video rooms", "FORBIDDEN", 403);
     exit;
 }
 
@@ -27,28 +27,16 @@ if (!VideoRoom::isConfigured()) {
     exit;
 }
 
-$room = VideoRoom::ROOM;
-$channel = null;
+// the room of the channel the person is in right now. TeamSpeak decides that, not the browser.
+$channel = WebClient::getChannelOf(Auth::getCldbid(), 0);
 
-// The web client uses the room of the channel the person is in right now. TeamSpeak decides that, not the browser.
-if (($_POST["room"] ?? "") === "channel") {
-    if (!WebClient::mayUse(Auth::getCldbid())) {
-        ApiUtils::jsonError("You may not use the web client", "FORBIDDEN", 403);
-        exit;
-    }
-
-    $channel = WebClient::getChannelOf(Auth::getCldbid(), 0);
-
-    if ($channel === null) {
-        ApiUtils::jsonError("You are not on the TeamSpeak server", "NOT_ON_TEAMSPEAK", 409);
-        exit;
-    }
-
-    $room = VideoRoom::channelRoom($channel["id"]);
+if ($channel === null) {
+    ApiUtils::jsonError("You are not on the TeamSpeak server", "NOT_ON_TEAMSPEAK", 409);
+    exit;
 }
 
 ApiUtils::jsonSuccess([
     "url" => VideoRoom::getUrl(),
-    "token" => VideoRoom::createToken(Auth::getCldbid(), (string) Auth::getNickname(), $room),
+    "token" => VideoRoom::createToken(Auth::getCldbid(), (string) Auth::getNickname(), VideoRoom::channelRoom($channel["id"])),
     "channel" => $channel,
 ]);

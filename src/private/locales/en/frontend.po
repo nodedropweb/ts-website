@@ -1188,18 +1188,6 @@ msgstr "Also here:"
 msgid "GAME_ONLINE_TITLE"
 msgstr "Playing right now"
 
-msgid "NAV_VIDEO"
-msgstr "Video room"
-
-msgid "VIDEO_TITLE"
-msgstr "Video room"
-
-msgid "VIDEO_INTRO"
-msgstr "Show your webcam or share your screen with up to 7 others. Talking stays in TeamSpeak, nothing is recorded."
-
-msgid "VIDEO_NOT_CONFIGURED"
-msgstr "The media server is not set up."
-
 msgid "VIDEO_JOIN"
 msgstr "Just watch"
 
@@ -1260,9 +1248,6 @@ msgstr "Screen of {0}"
 msgid "VIDEO_YOU"
 msgstr "you"
 
-msgid "VIDEO_LOBBY"
-msgstr "Who is watching today?"
-
 msgid "VIDEO_JOIN_CAMERA"
 msgstr "Join with camera"
 
@@ -1277,15 +1262,6 @@ msgstr "Full screen"
 
 msgid "VIDEO_COUNT"
 msgstr "{0} of {1} in the room"
-
-msgid "VIDEO_OFF"
-msgstr "The video room is switched off"
-
-msgid "VIDEO_LOGIN_TEXT"
-msgstr "Log in with your TeamSpeak account to join. If TeamSpeak is still closed, it opens by itself."
-
-msgid "VIDEO_MEMBERS_ONLY"
-msgstr "The video room is for members"
 
 msgid "VIDEO_MEMBERS_ONLY_TEXT"
 msgstr "You do not have the right server group on TeamSpeak. Ask an admin. Once you have it, it takes up to a minute until you can join here."

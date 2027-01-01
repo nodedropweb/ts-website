@@ -1056,18 +1056,6 @@ msgstr "Sonst noch da:"
 msgid "GAME_ONLINE_TITLE"
 msgstr "Gerade dabei"
 
-msgid "NAV_VIDEO"
-msgstr "Videoraum"
-
-msgid "VIDEO_TITLE"
-msgstr "Videoraum"
-
-msgid "VIDEO_INTRO"
-msgstr "Zeig deine Webcam oder teile deinen Bildschirm mit bis zu 7 anderen. Gesprochen wird weiter in TeamSpeak, aufgezeichnet wird nichts."
-
-msgid "VIDEO_NOT_CONFIGURED"
-msgstr "Der Medienserver ist nicht eingerichtet."
-
 msgid "VIDEO_JOIN"
 msgstr "Nur zuschauen"
 
@@ -1128,9 +1116,6 @@ msgstr "Bildschirm von {0}"
 msgid "VIDEO_YOU"
 msgstr "du"
 
-msgid "VIDEO_LOBBY"
-msgstr "Wer schaut heute zu?"
-
 msgid "VIDEO_JOIN_CAMERA"
 msgstr "Mit Kamera beitreten"
 
@@ -1145,15 +1130,6 @@ msgstr "Vollbild"
 
 msgid "VIDEO_COUNT"
 msgstr "{0} von {1} im Raum"
-
-msgid "VIDEO_OFF"
-msgstr "Der Videoraum ist gerade aus"
-
-msgid "VIDEO_LOGIN_TEXT"
-msgstr "Melde dich mit deinem TeamSpeak-Konto an, um beizutreten. Ist TeamSpeak noch zu, öffnet es sich dabei von selbst."
-
-msgid "VIDEO_MEMBERS_ONLY"
-msgstr "Der Videoraum ist für Member"
 
 msgid "VIDEO_MEMBERS_ONLY_TEXT"
 msgstr "Dir fehlt auf dem TeamSpeak die passende Servergruppe. Sprich einen Admin an. Nach der Freischaltung dauert es bis zu einer Minute, bis du hier beitreten kannst."

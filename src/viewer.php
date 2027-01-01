@@ -31,7 +31,7 @@ TemplateUtils::i()->renderTemplate("viewer", [
     "hasVideo" => $hasVideo,
     "loggedIn" => Auth::isLoggedIn(),
     "mayUseVideo" => $mayUseVideo,
-    "videoConfig" => ["room" => "channel"] + VideoRoom::getPageConfig(),
+    "videoConfig" => VideoRoom::getPageConfig(),
     "webclientConfig" => [
         "refreshSeconds" => WebClient::REFRESH_SECONDS,
         "state" => $state === null ? null : ["channel" => $state["channel"], "video" => $state["video"]],

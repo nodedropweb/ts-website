@@ -17,7 +17,7 @@ class WebClient {
     /** The page leaves the room of a channel by itself a few seconds after the person did. After this time the server does it. */
     private const STAY_SECONDS = 15;
 
-    /** Same people as in the video room */
+    /** Who may join the video rooms */
     public static function mayUse(?int $cldbid): bool {
         return VideoRoom::mayJoin($cldbid);
     }

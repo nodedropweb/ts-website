@@ -3,14 +3,12 @@
 namespace Wruczek\TSWebsite;
 
 /**
- * Access to the video room (webcam and screen sharing). The media goes through a LiveKit
+ * Access to the video rooms of the channels (webcam and screen sharing). The media goes through a LiveKit
  * server, this class only hands out short-lived tokens for it.
  *
  * Talking stays in TeamSpeak: the tokens do not allow a microphone.
  */
 class VideoRoom {
-
-    public const ROOM = "main";
 
     /** Only shown here, the limit itself is max_participants in bin/install-livekit.sh */
     public const MAX_PEOPLE = 8;
@@ -62,7 +60,7 @@ class VideoRoom {
     }
 
     /** One connection per person: joining again replaces the older one */
-    public static function createToken(int $cldbid, string $nickname, string $room = self::ROOM): string {
+    public static function createToken(int $cldbid, string $nickname, string $room): string {
         $config = self::getConfig();
 
         if ($config === null) {
