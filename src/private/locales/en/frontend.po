@@ -1394,3 +1394,6 @@ msgstr "Video for your TeamSpeak channel"
 
 msgid "WEBCLIENT_GUEST_TEXT"
 msgstr "See the webcam and screen of the people in your channel and change the channel right here. You keep talking in TeamSpeak. Everybody with the server group Member can join in."
+
+msgid "VIEWER_VIDEO_LINK"
+msgstr "Open the web client"

@@ -146,6 +146,20 @@ class WebClient {
         return $power;
     }
 
+    /**
+     * How many people are in the video rooms, for the viewer, which everybody can see. Who they are and what they
+     * show stays in the web client. Every visitor asks for this, so the media server is asked every few seconds only.
+     *
+     * @return array [channel ID => number of people]
+     */
+    public static function getVideoCounts(): array {
+        if (!VideoRoom::isConfigured()) {
+            return [];
+        }
+
+        return (new FileCache(__CACHE_DIR, "videocounts"))->refreshIfExpired("counts", static fn() => array_map("count", self::getVisibleActivity(null)), 5);
+    }
+
     /** Who is in the video rooms, without the channels the viewer keeps secret */
     private static function getVisibleActivity(?int $ownChannel): array {
         $activity = self::removeStrangers(VideoRoom::getChannelActivity());

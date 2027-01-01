@@ -1262,3 +1262,6 @@ msgstr "Video zu deinem TeamSpeak-Kanal"
 
 msgid "WEBCLIENT_GUEST_TEXT"
 msgstr "Sieh Webcam und Bildschirm der Leute aus deinem Kanal und wechsle den Kanal direkt hier. Gesprochen wird weiter in TeamSpeak. Mitmachen können alle mit der Servergruppe Member."
+
+msgid "VIEWER_VIDEO_LINK"
+msgstr "Zum Webclient"

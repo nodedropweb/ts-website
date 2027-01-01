@@ -20,9 +20,13 @@ class ViewerRenderer {
 
     private $hiddenChannelIds;
 
-    public function __construct(string $imgPath, array $hiddenChannelIds = []) {
+    /** [channel ID => number of people in its video room] */
+    private $videoCounts;
+
+    public function __construct(string $imgPath, array $hiddenChannelIds = [], array $videoCounts = []) {
         $this->imgPath = $imgPath;
         $this->hiddenChannelIds = $hiddenChannelIds;
+        $this->videoCounts = $videoCounts;
 
         $cm = CacheManager::i();
         $this->serverInfo = $cm->getServerInfo();
@@ -186,7 +190,7 @@ EOD;
             }
         } else {
             $channelIcon = $this->getChannelIcon($channel, $isHidden);
-            $suffixIcons = $this->getChannelSuffixIcons($channel);
+            $suffixIcons = ($isHidden ? "" : $this->getVideoBadge($channel)) . $this->getChannelSuffixIcons($channel);
 
             if (!$isHidden && !$channel->hasPassword()) {
                 $suffixIcons .= $this->getChannelInfoButton($channel);
@@ -306,6 +310,19 @@ EOD;
         }
 
         return $this->getIcon("channel_green{$subscribed}.svg", $isHidden ? __get("VIEWER_CHANNEL_UNSUB2") : null);
+    }
+
+    /** Leads to the web client, which opens the video room of the channel the person is in */
+    private function getVideoBadge(TeamSpeakChannel $channel): string {
+        $count = $this->videoCounts[$channel->getId()] ?? 0;
+
+        if ($count < 1) {
+            return "";
+        }
+
+        $text = Utils::escape(($count === 1 ? __get("WEBCLIENT_ONE") : __get("WEBCLIENT_SEVERAL", [$count])) . " " . __get("VIEWER_VIDEO_LINK"));
+        return '<a class="wc-badge" href="webclient" title="' . $text . '" aria-label="' . $text . '">'
+            . '<i class="fas fa-video" aria-hidden="true"></i><b aria-hidden="true">' . $count . '</b></a>';
     }
 
     private function getChannelInfoButton(TeamSpeakChannel $channel): string {

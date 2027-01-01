@@ -324,6 +324,22 @@ table.dataTable > tbody > tr.child td.child {
     white-space: nowrap;
 }
 
+/* Video room of a channel: in the viewer a link, in the web client also behind a name */
+.wc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    height: 1.35rem;
+    padding: 0 .45rem;
+    border-radius: 999px;
+    background: #1f8f63;
+    color: #fff;
+    font-size: .75rem;
+    text-shadow: none;
+}
+.viewer-container .wc-badge i { margin: 0; }
+a.wc-badge:hover, a.wc-badge:focus { background: #176f4c; color: #fff; text-decoration: none; }
+
 .viewer-container .channel-info-btn {
     margin-left: 0.5em;
     padding: 0 2px;

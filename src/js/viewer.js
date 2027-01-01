@@ -73,6 +73,11 @@ function updateHooks() {
         }
     })
 
+    // Number of people in the video room, a link to the web client
+    container.find("a.wc-badge").off("click keypress").on("click keypress", function (e) {
+        e.stopPropagation()
+    })
+
     // ENTER key on focused channel
     container.find("[data-channelid]").off("keypress").on("keypress", function (e) {
         if (e.which === 13) {
