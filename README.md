@@ -222,11 +222,25 @@ php -v && php -m
 
 | Component | Required |
 |---|---|
-| **TeamSpeak 3 server** | 3.10.0 or newer (tested with 3.13.9) |
+| **TeamSpeak 3 server** | 3.10.0 or newer (tested with 3.13.9; on 3.15.0 the viewer, banners and cron jobs were checked). From 3.15 on [ServerQuery has to be switched on](#teamspeak). |
 | **ServerQuery** | Reachable from the web server, usually port 10011 |
 | **Query login** | A login of its own for the website, not `serveradmin`. Creating channels and banners needs the permission to create and edit channels. |
 
 **What is ServerQuery?** It is TeamSpeak's remote administration interface. The website uses it to read from and send commands to the server.
+
+**TeamSpeak 3.15 or newer: switch ServerQuery on first.** It is off by default there, and without it the website cannot connect. The website needs the raw interface (port 10011). In `tsserver.yaml` in the TeamSpeak folder, change these entries, then restart TeamSpeak:
+
+```yaml
+server:
+  query:
+    raw:
+      enable: 1
+      ip: 127.0.0.1
+```
+
+`ip: 127.0.0.1` fits when TeamSpeak runs on the same machine as the website. If it runs elsewhere, leave the addresses as they are and let your firewall allow port 10011 for the web server only, because this interface is not encrypted. If there is no `tsserver.yaml` yet, add `--query-raw-enable=1 --query-raw-ip=127.0.0.1 --write-config-file` to your usual start options once.
+
+**Upgrading from 3.13:** read TeamSpeak's [upgrade guide](https://github.com/teamspeak/teamspeak3-server/blob/v3.15.0/UPGRADE.md) first. The database cannot go back, so make a backup. The converter `ts3server_migrate.sh`, run with `query_protocols=raw query_ip=127.0.0.1`, keeps just what the website needs. Afterwards remove the old `name=value` parameters from your service or start command.
 
 ### For visitors
 
@@ -918,6 +932,7 @@ This removes all cached pages and data. The next page load will fetch fresh data
 ### "The server viewer shows nothing / all channels are empty"
 
 - Your TeamSpeak server may be offline or unreachable from the web server
+- TeamSpeak 3.15 or newer: ServerQuery is off until you [switch it on](#teamspeak)
 - Check that the ServerQuery credentials in your configuration are correct
 - Verify that the TeamSpeak server's ServerQuery port (default: `10011`) is reachable from your web server
 - Check your web server's error log for connection errors

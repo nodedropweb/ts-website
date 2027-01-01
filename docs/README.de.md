@@ -222,11 +222,25 @@ php -v && php -m
 
 | Komponente | Voraussetzung |
 |---|---|
-| **TeamSpeak-3-Server** | 3.10.0 oder neuer (getestet mit 3.13.9) |
+| **TeamSpeak-3-Server** | 3.10.0 oder neuer (getestet mit 3.13.9; mit 3.15.0 wurden Viewer, Banner und Cronjobs geprüft). Ab 3.15 muss [ServerQuery eingeschaltet werden](#teamspeak). |
 | **ServerQuery** | Vom Webserver aus erreichbar, meist Port 10011 |
 | **Query-Login** | Ein eigener Zugang für die Website, nicht `serveradmin`. Kanäle und Banner anlegen braucht das Recht, Kanäle zu erstellen und zu ändern. |
 
 **Was ist ServerQuery?** Die Fernverwaltungsschnittstelle von TeamSpeak. Darüber liest die Website Daten vom Server und sendet Befehle.
+
+**TeamSpeak 3.15 oder neuer: erst ServerQuery einschalten.** Dort ist es von Haus aus aus, und ohne ServerQuery kann sich die Website nicht verbinden. Die Website braucht die Raw-Schnittstelle (Port 10011). Ändere in der Datei `tsserver.yaml` im TeamSpeak-Ordner diese Einträge und starte TeamSpeak neu:
+
+```yaml
+server:
+  query:
+    raw:
+      enable: 1
+      ip: 127.0.0.1
+```
+
+`ip: 127.0.0.1` passt, wenn TeamSpeak auf demselben Rechner läuft wie die Website. Läuft er woanders, lass die Adressen, wie sie sind, und erlaube Port 10011 in der Firewall nur für den Webserver, denn diese Schnittstelle ist unverschlüsselt. Gibt es noch keine `tsserver.yaml`, hängst du einmal `--query-raw-enable=1 --query-raw-ip=127.0.0.1 --write-config-file` an deine üblichen Startoptionen an.
+
+**Umstieg von 3.13:** Lies vorher die [Upgrade-Anleitung](https://github.com/teamspeak/teamspeak3-server/blob/v3.15.0/UPGRADE.md) von TeamSpeak. Die Datenbank lässt sich nicht zurückstufen, mach also ein Backup. Der Konverter `ts3server_migrate.sh`, gestartet mit `query_protocols=raw query_ip=127.0.0.1`, schaltet nur das ein, was die Website braucht. Entferne danach die alten `name=wert`-Parameter aus deinem Dienst oder Startbefehl.
 
 ### Für Besucher
 
@@ -918,6 +932,7 @@ Dadurch werden alle gecachten Seiten und Daten entfernt. Beim nächsten Seitenau
 ### „Der Server-Viewer zeigt nichts / alle Kanäle sind leer"
 
 - Dein TeamSpeak-Server könnte offline oder vom Webserver aus nicht erreichbar sein
+- TeamSpeak 3.15 oder neuer: ServerQuery ist aus, bis du es [einschaltest](#teamspeak)
 - Prüfe, ob die ServerQuery-Zugangsdaten in deiner Konfiguration korrekt sind
 - Stelle sicher, dass der ServerQuery-Port des TeamSpeak-Servers (Standard: `10011`) vom Webserver aus erreichbar ist
 - Prüfe das Fehlerprotokoll deines Webservers auf Verbindungsfehler

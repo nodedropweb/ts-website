@@ -94,6 +94,8 @@ certbot --apache -d deine-gilde.de
 
 Die Seite braucht einen eigenen Zugang zum TeamSpeak, den sogenannten **ServerQuery-Login**:
 
+**Ab TeamSpeak 3.15 zuerst einschalten:** ServerQuery ist dort von Haus aus aus. Öffne im TeamSpeak-Ordner die Datei `tsserver.yaml`, such `query:` und darunter `raw:`, setze `enable: 1` und `ip: 127.0.0.1` und starte TeamSpeak neu. Gibt es die Datei noch nicht, hängst du beim Starten einmal `--query-raw-enable=1 --query-raw-ip=127.0.0.1 --write-config-file` an. (`127.0.0.1` gilt, wenn TeamSpeak auf demselben Server läuft wie die Seite.)
+
 1. Verbinde dich im TeamSpeak-Client mit deinem Server, mit Admin-Rechten.
 2. Öffne **Extras → ServerQuery-Login**.
 3. Wähle einen Benutzernamen. TeamSpeak zeigt dir ein Passwort. Notiere beides, es erscheint nur einmal.
@@ -170,6 +172,7 @@ runuser -u www-data -- php tsw.phar lang:add fi Suomi Finnish
 |---|---|
 | Einmal-Code verloren | `runuser -u www-data -- php tsw.phar setup:token` |
 | `composer install` bricht wegen „rate limit“ ab | Bei GitHub ein kostenloses Konto und ein „Token“ anlegen, dann `composer config -g github-oauth.github.com DEIN-TOKEN` |
+| Seite erreicht TeamSpeak 3.15 nicht | ServerQuery einschalten, siehe Level 5 |
 | „you are banned“ beim TeamSpeak | Ein paar Minuten warten, Passwort prüfen, Allowlist aus Level 5 setzen |
 | Unterseiten zeigen „Not Found“ | Level 4 wiederholen: `a2enmod rewrite` und `AllowOverride All` |
 | Seite zeigt alte Daten | `runuser -u www-data -- php tsw.phar cache:clear` |
